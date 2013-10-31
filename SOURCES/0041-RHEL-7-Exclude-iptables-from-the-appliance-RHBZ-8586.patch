@@ -1,0 +1,26 @@
+From 4b7cf0b65705f7b570ebd2fcdd3873d058113b4c Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Wed, 19 Sep 2012 15:02:27 +0100
+Subject: [PATCH] RHEL 7: Exclude iptables from the appliance (RHBZ#858648).
+
+---
+ appliance/excludelist.in | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/appliance/excludelist.in b/appliance/excludelist.in
+index aa4c406..c43006e 100644
+--- a/appliance/excludelist.in
++++ b/appliance/excludelist.in
+@@ -50,6 +50,9 @@
+ ^redhat-logos
+ ^dracut
+ 
++/* RHBZ#858648 */
++^iptables
++
+ #endif
+ 
+ #ifdef DEBIAN
+-- 
+1.8.3.1
+
