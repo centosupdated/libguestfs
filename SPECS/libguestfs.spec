@@ -12,7 +12,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.22.6
-Release:       15%{?dist}
+Release:       22%{?dist}
 License:       LGPLv2+
 URL:           http://libguestfs.org/
 Source0:       http://libguestfs.org/download/1.22-stable/%{name}-%{version}.tar.gz
@@ -63,14 +63,27 @@ Patch0035:     0035-launch-libvirt-Set-attribute-present-yes-to-enable-k.patch
 Patch0036:     0036-blockdev-Deprecate-blockdev_setbsz-and-make-it-do-no.patch
 Patch0037:     0037-daemon-Fix-xfs_info-parser-because-of-new-format.patch
 Patch0038:     0038-Add-man-page-for-etc-libguestfs-tools.conf-RHBZ-1019.patch
+Patch0039:     0039-perl-Give-error-instead-of-crashing-if-optarg-is-not.patch
+Patch0040:     0040-virt-win-reg-Allow-URIs-RHBZ-912193.patch
+Patch0041:     0041-Remove-bogus-license-file-from-daemon-subdirectory.patch
+Patch0042:     0042-sparsify-Prevent-overwriting-block-or-char-output-de.patch
+Patch0043:     0043-fuse-In-mount-local-run-test-if-root-filesystem-has-.patch
+Patch0044:     0044-utils-add-a-function-to-validate-a-GUID-string.patch
+Patch0045:     0045-generator-add-a-GUID-parameter-type.patch
+Patch0046:     0046-generator-generate-code-for-parameter-validation.patch
+Patch0047:     0047-actions-part_set_gpt_type-set-type-of-guid-parameter.patch
+Patch0048:     0048-list-filesystems-Do-not-segfault-if-guestfs_btrfs_su.patch
+Patch0049:     0049-ruby-Fix-.new-method-RHBZ-1046509.patch
+Patch0050:     0050-run-Use-timeout-foreground-option.patch
+Patch0051:     0051-run-Actually-use-timeout-foreground-option-RHBZ-1025.patch
 
 # RHEL 7 specific patches.
-Patch0039:     0039-RHEL-7-Emphasize-libguestfs-winsupport-package-RHBZ-.patch
-Patch0040:     0040-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0041:     0041-RHEL-7-Exclude-iptables-from-the-appliance-RHBZ-8586.patch
-Patch0042:     0042-RHEL-7-Ignore-etc-release-if-etc-redhat-release-exis.patch
-Patch0043:     0043-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0044:     0044-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0052:     0052-RHEL-7-Emphasize-libguestfs-winsupport-package-RHBZ-.patch
+Patch0053:     0053-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0054:     0054-RHEL-7-Exclude-iptables-from-the-appliance-RHBZ-8586.patch
+Patch0055:     0055-RHEL-7-Ignore-etc-release-if-etc-redhat-release-exis.patch
+Patch0056:     0056-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0057:     0057-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -155,6 +168,9 @@ Requires:      %{appliance_buildreqs}
 
 # Hack to work around missing dependency (RHBZ#901542).
 BuildRequires: seabios-bin
+
+# Requires fix for RHBZ#1062533.  Can remove this in RHEL 7.1.
+BuildRequires: libnl3 >= 3.2.21-6.el7
 
 # For building the appliance.
 Requires:      supermin-helper >= 4.1.4
@@ -620,6 +636,9 @@ gzip -9 ChangeLog
 
 
 %check
+
+%if %{runtests}
+
 # Enable debugging - very useful if a test does fail, although
 # it produces masses of output in the build.log.
 export LIBGUESTFS_DEBUG=1
@@ -676,8 +695,15 @@ for f in test-getaddrinfo test-utimens ; do
 done
 popd
 
-%if %{runtests}
+# Do make quickcheck first, to fail early if the appliance is
+# obviously broken.  Also dump libvirt log files if this happens.
+if ! make quickcheck LIBVIRT_DEBUG=1; then
+    cat $HOME/.cache/libvirt/qemu/log/*
+    exit 1
+fi
+
 make check -k
+
 %endif
 
 
@@ -697,13 +723,6 @@ find $RPM_BUILD_ROOT -name perllocal.pod -delete
 find $RPM_BUILD_ROOT -name .packlist -delete
 find $RPM_BUILD_ROOT -name '*.bs' -delete
 find $RPM_BUILD_ROOT -name 'bindtests.pl' -delete
-
-# Move Python libraries to sitelib.
-if [ "$RPM_BUILD_ROOT%{python_sitearch}" != "$RPM_BUILD_ROOT%{python_sitelib}" ]; then
-   mkdir -p $RPM_BUILD_ROOT%{python_sitelib}
-   mv $RPM_BUILD_ROOT%{python_sitearch}/guestfs.py* \
-     $RPM_BUILD_ROOT%{python_sitelib}/
-fi
 
 # Remove obsolete binaries (RHBZ#947438).
 rm $RPM_BUILD_ROOT%{_bindir}/virt-list-filesystems
@@ -849,10 +868,10 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 
 %files -n python-%{name}
 %doc python/examples/*.py
-%{python_sitearch}/*
-%{python_sitelib}/*.py
-%{python_sitelib}/*.pyc
-%{python_sitelib}/*.pyo
+%{python_sitearch}/libguestfsmod.so
+%{python_sitearch}/guestfs.py
+%{python_sitearch}/guestfs.pyc
+%{python_sitearch}/guestfs.pyo
 %{_mandir}/man3/guestfs-python.3*
 
 
@@ -917,9 +936,43 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 
 
 %changelog
+* Mon Mar  3 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-22
+- Fix Ruby bindings
+  resolves: rhbz#1072079
+
+* Wed Feb 12 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-21
+- Fix segfault in guestfs_list_filesystems when presented with a
+  corrupt btrfs filesystem
+  resolves: rhbz#1064008
+
+* Tue Feb 11 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-20
+- Valid GUIDs when used as parameter to part-set-gpt-type
+  resolves: rhbz#1008417
+
+* Wed Feb 05 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-19
+- Fix placement of *.py[co] files
+  resolves: rhbz#1061155
+- Remove bogus license file from daemon
+  resolves: rhbz#1061160
+- Prevent virt-sparsify from overwriting block or char devices
+  resolves: rhbz#1056556
+- mount-local should give a clearer error if root is not mounted
+  resolves: rhbz#1057492
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:1.22.6-18
+- Mass rebuild 2013-12-27
+
+* Thu Dec 05 2013 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-17
+- Rebuild for updated procps SONAME.
+  resolves: rhbz#1037795
+
+* Wed Nov 20 2013 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-16
+- Allow virt-win-reg command to work with URIs
+  resolves: rhbz#912193
+
 * Thu Oct 31 2013 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-15
 - Add libguestfs-tools.conf(5) man page
-  resovles: rhbz#1019891
+  resolves: rhbz#1019891
 - Drop PHP bindings
   resolves: rhbz#1020021
 - Disable Haskell & Erlang (in case someone has these dependencies

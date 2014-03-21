@@ -1,4 +1,4 @@
-From e053a58f7881df8372ff0d6d849d193b7778e1d8 Mon Sep 17 00:00:00 2001
+From 0094bc09666f03b5c2ab955213dab79b19410cb7 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 5 Nov 2012 11:19:19 +0000
 Subject: [PATCH] RHEL 7: Ignore /etc/release if /etc/redhat-release exists

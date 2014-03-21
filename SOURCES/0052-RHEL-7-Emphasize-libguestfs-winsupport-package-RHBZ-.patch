@@ -1,4 +1,4 @@
-From 66eb6b8c3a5b851035d5f24fb60e7045e15a4b4d Mon Sep 17 00:00:00 2001
+From d8ce3805e2d5162ec882031f03c7bf80e3df7573 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 10 Jan 2011 16:07:12 +0000
 Subject: [PATCH] RHEL 7: Emphasize libguestfs-winsupport package

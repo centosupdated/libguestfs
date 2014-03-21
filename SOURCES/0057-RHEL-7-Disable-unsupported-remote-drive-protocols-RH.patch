@@ -1,4 +1,4 @@
-From c1bb594927f8fbc8df2c608f804249611893f06c Mon Sep 17 00:00:00 2001
+From 64c53898702fa6ae8bfbd1f0f2ec9fc09d96c66b Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 29 Jul 2013 14:47:56 +0100
 Subject: [PATCH] RHEL 7: Disable unsupported remote drive protocols
@@ -160,7 +160,7 @@ index dfeccf7..c481e88 100755
  rm test-add-uri.out
  rm test-add-uri.img
 diff --git a/generator/actions.ml b/generator/actions.ml
-index ccd9e95..7d0eae6 100644
+index e3b57ff..879080f 100644
 --- a/generator/actions.ml
 +++ b/generator/actions.ml
 @@ -1333,27 +1333,6 @@ C<filename> is interpreted as a local file or device.

@@ -1,4 +1,4 @@
-From 4b7cf0b65705f7b570ebd2fcdd3873d058113b4c Mon Sep 17 00:00:00 2001
+From de83e11ee8ed5507cdbbb4de2d092d33e4f99b2b Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Wed, 19 Sep 2012 15:02:27 +0100
 Subject: [PATCH] RHEL 7: Exclude iptables from the appliance (RHBZ#858648).
