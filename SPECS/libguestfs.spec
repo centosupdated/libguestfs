@@ -12,7 +12,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.22.6
-Release:       22%{?dist}
+Release:       22%{?dist}.0.1
 License:       LGPLv2+
 URL:           http://libguestfs.org/
 Source0:       http://libguestfs.org/download/1.22-stable/%{name}-%{version}.tar.gz
@@ -936,6 +936,9 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 
 
 %changelog
+* Fri Aug 22 2014 Johnny Hughes <johnny@centos.org> - 1:1.22.6-22.0.0.1
+- Increment version and rebuild, no code changes
+
 * Mon Mar  3 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-22
 - Fix Ruby bindings
   resolves: rhbz#1072079
