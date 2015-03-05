@@ -1,9 +1,17 @@
-# Enable to run tests during check
-# Default is enabled
+# Run tests during check.  Default is enabled on most architectures.
+# You can override this by putting '%libguestfs_runtests 0' into
+# '~/.rpmmacros'
 %if %{defined libguestfs_runtests}
 %global runtests %{libguestfs_runtests}
 %else
+%ifnarch %{arm} aarch64 %{ix86} ppc %{power64}
 %global runtests 1
+%else
+# Disabled on 32 bit x86.  Fails with current rawhide, unclear why.
+# Disabled on arm, see RHBZ#1066581.
+# Disabled on ppc, ppc64 (secondary arches), see RHBZ#1036742.
+%global runtests 0
+%endif
 %endif
 
 %global _hardened_build 1
@@ -11,79 +19,127 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.22.6
-Release:       22%{?dist}.0.1
+Version:       1.28.1
+Release:       1.18%{?dist}
 License:       LGPLv2+
-URL:           http://libguestfs.org/
-Source0:       http://libguestfs.org/download/1.22-stable/%{name}-%{version}.tar.gz
 
-ExclusiveArch: x86_64
+# Source and patches.
+URL:           http://libguestfs.org/
+Source0:       http://libguestfs.org/download/1.28-stable/%{name}-%{version}.tar.gz
+
+ExclusiveArch: x86_64 %{power64} aarch64
 
 # RHEL 7 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-7.0
+# https://github.com/libguestfs/libguestfs/tree/rhel-7.1
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
 # Feature and backport patches.
-Patch0001:     0001-tests-Add-a-regression-test-for-all-disk_-info-comma.patch
-Patch0002:     0002-New-API-add-drive-scratch.patch
-Patch0003:     0003-daemon-Implement-set-label-for-XFS-and-fix-it-for-bt.patch
-Patch0004:     0004-New-API-Implement-set-uuid-for-ext2-3-4-and-XFS-RHBZ.patch
-Patch0005:     0005-docs-Document-labels-and-UUIDs-in-the-API-overview-s.patch
-Patch0006:     0006-sysprep-Add-new-fs-uuids-operation.patch
-Patch0007:     0007-sysprep-Disable-fs-uuids-operation-by-default.patch
-Patch0008:     0008-New-API-remount-Allow-rw-flag-to-be-adjusted-on-moun.patch
-Patch0009:     0009-launch-direct-Specify-cpu-host-kvmclock.patch
-Patch0010:     0010-launch-direct-Don-t-use-cpu-host-on-TCG.patch
-Patch0011:     0011-launch-libvirt-Enable-cpu-mode-host-model.patch
-Patch0012:     0012-launch-libvirt-Don-t-enable-cpu-mode-host-model-on-T.patch
-Patch0013:     0013-daemon-tar-Use-a-temporary-file-to-pass-excludes-to-.patch
-Patch0014:     0014-Add-a-regression-test-of-tar-out-excludes-option-RHB.patch
-Patch0015:     0015-rsync-Document-use-of-glob-rsync-out-in-guestfish-RH.patch
-Patch0016:     0016-mke2fs-Document-that-too-small-blockscount-will-resu.patch
-Patch0017:     0017-format-Set-MBR-partition-type-byte-appropriately-RHB.patch
-Patch0018:     0018-format-Add-label-option-for-setting-filesystem-label.patch
-Patch0019:     0019-virt-make-fs-Add-label-option-for-setting-filesystem.patch
-Patch0020:     0020-daemon-Allow-labels-to-be-set-on-DOS-filesystems-usi.patch
-Patch0021:     0021-javadoc-Install-javadoc-in-datadir-javadoc-libguestf.patch
-Patch0022:     0022-appliance-Use-gzip-compressed-cpio-files-if-supermin.patch
-Patch0023:     0023-add_drive-Introduce-cachemode-parameter-to-control-d.patch
-Patch0024:     0024-drives-Ensure-all-scratch-drives-use-cachemode-unsaf.patch
-Patch0025:     0025-sparsify-Use-cachemode-unsafe-for-the-overlay-disk.patch
-Patch0026:     0026-rescue-Use-cachemode-unsafe-for-the-virt-rescue-scra.patch
-Patch0027:     0027-launch-direct-Always-use-cache-unsafe-for-the-applia.patch
-Patch0028:     0028-daemon-augeas-Enhance-error-reporting-for-aug_init-f.patch
-Patch0029:     0029-daemon-augeas-Don-t-test-if-AUG_NO_ERR_CLOSE-is-defi.patch
-Patch0030:     0030-launch-libvirt-Use-host-passthrough-instead-of-host-.patch
-Patch0031:     0031-appliance-Create-dev-loop-control-and-similar-device.patch
-Patch0032:     0032-fish-Use-UNIX_PATH_MAX-instead-of-hard-coded-value-f.patch
-Patch0033:     0033-fish-CVE-2013-4419-Fix-insecure-temporary-directory-.patch
-Patch0034:     0034-launch-libvirt-Enable-kvmclock.patch
-Patch0035:     0035-launch-libvirt-Set-attribute-present-yes-to-enable-k.patch
-Patch0036:     0036-blockdev-Deprecate-blockdev_setbsz-and-make-it-do-no.patch
-Patch0037:     0037-daemon-Fix-xfs_info-parser-because-of-new-format.patch
-Patch0038:     0038-Add-man-page-for-etc-libguestfs-tools.conf-RHBZ-1019.patch
-Patch0039:     0039-perl-Give-error-instead-of-crashing-if-optarg-is-not.patch
-Patch0040:     0040-virt-win-reg-Allow-URIs-RHBZ-912193.patch
-Patch0041:     0041-Remove-bogus-license-file-from-daemon-subdirectory.patch
-Patch0042:     0042-sparsify-Prevent-overwriting-block-or-char-output-de.patch
-Patch0043:     0043-fuse-In-mount-local-run-test-if-root-filesystem-has-.patch
-Patch0044:     0044-utils-add-a-function-to-validate-a-GUID-string.patch
-Patch0045:     0045-generator-add-a-GUID-parameter-type.patch
-Patch0046:     0046-generator-generate-code-for-parameter-validation.patch
-Patch0047:     0047-actions-part_set_gpt_type-set-type-of-guid-parameter.patch
-Patch0048:     0048-list-filesystems-Do-not-segfault-if-guestfs_btrfs_su.patch
-Patch0049:     0049-ruby-Fix-.new-method-RHBZ-1046509.patch
-Patch0050:     0050-run-Use-timeout-foreground-option.patch
-Patch0051:     0051-run-Actually-use-timeout-foreground-option-RHBZ-1025.patch
+Patch0001:     0001-v2v-Change-help-text-URLs-so-they-don-t-reference-es.patch
+Patch0002:     0002-mllib-Enhance-and-rename-detect_compression-function.patch
+Patch0003:     0003-v2v-i-ova-Allow-directories-and-ZIP-files-to-be-used.patch
+Patch0004:     0004-v2v-Handle-.vmdk.gz-compressed-files-RHBZ-1152998.patch
+Patch0005:     0005-v2v-i-ova-Add-a-test-for-ZIP-as-a-container-RHBZ-115.patch
+Patch0006:     0006-v2v-i-ova-Add-a-test-for-.vmdk.gz-compressed-files-R.patch
+Patch0007:     0007-ls-in-CSV-mode-always-have-a-checksum-field-RHBZ-115.patch
+Patch0008:     0008-cat-diff-avoid-double-slashes-in-paths-RHBZ-1151910.patch
+Patch0009:     0009-diff-do-not-pad-uid-gid-in-CSV-mode.patch
+Patch0010:     0010-appliance-Set-udev.event-timeout-to-override-default.patch
+Patch0011:     0011-v2v-Increase-vCenter-https-timeout-to-10-minutes.patch
+Patch0012:     0012-v2v-i-libvirt-Create-three-specialized-subclasses-fo.patch
+Patch0013:     0013-v2v-i-libvirt-Refactor-map_source-functions.patch
+Patch0014:     0014-v2v-Add-a-unique-number-to-source-disks.patch
+Patch0015:     0015-v2v-Add-input-adjust_overlay_parameters-method.patch
+Patch0016:     0016-v2v-vCenter-Adjust-readahead-parameter-between-conve.patch
+Patch0017:     0017-v2v-Refactor-Xen-and-vCenter-code.patch
+Patch0018:     0018-v2v-Inline-and-simplify-Xen-and-vCenter-input-method.patch
+Patch0019:     0019-v2v-vcenter-Hoist-readahead-configurables-to-top-of-.patch
+Patch0020:     0020-v2v-Add-some-assertions-to-check-the-source-was-crea.patch
+Patch0021:     0021-v2v-i-libvirtxml-Fix-handling-of-nbd-sources-RHBZ-11.patch
+Patch0022:     0022-v2v-i-ova-Don-t-fail-when-given-a-relative-path-to-a.patch
+Patch0023:     0023-bash-completion-Replace-ln-sf-commands-with-rm-LN_S.patch
+Patch0024:     0024-bash-completion-Install-symbolic-links-instead-of-co.patch
+Patch0025:     0025-inspector-Document-that-a-option-can-take-a-URI-for-.patch
+Patch0026:     0026-p2v-Add-Hardware-Support-group-to-the-P2V-images-RHB.patch
+Patch0027:     0027-p2v-Add-usb-storage-module-and-rebuild-initrd-RHBZ-1.patch
+Patch0028:     0028-v2v-o-libvirt-Get-the-features-right-in-the-output-X.patch
+Patch0029:     0029-fish-fix-dir-completion-on-filesystems-w-o-dirent.d_.patch
+Patch0030:     0030-v2v-vmware-Use-curl-config-to-pass-arguments-securel.patch
+Patch0031:     0031-v2v-Add-password-file-parameter-RHBZ-1158526.patch
+Patch0032:     0032-p2v-Explain-in-the-man-page-why-the-virt-p2v-ISO-is-.patch
+Patch0033:     0033-p2v-Ensure-we-are-using-virt-v2v-1.28.patch
+Patch0034:     0034-v2v-Add-bounds-check-to-Xml.xpathobj_node-function.patch
+Patch0035:     0035-v2v-Ensure-bridge-and-network-args-are-documented-co.patch
+Patch0036:     0036-v2v-i-libvirt-vcenter-Change-esx-to-vcenter-in-error.patch
+Patch0037:     0037-v2v-Ignore-small-filesystems-when-checking-for-suffi.patch
+Patch0038:     0038-v2v-Document-minimum-free-filesystem-space-requireme.patch
+Patch0039:     0039-customize-firstboot-make-sure-to-run-Linux-scripts-o.patch
+Patch0040:     0040-customize-firstboot-fix-Linux-log-output.patch
+Patch0041:     0041-v2v-Fix-kernel-detection-when-multiple-kernels-are-i.patch
+Patch0042:     0042-v2v-o-glance-Fix-metadata-for-disk-type-and-NIC-RHBZ.patch
+Patch0043:     0043-daemon-check-xfs-label-lengths-RHBZ-1162966.patch
+Patch0044:     0044-inspection-Get-icons-from-RHEL-and-CentOS-7-RHBZ-116.patch
+Patch0045:     0045-inspection-Allow-etc-favicon.png-to-be-a-symbolic-li.patch
+Patch0046:     0046-Fix-description-of-set_append-and-get_append-APIs-RH.patch
+Patch0047:     0047-Fix-minor-typo-in-release-notes-RHBZ-1164697.patch
+Patch0048:     0048-v2v-i-ova-XML-is-case-sensitive-so-replace-InstanceI.patch
+Patch0049:     0049-v2v-Remove-useless-parentheses-around-expression.patch
+Patch0050:     0050-v2v-Don-t-use-target-dev-attribute-use-target-bus-in.patch
+Patch0051:     0051-v2v-Don-t-change-Augeas-device-entries-unless-the-va.patch
+Patch0052:     0052-v2v-linux-Print-block-device-map-in-verbose-mode.patch
+Patch0053:     0053-v2v-linux-Always-match-partition-number-in-regexp.patch
+Patch0054:     0054-v2v-linux-Refactor-device-replacement-code.patch
+Patch0055:     0055-v2v-linux-Remap-device-names-in-boot-grub2-device.ma.patch
+Patch0056:     0056-v2v-linux-Delete-the-LVM-cache-which-may-reference-o.patch
+Patch0057:     0057-p2v-Remove-fullscreen-option.patch
+Patch0058:     0058-p2v-gui-Get-the-correct-button-for-cancel_button.patch
+Patch0059:     0059-p2v-Add-Reboot-button-to-the-GUI-RHBZ-1165564.patch
+Patch0060:     0060-p2v-Disable-Cancel-Conversion-button-after-the-conve.patch
+Patch0061:     0061-p2v-Make-the-Cancel-Conversion-button-work-RHBZ-1165.patch
+Patch0062:     0062-v2v-i-ova-Remove-incorrect-warning-for-disks-that-ha.patch
+Patch0063:     0063-ntfsresize-Capture-errors-sent-to-stdout-RHBZ-116661.patch
+Patch0064:     0064-v2v-i-ova-Small-correction-to-warning-message.patch
+Patch0065:     0065-typo-fix-preceeding-preceding.patch
+Patch0066:     0066-typo-fix-commmand-command.patch
+Patch0067:     0067-v2v-Fix-command-line-help-output-for-no-trim-option.patch
+Patch0068:     0068-p2v-kickstart-Name-the-ISO-virt-p2v.patch
+Patch0069:     0069-p2v-kickstart-Add-firewalld-to-the-ISO-to-allow-fire.patch
+Patch0070:     0070-p2v-kickstart-Remove-install-line.patch
+Patch0071:     0071-p2v-kickstart-Add-rpm-to-list-of-packages.patch
+Patch0072:     0072-p2v-Include-version-and-md5sum-in-kickstart.patch
+Patch0073:     0073-p2v-Mention-sshd_config-setting-in-the-manual-page.patch
+Patch0074:     0074-p2v-Refer-to-virt-v2v-resource-requirements-in-virt-.patch
+Patch0075:     0075-v2v-Disable-autoreboot-when-converting-Windows-guest.patch
+Patch0076:     0076-mllib-Add-Common_utils.string_suffix-function-and-ex.patch
+Patch0077:     0077-v2v-When-picking-a-default-kernel-favour-non-debug-k.patch
+Patch0078:     0078-v2v-Don-t-use-epoch-prefix-on-RPM-command-line-for-R.patch
+Patch0079:     0079-v2v-Fix-missing-loop-device-which-breaks-conversion-.patch
+Patch0080:     0080-v2v-Remove-documentation-about-Windows-Recovery-Cons.patch
+Patch0081:     0081-v2v-Add-documentation-about-what-to-do-about-BSOD-0x.patch
+Patch0082:     0082-p2v-wait-for-qemu-nbd-before-starting-conversion-RHB.patch
+Patch0083:     0083-v2v-linux-Fix-modifications-to-default-kernel-for-le.patch
+Patch0084:     0084-p2v-show-error-dialog-if-virt-v2v-fails-RHBZ-1167601.patch
+Patch0085:     0085-v2v-Whitespace-change.patch
+Patch0086:     0086-v2v-Get-passwords-in-domain-XML-RHBZ-1174123.patch
+Patch0087:     0087-v2v-Password-attr-in-domain-XML-should-be-passwd-RHB.patch
+Patch0088:     0088-p2v-avoid-connecting-to-ourself-while-probing-qemu-n.patch
 
 # RHEL 7 specific patches.
-Patch0052:     0052-RHEL-7-Emphasize-libguestfs-winsupport-package-RHBZ-.patch
-Patch0053:     0053-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0054:     0054-RHEL-7-Exclude-iptables-from-the-appliance-RHBZ-8586.patch
-Patch0055:     0055-RHEL-7-Ignore-etc-release-if-etc-redhat-release-exis.patch
-Patch0056:     0056-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0057:     0057-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0089:     0089-RHEL-7-Emphasize-libguestfs-winsupport-package-RHBZ-.patch
+Patch0090:     0090-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0091:     0091-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0092:     0092-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0093:     0093-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0094:     0094-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0095:     0095-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0096:     0096-RHEL-7-Revert-tests-rsync-Skip-this-test-when-the-ba.patch
+Patch0097:     0097-RHEL-7-Revert-appliance-Change-example-ping-lines-to.patch
+Patch0098:     0098-RHEL-7-Revert-launch-libvirt-Use-qemu-bridge-helper-.patch
+Patch0099:     0099-RHEL-7-Revert-appliance-add-dhcp-client-on-Mageia.patch
+Patch0100:     0100-RHEL-7-Revert-appliance-add-dhcpcd-and-gptfdisk-on-A.patch
+Patch0101:     0101-RHEL-7-Revert-appliance-Use-dhclient-or-dhcpcd-inste.patch
+Patch0102:     0102-RHEL-7-v2v-Disable-unconfiguration-of-VMware-drivers.patch
+Patch0103:     0103-RHEL-7-Disable-alternate-Augeas-lenses.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -95,11 +151,11 @@ BuildRequires: autoconf, automake, libtool, gettext-devel
 BuildRequires: perl(Pod::Simple)
 BuildRequires: perl(Pod::Man)
 BuildRequires: /usr/bin/pod2text
-BuildRequires: supermin >= 4.1.4
-BuildRequires: hivex-devel >= 1.2.7-7
+BuildRequires: supermin5 >= 5.1.10-1.2
+BuildRequires: hivex-devel >= 1.3.10-5.3
 BuildRequires: perl(Win::Hivex)
 BuildRequires: perl(Win::Hivex::Regedit)
-BuildRequires: augeas-devel >= 0.5.0
+BuildRequires: augeas-devel >= 1.1.0-16
 BuildRequires: readline-devel
 BuildRequires: genisoimage
 BuildRequires: libxml2-devel
@@ -109,14 +165,19 @@ BuildRequires: libselinux-utils
 BuildRequires: libselinux-devel
 BuildRequires: fuse-devel
 BuildRequires: pcre-devel
-BuildRequires: file-devel
+BuildRequires: file-devel >= 5.11-22
 BuildRequires: libvirt-devel
 BuildRequires: po4a
 BuildRequires: gperf
+BuildRequires: flex
+BuildRequires: bison
 BuildRequires: libdb-utils
 BuildRequires: cpio
 BuildRequires: libconfig-devel
-BuildRequires: ocaml
+BuildRequires: xz-devel
+BuildRequires: zip
+BuildRequires: unzip
+BuildRequires: ocaml >= 4.01.0-22.2
 BuildRequires: ocaml-findlib-devel
 BuildRequires: ocaml-gettext-devel
 BuildRequires: systemd-units
@@ -124,7 +185,10 @@ BuildRequires: netpbm-progs
 BuildRequires: icoutils
 BuildRequires: perl(XML::XPath)
 BuildRequires: perl(XML::XPath::XMLParser)
+# Temporary workaround for ppc64 on RHEL 7.
+%ifnarch ppc64
 BuildRequires: libvirt-daemon-kvm
+%endif
 #BuildRequires: perl(Expect)
 BuildRequires: lua
 BuildRequires: lua-devel
@@ -132,48 +196,55 @@ BuildRequires: libacl-devel
 BuildRequires: libcap-devel
 #BuildRequires: libldm-devel
 BuildRequires: yajl-devel
-#BuildRequires: bash-completion
+BuildRequires: systemd-devel
+BuildRequires: bash-completion
 BuildRequires: /usr/bin/ping
 BuildRequires: /usr/bin/wget
+BuildRequires: curl
+BuildRequires: xz
+BuildRequires: gtk2-devel
 BuildRequires: perl(Sys::Virt)
 BuildRequires: /usr/bin/qemu-img
 BuildRequires: perl(Test::More)
 BuildRequires: perl(Test::Pod) >= 1.00
 BuildRequires: perl(Test::Pod::Coverage) >= 1.00
 BuildRequires: perl(ExtUtils::MakeMaker)
-BuildRequires: perl(String::ShellQuote)
 BuildRequires: perl(Locale::TextDomain)
 BuildRequires: python-devel
 BuildRequires: ruby-devel
 BuildRequires: rubygem-rake
 BuildRequires: rubygem(minitest)
+#BuildRequires: rubygem(test-unit)
 BuildRequires: ruby-irb
 BuildRequires: java-1.7.0-openjdk
 BuildRequires: java-1.7.0-openjdk-devel
 BuildRequires: jpackage-utils
 #BuildRequires: php-devel
+#BuildRequires: erlang-erts
+#BuildRequires: erlang-erl_interface
 BuildRequires: glib2-devel
 BuildRequires: gobject-introspection-devel
 BuildRequires: gjs
+#%ifarch %{golang_arches}
+#BuildRequires: golang
+#%endif
 
 # Build requirements for the appliance.
-# sed 's/^ *//' < appliance/packagelist | sort
-%global appliance_buildreqs0 acl attr augeas-libs bash binutils btrfs-progs bzip2 coreutils cpio cryptsetup diffutils dosfstools e2fsprogs file findutils gawk gdisk gfs2-utils grep gzip hivex iproute iputils kernel kmod less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pcre procps psmisc rsync scrub sed strace systemd tar udev util-linux vim-minimal xfsprogs xz yajl
+#
+# Get the initial list by doing:
+#   for f in `cat appliance/packagelist`; do echo $f; done | sort -u
+# However you have to edit the list down to packages which exist in
+# current RHEL, since supermin ignores non-existent packages.
+BuildRequires: acl attr augeas-libs bash binutils btrfs-progs bzip2 coreutils cpio cryptsetup diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage gfs2-utils grep gzip hivex iproute iputils kernel kmod less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pcre procps psmisc rsync scrub sed strace systemd tar udev util-linux vim-minimal xfsprogs xz yajl
 %ifarch %{ix86} x86_64
-%global appliance_buildreqs2 syslinux syslinux-extlinux
+BuildRequires: syslinux syslinux-extlinux
 %endif
-%global appliance_buildreqs %{appliance_buildreqs0} %{?appliance_buildreqs2}
-BuildRequires: %{appliance_buildreqs}
-Requires:      %{appliance_buildreqs}
-
-# Hack to work around missing dependency (RHBZ#901542).
-BuildRequires: seabios-bin
-
-# Requires fix for RHBZ#1062533.  Can remove this in RHEL 7.1.
-BuildRequires: libnl3 >= 3.2.21-6.el7
 
 # For building the appliance.
-Requires:      supermin-helper >= 4.1.4
+Requires:      supermin5 >= 5.1.8-3
+
+# New Augeas lenses RHBZ#1145249 RHBZ#1145495
+Requires:      augeas-libs >= 1.1.0-16
 
 # For core inspection API.
 Requires:      libdb-utils
@@ -184,11 +255,18 @@ Requires:      libosinfo
 # For core mount-local (FUSE) API.
 Requires:      fuse
 
+# For core disk-create API.
+Requires:      /usr/bin/qemu-img
+
 # For libvirt backend.
-%ifarch %{ix86} x86_64
-Requires:      libvirt-daemon-kvm >= 0.10.2-3
+%ifarch %{ix86} x86_64 %{arm} aarch64 %{power64}
+Requires:      libvirt-daemon-kvm >= 1.2.8-3
 %endif
 Requires:      selinux-policy >= 3.11.1-63
+
+# Conflicts with libguestfs-winsupport from RHEL 7.0.  You need to
+# use the RHEL 7.1 package.
+Conflicts:     libguestfs-winsupport <= 7.0
 
 # Provide our own custom requires for the supermin appliance.
 Source1:       libguestfs-find-requires.sh
@@ -199,6 +277,16 @@ Source1:       libguestfs-find-requires.sh
 # Replacement README file for RHEL users.
 Source4:       README-replacement.in
 
+# Guestfish colour prompts.
+Source5:       guestfish.sh
+
+# RHSRVANY and RHEV-APT, used for Windows virt-v2v conversions.
+# RHSRVANY is built from source under Fedora from
+# mingw32-srvany-1.0-14.20131118git5774c46c.fc21.noarch
+# RHEV-APT is taken from the RHEV Tools CD.
+Source6:       rhsrvany.exe
+Source7:       RHEV-Application_Provisioning_Tool_46267.exe
+
 Source99:      copy-patches.sh
 
 # https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries#Packages_granted_exceptions
@@ -206,49 +294,46 @@ Provides:      bundled(gnulib)
 
 
 %description
-Libguestfs is a library for accessing and modifying guest disk images.
-Amongst the things this is good for: making batch configuration
-changes to guests, getting disk used/free statistics (see also:
-virt-df), migrating between virtualization systems (see also:
-virt-p2v), performing partial backups, performing partial guest
-clones, cloning guests and changing registry/UUID/hostname info, and
-much else besides.
+Libguestfs is a library for accessing and modifying virtual machine
+disk images.  http://libguestfs.org
+
+It can be used to make batch configuration changes to guests, get
+disk used/free statistics (virt-df), migrate between hypervisors
+(virt-p2v, virt-v2v), perform backups and guest clones, change
+registry/UUID/hostname info, build guests from scratch (virt-builder)
+and much more.
 
 Libguestfs uses Linux kernel and qemu code, and can access any type of
 guest filesystem that Linux and qemu can, including but not limited
 to: ext2/3/4, btrfs, FAT and NTFS, LVM, many different disk partition
 schemes, qcow, qcow2, vmdk.
 
-Libguestfs provides ways to enumerate guest storage (eg. partitions,
-LVs, what filesystem is in each LV, etc.).  It can also run commands
-in the context of the guest.
+Libguestfs for Red Hat Enterprise Linux is split into several subpackages.
+The basic subpackages are:
 
-Libguestfs is a library that can be linked with C and C++ management
-programs.
+               libguestfs  C library
+         libguestfs-tools  virt-* tools, guestfish and guestmount (FUSE)
+       libguestfs-tools-c  only the subset of virt tools written in C
+                             (for reduced dependencies)
+                 virt-v2v  for migration from VMware and Xen to KVM
 
-For high level virt tools, guestfish (shell scripting and command line
-access), and guestmount (mount guest filesystems using FUSE), install
-'%{name}-tools'.
+For enhanced features, install:
 
-For shell scripting and command line access, install 'guestfish'.
+          libguestfs-gfs2  adds Global Filesystem (GFS2) support
+        libguestfs-rescue  enhances virt-rescue shell with more tools
+         libguestfs-rsync  rsync to/from guest filesystems
+           libguestfs-xfs  adds XFS support
 
-To mount guest filesystems on the host using FUSE, install
-'%{name}-mount'.
+Language bindings:
 
-For GObject bindings and GObject Introspection, install
-'libguestfs-gobject-devel'.
-
-For Java bindings, install 'libguestfs-java-devel'.
-
-For Lua bindings, install 'lua-guestfs'
-
-For OCaml bindings, install 'ocaml-libguestfs-devel'.
-
-For Perl bindings, install 'perl-Sys-Guestfs'.
-
-For Python bindings, install 'python-libguestfs'.
-
-For Ruby bindings, install 'ruby-libguestfs'.
+         libguestfs-devel  C/C++ header files and library
+ libguestfs-gobject-devel  GObject bindings and GObject Introspection
+    libguestfs-java-devel  Java bindings
+              lua-guestfs  Lua bindings
+   ocaml-libguestfs-devel  OCaml bindings
+         perl-Sys-Guestfs  Perl bindings
+        python-libguestfs  Python bindings
+          ruby-libguestfs  Ruby bindings
 
 
 %package devel
@@ -266,6 +351,54 @@ Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
 for %{name}.
 
 
+%package gfs2
+Summary:       GFS2 support for %{name}
+License:       LGPLv2+
+Requires:      %{name} = %{epoch}:%{version}-%{release}
+Requires:      gfs2-utils
+
+%description gfs2
+This adds GFS2 support to %{name}.  Install it if you want to process
+disk images containing GFS2.
+
+
+%package rsync
+Summary:       rsync support for %{name}
+License:       LGPLv2+
+Requires:      %{name} = %{epoch}:%{version}-%{release}
+Requires:      rsync
+
+%description rsync
+This adds rsync support to %{name}.  Install it if you want to use
+rsync to upload or download files into disk images.
+
+
+%package rescue
+Summary:       Additional tools for virt-rescue
+License:       LGPLv2+
+Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
+Requires:      iputils
+Requires:      lsof
+Requires:      openssh-clients
+Requires:      strace
+Requires:      vim-minimal
+
+%description rescue
+This adds additional tools to use inside the virt-rescue shell,
+such as ssh, network utilities, editors and debugging utilities.
+
+
+%package xfs
+Summary:       XFS support for %{name}
+License:       LGPLv2+
+Requires:      %{name} = %{epoch}:%{version}-%{release}
+Requires:      xfsprogs
+
+%description xfs
+This adds XFS support to %{name}.  Install it if you want to process
+disk images containing XFS.
+
+
 %package tools-c
 Summary:       System administration tools for virtual machines
 License:       GPLv2+
@@ -278,14 +411,11 @@ Requires:      /usr/bin/less
 Requires:      /usr/bin/man
 Requires:      /usr/bin/vi
 
-# for virt-sparsify:
-Requires:      /usr/bin/qemu-img
-
-# Obsolete and replace earlier packages.
-Provides:      guestfish = %{epoch}:%{version}-%{release}
-Obsoletes:     guestfish < %{epoch}:%{version}-%{release}
-Provides:      libguestfs-mount = %{epoch}:%{version}-%{release}
-Obsoletes:     libguestfs-mount < %{epoch}:%{version}-%{release}
+# for virt-builder:
+Requires:      gnupg
+Requires:      xz
+#Requires:     nbdkit, nbdkit-plugin-xz
+Requires:      curl
 
 
 %description tools-c
@@ -310,9 +440,6 @@ Requires:      perl(String::ShellQuote)
 Requires:      perl(XML::Writer)
 Requires:      perl(Win::Hivex) >= 1.2.7
 
-# for virt-make-fs:
-Requires:      /usr/bin/qemu-img
-
 
 %description tools
 This package contains miscellaneous system administrator command line
@@ -328,11 +455,17 @@ using FUSE and %{name}.
 Virt-alignment-scan scans virtual machines looking for partition
 alignment problems.
 
+Virt-builder is a command line tool for rapidly making disk images
+of popular free operating systems.
+
 Virt-cat is a command line tool to display the contents of a file in a
 virtual machine.
 
 Virt-copy-in and virt-copy-out are command line tools for uploading
 and downloading files and directories to and from virtual machines.
+
+Virt-customize is a command line tool for customizing virtual machine
+disk images.
 
 Virt-df is a command line tool to display free space on virtual
 machine filesystems.  Unlike other tools, it doesn’t just display the
@@ -340,6 +473,8 @@ amount of space allocated to a virtual machine, but can look inside
 the virtual machine to see how much space is really being used.  It is
 like the df(1) command, but for virtual machines, except that it also
 works for Windows virtual machines.
+
+Virt-diff shows the differences between virtual machines.
 
 Virt-edit is a command line tool to edit the contents of a file in a
 virtual machine.
@@ -354,6 +489,9 @@ Virt-inspector examines a virtual machine and tries to determine the
 version of the OS, the kernel version, what drivers are installed,
 whether the virtual machine is fully virtualized (FV) or
 para-virtualized (PV), what applications are installed and more.
+
+Virt-log is a command line tool to display the log files from a
+virtual machine.
 
 Virt-ls is a command line tool to list out files in a virtual machine.
 
@@ -377,16 +515,38 @@ Virt-win-reg lets you look at and modify the Windows Registry of
 Windows virtual machines.
 
 
-# %package bash-completion
-# Summary:       Bash tab-completion scripts for %{name} tools
-# BuildArch:     noarch
-# Requires:      bash-completion >= 2.0
-# Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
+%package -n virt-v2v
+Summary:       Convert a virtual machine to run on KVM
+License:       GPLv2+
+
+Requires:      %{name} = %{epoch}:%{version}-%{release}
+Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
+Requires:      qemu-kvm-rhev >= 2.1.0-3
+
+Requires:      gawk
+Requires:      gzip
+Requires:      unzip
+Requires:      curl
+Requires:      /usr/bin/virsh
+# 'strip' binary is required by virt-p2v-make-kickstart.
+Requires:      binutils
 
 
-# %description bash-completion
-# Install this package if you want intelligent bash tab-completion
-# for guestfish, guestmount and various virt-* tools.
+%description -n virt-v2v
+Virt-v2v and virt-p2v are tools that convert virtual machines from
+non-KVM hypervisors, or physical machines, to run under KVM.
+
+
+%package bash-completion
+Summary:       Bash tab-completion scripts for %{name} tools
+BuildArch:     noarch
+Requires:      bash-completion >= 2.0
+Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
+
+
+%description bash-completion
+Install this package if you want intelligent bash tab-completion
+for guestfish, guestmount and various virt-* tools.
 
 
 %package -n ocaml-%{name}
@@ -417,9 +577,6 @@ Requires:      %{name} = %{epoch}:%{version}-%{release}
 Requires:      perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 # RHBZ#523547
 Requires:      perl(XML::XPath)
-# RHBZ#652587 - for backwards compat with the old name
-Provides:      perl-%{name} = %{epoch}:%{version}-%{release}
-Obsoletes:     perl-%{name} < %{epoch}:%{version}-%{release}
 
 
 %description -n perl-Sys-Guestfs
@@ -575,12 +732,6 @@ mkdir -p daemon/m4
 mv README README.orig
 sed 's/@VERSION@/%{version}/g' < %{SOURCE4} > README
 
-# Remove udev from the packagelist.  systemd now 'obsoletes' udev, but
-# supermin doesn't get this relationship right.  When udev disappears
-# from the repository we can stop doing this.
-cp appliance/packagelist.in appliance/packagelist.in.orig
-grep -Ev '\budev\b' < appliance/packagelist.in.orig > appliance/packagelist.in
-
 
 %build
 # Test if network is available.
@@ -612,6 +763,15 @@ EOF
   extra=--with-supermin-packager-config=$(pwd)/yum.conf
 fi
 
+# Temporary workaround for ppc64 on RHEL 7.
+%ifarch ppc64
+export vmchannel_test=no
+export QEMU=/usr/bin/qemu-system-ppc64
+%endif
+
+# In RHEL >= 7.1, supermin 5 has a different name:
+export SUPERMIN=%{_bindir}/supermin5
+
 %{configure} \
   --with-default-backend=libvirt \
   --with-extra="rhel=%{rhel},release=%{release},libvirt" \
@@ -619,11 +779,8 @@ fi
   --disable-php \
   --disable-haskell \
   --disable-erlang \
+  --disable-golang \
   $extra
-
-# This is *only* required because one patch adds a new manual page.
-# We can remove this once libguestfs-tools.conf(5) is upstream.
-make -C po-docs update-po
 
 # 'INSTALLDIRS' ensures that Perl and Ruby libs are installed in the
 # vendor dir not the site dir.
@@ -652,37 +809,29 @@ export LIBGUESTFS_TRACE=1
 # checksum at runtime.
 export SKIP_TEST_CHECKSUM_DEVICE=1
 
-# This triggers a bug in btrfs (RHBZ#907554).
-export SKIP_TEST_CHARSET_FIDELITY=1
-
 # Disable virt-format test (RHBZ#872831).
 export SKIP_TEST_VIRT_FORMAT_SH=1
 
 # Disable set_label tests (RHBZ#906777).
 export SKIP_TEST_SET_LABEL=1
 
-# Disable all btrfs tests (RHBZ#863978).
-export SKIP_TEST_BTRFS_FSCK=1
-export SKIP_TEST_BTRFS_SET_SEEDING=1
-export SKIP_TEST_BTRFS_FILESYSTEM_SYNC=1
-export SKIP_TEST_BTRFS_SUBVOLUME_DELETE=1
-export SKIP_TEST_BTRFS_SUBVOLUME_SNAPSHOT=1
-export SKIP_TEST_MKFS_BTRFS=1
+# Disable test-btrfs-devices on ix86 only.  It fails on Fedora 19 (but not
+# Fedora 18 nor Fedora 20) with:
+# guestfsd: error: tar subcommand failed on directory: /data3: tar: ./10/q/4: Cannot open: No space left on device
+# This seems to be a transient kernel problem, fixed in F20.
+%ifarch %{ix86}
 export SKIP_TEST_BTRFS_DEVICES_SH=1
-export SKIP_TEST_BTRFS_SUBVOLUME_DEFAULT_PL=1
-export SKIP_TEST_CHARSET_FIDELITY=1
-export SKIP_TEST_VIRT_MAKE_FS_BTRFS=1
+%endif
 
-# No NBD in RHEL.
+# Disable mdadm test, buggy in kernel 3.13 (RHBZ#1033971).
+export SKIP_TEST_MDADM_SH=1
+
+# Disable NBD test, buggy in qemu 1.7.0 (RHBZ#1034433).
 export SKIP_TEST_NBD_PL=1
 
-# Workaround for libvirt/KVM RHBZ#878406
-cat > qemu-wrapper.sh <<'EOF'
-#!/bin/sh -
-exec /usr/libexec/qemu-kvm -machine accel=tcg "$@"
-EOF
-chmod +x qemu-wrapper.sh
-export LIBGUESTFS_QEMU=`pwd`/qemu-wrapper.sh
+# Disable parallel virt-alignment-scan & virt-df tests (RHBZ#1025942).
+export SKIP_TEST_VIRT_ALIGNMENT_SCAN_GUESTS_SH=1
+export SKIP_TEST_VIRT_DF_GUESTS_SH=1
 
 # Skip gnulib tests which fail (probably these are kernel/glibc bugs).
 pushd gnulib/tests
@@ -695,8 +844,13 @@ for f in test-getaddrinfo test-utimens ; do
 done
 popd
 
-# Do make quickcheck first, to fail early if the appliance is
-# obviously broken.  Also dump libvirt log files if this happens.
+# Workaround for broken libvirt (RHBZ#1138604).
+mkdir -p $HOME/.cache/libvirt
+
+# Do make quickcheck first, to fail early if the appliance or libvirt
+# is obviously broken.  Also dump libvirt log files if this happens.
+# Since it's most likely libvirt which is broken, make sure libvirt
+# debugging is enabled here.
 if ! make quickcheck LIBVIRT_DEBUG=1; then
     cat $HOME/.cache/libvirt/qemu/log/*
     exit 1
@@ -732,13 +886,44 @@ rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-list-filesystems.1*
 rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-list-partitions.1*
 rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-tar.1*
 
+# Don't use versioned jar file (RHBZ#1022133).
+# See: https://bugzilla.redhat.com/show_bug.cgi?id=1022184#c4
+mv $RPM_BUILD_ROOT%{_datadir}/java/%{name}-%{version}.jar \
+  $RPM_BUILD_ROOT%{_datadir}/java/%{name}.jar
+
 # Move installed documentation back to the source directory so
 # we can install it using a %%doc rule.
 mv $RPM_BUILD_ROOT%{_docdir}/libguestfs installed-docs
 gzip --best installed-docs/*.xml
 
-# For SELinux to work with the libvirt backend.
-mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
+# Split up the monolithic packages file in the supermin appliance so
+# we can install dependencies in subpackages.
+pushd $RPM_BUILD_ROOT%{_libdir}/guestfs/supermin.d
+function move_to
+{
+    grep -Ev "^$1$" < packages > packages-t
+    mv packages-t packages
+    echo "$1" >> "$2"
+}
+move_to gfs2-utils      zz-packages-gfs2
+move_to iputils         zz-packages-rescue
+move_to lsof            zz-packages-rescue
+move_to openssh-clients zz-packages-rescue
+move_to strace          zz-packages-rescue
+move_to vim-minimal     zz-packages-rescue
+move_to rsync           zz-packages-rsync
+move_to xfsprogs        zz-packages-xfs
+popd
+
+# Guestfish colour prompts.
+mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
+install -m 0644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
+
+# Virt-tools data directory.
+mkdir -p $RPM_BUILD_ROOT%{_datadir}/virt-tools
+cp %{SOURCE6} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhsrvany.exe
+cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
+
 
 # Find locale files.
 %find_lang %{name}
@@ -757,6 +942,7 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 %doc COPYING README
 %{_bindir}/libguestfs-test-tool
 %{_libdir}/guestfs/
+%exclude %{_libdir}/guestfs/supermin.d/zz-packages-*
 %{_libdir}/libguestfs.so.*
 %{_mandir}/man1/guestfs-faq.1*
 %{_mandir}/man1/guestfs-performance.1*
@@ -764,11 +950,10 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 %{_mandir}/man1/guestfs-release-notes.1*
 %{_mandir}/man1/guestfs-testing.1*
 %{_mandir}/man1/libguestfs-test-tool.1*
-%dir %attr(0755,root,root) %{_localstatedir}/run/libguestfs
 
 
 %files devel
-%doc AUTHORS BUGS ChangeLog.gz HACKING TODO README ROADMAP
+%doc AUTHORS BUGS ChangeLog.gz HACKING TODO README
 %doc examples/*.c
 %doc installed-docs/*
 %{_libdir}/libguestfs.so
@@ -780,10 +965,27 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 %{_includedir}/guestfs.h
 %{_libdir}/pkgconfig/libguestfs.pc
 
+%files gfs2
+%{_libdir}/guestfs/supermin.d/zz-packages-gfs2
+
+%files rsync
+%{_libdir}/guestfs/supermin.d/zz-packages-rsync
+
+%files rescue
+%{_libdir}/guestfs/supermin.d/zz-packages-rescue
+
+%files xfs
+%{_libdir}/guestfs/supermin.d/zz-packages-xfs
 
 %files tools-c
 %doc README
 %config(noreplace) %{_sysconfdir}/libguestfs-tools.conf
+%{_sysconfdir}/virt-builder
+%dir %{_sysconfdir}/xdg/virt-builder
+%dir %{_sysconfdir}/xdg/virt-builder/repos.d
+%config %{_sysconfdir}/xdg/virt-builder/repos.d/libguestfs.conf
+%config %{_sysconfdir}/xdg/virt-builder/repos.d/libguestfs.gpg
+%config %{_sysconfdir}/profile.d/guestfish.sh
 %{_mandir}/man5/libguestfs-tools.conf.5*
 %{_bindir}/guestfish
 %{_mandir}/man1/guestfish.1*
@@ -793,24 +995,36 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 %{_mandir}/man1/guestunmount.1*
 %{_bindir}/virt-alignment-scan
 %{_mandir}/man1/virt-alignment-scan.1*
+%{_bindir}/virt-builder
+%{_mandir}/man1/virt-builder.1*
 %{_bindir}/virt-cat
 %{_mandir}/man1/virt-cat.1*
 %{_bindir}/virt-copy-in
 %{_mandir}/man1/virt-copy-in.1*
 %{_bindir}/virt-copy-out
 %{_mandir}/man1/virt-copy-out.1*
+%{_bindir}/virt-customize
+%{_mandir}/man1/virt-customize.1*
 %{_bindir}/virt-df
 %{_mandir}/man1/virt-df.1*
+%{_bindir}/virt-diff
+%{_mandir}/man1/virt-diff.1*
 %{_bindir}/virt-edit
 %{_mandir}/man1/virt-edit.1*
 %{_bindir}/virt-filesystems
 %{_mandir}/man1/virt-filesystems.1*
 %{_bindir}/virt-format
 %{_mandir}/man1/virt-format.1*
+%{_bindir}/virt-index-validate
+%{_mandir}/man1/virt-index-validate.1*
 %{_bindir}/virt-inspector
 %{_mandir}/man1/virt-inspector.1*
+%{_bindir}/virt-log
+%{_mandir}/man1/virt-log.1*
 %{_bindir}/virt-ls
 %{_mandir}/man1/virt-ls.1*
+%{_bindir}/virt-make-fs
+%{_mandir}/man1/virt-make-fs.1*
 %{_bindir}/virt-rescue
 %{_mandir}/man1/virt-rescue.1*
 %{_bindir}/virt-resize
@@ -827,17 +1041,29 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 
 %files tools
 %doc README
-%{_bindir}/virt-make-fs
-%{_mandir}/man1/virt-make-fs.1*
 %{_bindir}/virt-win-reg
 %{_mandir}/man1/virt-win-reg.1*
 
 
-# %files bash-completion
-# %dir %{_datadir}/bash-completion/completions
-# %{_datadir}/bash-completion/completions/guestfish
-# %{_datadir}/bash-completion/completions/guestmount
-# %{_datadir}/bash-completion/completions/virt-*
+%files -n virt-v2v
+%doc COPYING README v2v/TODO
+%{_libexecdir}/virt-p2v
+%{_bindir}/virt-p2v-make-disk
+%{_bindir}/virt-p2v-make-kickstart
+%{_bindir}/virt-v2v
+%{_mandir}/man1/virt-p2v.1*
+%{_mandir}/man1/virt-p2v-make-disk.1*
+%{_mandir}/man1/virt-p2v-make-kickstart.1*
+%{_mandir}/man1/virt-v2v.1*
+%{_datadir}/virt-p2v
+%{_datadir}/virt-tools
+
+
+%files bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/guestfish
+%{_datadir}/bash-completion/completions/guestmount
+%{_datadir}/bash-completion/completions/virt-*
 
 
 %files -n ocaml-%{name}
@@ -936,8 +1162,154 @@ mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/libguestfs
 
 
 %changelog
-* Fri Aug 22 2014 Johnny Hughes <johnny@centos.org> - 1:1.22.6-22.0.0.1
-- Increment version and rebuild, no code changes
+* Mon Dec 15 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.18
+- v2v: Copy graphics password from source to destination
+  resolves: rhbz#1174123
+- p2v: Allow ports to be reused and specify source port number
+  resolves: rhbz#1167774
+- p2v: Fix "Conversion was successful" dialog appearing on failure (1167601)
+
+* Wed Dec 10 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.17
+- v2v: Fix modifications to default kernel for legacy grub.
+  resolves: rhbz#1170073
+
+* Mon Dec  8 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.16
+- p2v: Wait for qemu-nbd to start up before starting virt-v2v
+  resolves: rhbz#1167774
+
+* Fri Dec  5 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.15
+- v2v: Document Windows Group Policy problems causing 0x0000007B BSOD
+  resolves: rhbz#1161333
+- v2v: Fix conversion of RHEL 3 guests
+  resolves: rhbz#1171130
+- v2v: Fix conversion of RHEL 4 guests that use epoch
+  resolves: rhbz#1170685
+- v2v: Favour non-debug kernels over debug kernels
+  resolves: rhbz#1170073
+- p2v: Fix kickstart for virt-p2v
+  resolves: rhbz#1168632
+- Fixed some documentation mistakes.
+
+* Thu Nov 27 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.14
+- p2v: Add Reboot button to the GUI
+  resolves: rhbz#1165564
+- p2v: Fixes to 'Cancel Conversion' button
+  resolves: rhbz#1165569
+- v2v: -i ova: Remove incorrect warning for disks with no parent controller
+  resolves: rhbz#1167302
+- resize: Capture errors from ntfsresize
+  resolves: rhbz#1166618
+
+* Thu Nov 20 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.13
+- v2v: Fix device mapping of /boot/grub2/device.map
+  resolves: rhbz#1165975
+- v2v: Fix 'no volume groups found' because of old LVM cache file
+  resolves: rhbz#1164853
+
+* Tue Nov 18 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.12
+- v2v: Fix device remapping for RHEL guests
+  resolves: rhbz#1151725
+
+* Mon Nov 17 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.11
+- Fix inspect-get-icon on RHEL 7 guests
+  resolves: rhbz#1164619
+- Fix description of set-append (append) and get-append commands
+  resolves: rhbz#1164732
+- Fix small typo in release notes.
+  resolves: rhbz#1164697
+
+* Thu Nov 13 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.10
+- v2v: -o glance: Fix metadata for disk type and NIC
+  resolves: rhbz#1161575
+- check xfs label lengths
+  resolves: rhbz#1162966
+
+* Thu Nov  6 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.9
+- v2v: Fix kernel detection when multiple kernels are installed
+  resolves: rhbz#1161250
+
+* Thu Nov  6 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.8
+- p2v: Explain in the man page why the virt-p2v ISO is used.
+- p2v: Ensure we are using virt-v2v >= 1.28.
+- v2v: Add bounds check to Xml.xpathobj_node function.
+- v2v: Ensure --bridge and --network args are documented correctly in --help
+- v2v: -i libvirt vcenter: Change 'esx:' to 'vcenter:' in errors/warnings.
+- v2v: Ignore small filesystems when checking for sufficient free space.
+- v2v: Document minimum free filesystem space requirements.
+  related: rhbz#1021149
+- customize: firstboot: make sure to run Linux scripts only once
+  resolves: rhbz#1160043
+- customize: firstboot: fix Linux log output
+  resolves: rhbz#1160199
+
+* Mon Nov  3 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.7
+- guestfish: Fix tab completion of filenames on XFS and elsewhere
+  resolves: rhbz#1153844
+- v2v: Ensure <features/> are set in output so ACPI etc works
+  resolves: rhbz#1159258
+- v2v: Add --password-file parameter
+  resolves: rhbz#1158526
+
+* Wed Oct 29 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.6
+- p2v: Add firmware and usb-storage module to virt-p2v-make-disk.
+  resolves: rhbz#1157691
+
+* Fri Oct 24 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.5
+- virt-sysprep & virt-customize: Fix password setting problems
+  resolves: rhbz#1141626, rhbz#1147065
+- virt-inspector: document that -a option can take a URI
+  resolves: rhbz#1156301
+- bash-completion: use symlinks instead of copying files
+  resolves: rhbz#1156298
+
+* Thu Oct 23 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.4
+- v2v: Fix handling of relative paths in -i ova
+  resolves: rhbz#1155121
+- v2v: disable uninstallation of VMware drivers on Linux for RHEL 7.1
+  resolves: rhbz#1155610
+
+* Wed Oct 22 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.3
+- v2v: Fix conversion from NBD sources
+  resolves: rhbz#1153589
+- v2v: BR zip and unzip, and require unzip, for ZIP support in -i ova mode
+  related: rhbz#1152998
+
+* Mon Oct 20 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.2
+- v2v: Add support for ZIP and *.vmdk.gz to -i ova
+  resolves: rhbz#1152998
+- virt-ls: Add a field for directory files when using --csv option
+  resolves: rhbz#1151900
+- v2v: Mitigate hangs when run against a very slow VMware vCenter server
+  resolves: rhbz#1153589
+- cat, diff: Avoid double slashes in paths
+  resolves: rhbz#1151910
+
+* Sat Oct 18 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.1
+- Final rebase to stable libguestfs branch 1.28.
+  resolves: rhbz#1021149
+- Drop dist tag for BuildRequires, so it builds on ppc64le.
+  resolves: rhbz#1149640
+- Make sure we require the latest libvirt, so virt-v2v can access ESX.
+- Fix guestfish colour prompts when using white-on-black terminal
+  resolves: rhbz#1144201
+- Disable libguestfs UML backend mode
+  resolves: rhbz#1144197
+- Enable ppc64, ppc64le and aarch64.
+  On ppc64 we currently have to disable build-time testing of qemu.
+  resolves: rhbz#1125575
+- Remove unnecessary BR for libnl3 in RHEL < 7.1.
+- Integrate changes from Rawhide.
+- Add workaround for buggy libvirt 1.2.8.
+- Move virt-v2v into a separate subpackage and make it depend on qemu-kvm-rhev.
+- Add rhsrvany and RHEV Application Provisioning Tool to virt-v2v.
+- Change Fedora -> RHEL in description.
+- Disable some more protocol tests.
+- Enable tests.
+- Enable guestfish colour prompts.
+- Add new tool virt-log.
+- Enabling bash-completions subpackage means we need to BR bash-completion.
+- Package libguestfs 1.27/1.28 for RHEL 7.1.
+- Enable bash-completion.
 
 * Mon Mar  3 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.22.6-22
 - Fix Ruby bindings
