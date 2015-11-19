@@ -39,13 +39,13 @@ index 0ffca72..4f10dfb 100644
 +    max_size = 17000;
 +  else
 +    max_size = 66000;
-+
+ 
+-  return get_png (g, fs, SHADOWMAN_ICON, size_r, max_size);
 +  if (fs->major_version <= 6)
 +    shadowman = "/usr/share/pixmaps/redhat/shadowman-transparent.png";
 +  else
 +    shadowman = "/usr/share/pixmaps/fedora-logo-sprite.png";
- 
--  return get_png (g, fs, SHADOWMAN_ICON, size_r, max_size);
++
 +  return get_png (g, fs, shadowman, size_r, max_size);
  }
  

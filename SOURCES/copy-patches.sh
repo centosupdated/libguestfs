@@ -6,13 +6,15 @@ set -e
 # directory.  Use it like this:
 #   ./copy-patches.sh
 
+rhel_version=7.2
+
 # Check we're in the right directory.
 if [ ! -f libguestfs.spec ]; then
     echo "$0: run this from the directory containing 'libguestfs.spec'"
     exit 1
 fi
 
-git_checkout=$HOME/d/libguestfs-rhel-7.1
+git_checkout=$HOME/d/libguestfs-rhel-$rhel_version
 if [ ! -d $git_checkout ]; then
     echo "$0: $git_checkout does not exist"
     echo "This script is only for use by the maintainer when preparing a"
@@ -42,22 +44,9 @@ echo
 echo "--- Copy the following text into libguestfs.spec file"
 echo
 
-rhel_7_flag=no
-echo "# Feature and backport patches."
+echo "# Patches."
 for f in [0-9]*.patch; do
     n=`echo $f | awk -F- '{print $1}'`
-    is_rhel_7=no
-    if [ "$(echo $f | awk -F- '{print $2 $3}')" = "RHEL7" ]; then
-	is_rhel_7=yes
-    fi
-    if [ "$rhel_7_flag" = "no" -a "$is_rhel_7" = "yes" ]; then
-	echo
-	echo "# RHEL 7 specific patches."
-	rhel_7_flag=yes
-    elif [ "$rhel_7_flag" = "yes" -a "$is_rhel_7" = "no" ]; then
-	echo "$0: error: patch out of order near $f"
-	exit 1
-    fi
     echo "Patch$n:     $f"
 done
 

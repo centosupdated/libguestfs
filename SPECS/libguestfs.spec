@@ -20,7 +20,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.28.1
-Release:       1.18%{?dist}
+Release:       1.55%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -34,7 +34,7 @@ ExclusiveArch: x86_64 %{power64} aarch64
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
-# Feature and backport patches.
+# Patches.
 Patch0001:     0001-v2v-Change-help-text-URLs-so-they-don-t-reference-es.patch
 Patch0002:     0002-mllib-Enhance-and-rename-detect_compression-function.patch
 Patch0003:     0003-v2v-i-ova-Allow-directories-and-ZIP-files-to-be-used.patch
@@ -123,23 +123,154 @@ Patch0085:     0085-v2v-Whitespace-change.patch
 Patch0086:     0086-v2v-Get-passwords-in-domain-XML-RHBZ-1174123.patch
 Patch0087:     0087-v2v-Password-attr-in-domain-XML-should-be-passwd-RHB.patch
 Patch0088:     0088-p2v-avoid-connecting-to-ourself-while-probing-qemu-n.patch
-
-# RHEL 7 specific patches.
-Patch0089:     0089-RHEL-7-Emphasize-libguestfs-winsupport-package-RHBZ-.patch
-Patch0090:     0090-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0091:     0091-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0092:     0092-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0093:     0093-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0094:     0094-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0095:     0095-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0096:     0096-RHEL-7-Revert-tests-rsync-Skip-this-test-when-the-ba.patch
-Patch0097:     0097-RHEL-7-Revert-appliance-Change-example-ping-lines-to.patch
-Patch0098:     0098-RHEL-7-Revert-launch-libvirt-Use-qemu-bridge-helper-.patch
-Patch0099:     0099-RHEL-7-Revert-appliance-add-dhcp-client-on-Mageia.patch
-Patch0100:     0100-RHEL-7-Revert-appliance-add-dhcpcd-and-gptfdisk-on-A.patch
-Patch0101:     0101-RHEL-7-Revert-appliance-Use-dhclient-or-dhcpcd-inste.patch
-Patch0102:     0102-RHEL-7-v2v-Disable-unconfiguration-of-VMware-drivers.patch
-Patch0103:     0103-RHEL-7-Disable-alternate-Augeas-lenses.patch
+Patch0089:     0089-aarch64-appliance-Use-AAVMF-UEFI-if-available-for-ru.patch
+Patch0090:     0090-aarch64-launch-libvirt-As-a-workaround-pass-cpu-para.patch
+Patch0091:     0091-aarch64-Increase-default-appliance-memory-size-on-aa.patch
+Patch0092:     0092-inspection-Not-an-installer-if-there-are-multiple-pa.patch
+Patch0093:     0093-daemon-Fix-whitespace.patch
+Patch0094:     0094-New-APIs-part-set-gpt-guid-and-part-get-gpt-guid.patch
+Patch0095:     0095-resize-Preserve-GPT-GUID-so-we-don-t-break-EFI-bootl.patch
+Patch0096:     0096-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0097:     0097-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0098:     0098-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0099:     0099-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0100:     0100-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0101:     0101-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0102:     0102-RHEL-7-Revert-tests-rsync-Skip-this-test-when-the-ba.patch
+Patch0103:     0103-RHEL-7-Revert-appliance-Change-example-ping-lines-to.patch
+Patch0104:     0104-RHEL-7-Revert-launch-libvirt-Use-qemu-bridge-helper-.patch
+Patch0105:     0105-RHEL-7-Revert-appliance-add-dhcp-client-on-Mageia.patch
+Patch0106:     0106-RHEL-7-Revert-appliance-add-dhcpcd-and-gptfdisk-on-A.patch
+Patch0107:     0107-RHEL-7-Revert-appliance-Use-dhclient-or-dhcpcd-inste.patch
+Patch0108:     0108-RHEL-7-v2v-Disable-unconfiguration-of-VMware-drivers.patch
+Patch0109:     0109-RHEL-7-Disable-alternate-Augeas-lenses.patch
+Patch0110:     0110-v2v-Add-a-note-about-escaping-username-like-DOMAIN-u.patch
+Patch0111:     0111-v2v-adding-vdsm-ovf-output-option.patch
+Patch0112:     0112-v2v-o-vdsm-should-assume-data-domain-at-os-path.patch
+Patch0113:     0113-v2v-i-ova-Make-error-message-unsupported-file-format.patch
+Patch0114:     0114-v2v-o-libvirt-Prevent-possible-XPath-injection.patch
+Patch0115:     0115-v2v-Add-note-about-RHEL-4-conversions-hanging-during.patch
+Patch0116:     0116-v2v-RHEL-4-You-have-to-update-lvm2-device-mapper-to-.patch
+Patch0117:     0117-v2v-Add-support-for-REG_MULTI_SZ-multiple-strings-to.patch
+Patch0118:     0118-v2v-Document-that-vCenter-5.0-is-required-RHBZ-11742.patch
+Patch0119:     0119-v2v-Add-a-man-page-section-on-importing-from-OVA-fil.patch
+Patch0120:     0120-resize-fix-No-space-left-on-device-problem-when-copy.patch
+Patch0121:     0121-launch-libvirt-Implement-drive-secrets-RHBZ-1159016.patch
+Patch0122:     0122-v2v-allow-configurable-location-for-virtio-drivers.patch
+Patch0123:     0123-daemon-use-btrfs-1-to-get-btrfs-labels.patch
+Patch0124:     0124-daemon-use-ntfslabel-1-to-get-ntfs-labels.patch
+Patch0125:     0125-mknod-filter-modes-in-mkfifo-mknod_b-mknod_c-RHBZ-11.patch
+Patch0126:     0126-fish-Move-is_true-function-to-library-utilities.patch
+Patch0127:     0127-environment-Use-guestfs___is_true-when-parsing-vario.patch
+Patch0128:     0128-fish-Add-regression-test-for-RHBZ-1175196.patch
+Patch0129:     0129-ping-daemon-Fix-error-in-the-description-of-this-API.patch
+Patch0130:     0130-filearch-move-libmagic-code-in-an-own-function.patch
+Patch0131:     0131-v2v-Reduce-use-of-polymorphic-variants.patch
+Patch0132:     0132-v2v-convert-libvirt-display-listen-configuration-RHB.patch
+Patch0133:     0133-filearch-support-gzip-xz-compressed-files.patch
+Patch0134:     0134-v2v-convert-libvirt-display-port-configuration.patch
+Patch0135:     0135-v2v-domainxml-factor-out-connect-and-pool-loading.patch
+Patch0136:     0136-v2v-domainxml-add-vol_dumpxml.patch
+Patch0137:     0137-v2v-pass-libvirt-connection-URI-to-parse_libvirt_xml.patch
+Patch0138:     0138-v2v-start-importing-volume-disk-types-RHBZ-1146832.patch
+Patch0139:     0139-v2v-support-tar.gz-and-tar.xz-ova-files.patch
+Patch0140:     0140-v2v-use-.ovf-and-.mf-files-anywhere-within-ova-files.patch
+Patch0141:     0141-v2v-tests-add-port-1-to-test-v2v-i-ova.xml-reference.patch
+Patch0142:     0142-v2v-generalize-test-v2v-i-ova-zip.sh.patch
+Patch0143:     0143-v2v-test-v2v-i-ova-formats.sh-test-ova-as-tar.gz-and.patch
+Patch0144:     0144-filearch-Fix-memory-leak.patch
+Patch0145:     0145-lib-Change-program_name-macro-to-avoid-conflict-with.patch
+Patch0146:     0146-Change-guestfs___-to-guestfs_int_.patch
+Patch0147:     0147-Change-guestfs__-to-guestfs_impl_.patch
+Patch0148:     0148-Whitespace-changes-arising-from-the-previous-two-com.patch
+Patch0149:     0149-Update-timestamps-on-a-couple-of-generated-files.patch
+Patch0150:     0150-v2v-OVF-Add-more-Windows-operating-system-variants-R.patch
+Patch0151:     0151-v2v-Only-emit-fstrim-warning-when-debugging-RHBZ-116.patch
+Patch0152:     0152-v2v-tests-Don-t-need-to-generate-test-v2v-networks-a.patch
+Patch0153:     0153-v2v-Pass-sound-card-information-from-the-source-to-t.patch
+Patch0154:     0154-RHEL-7-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0155:     0155-v2v-convert-old-style-libvirt-listen-configuration-R.patch
+Patch0156:     0156-v2v-efi-linux-Remove-EFI-hacks.patch
+Patch0157:     0157-v2v-efi-linux-Add-support-for-grub2-efi.patch
+Patch0158:     0158-v2v-efi-Model-firmware-in-source-metadata.patch
+Patch0159:     0159-v2v-efi-Detect-if-the-guest-could-boot-with-UEFI.patch
+Patch0160:     0160-v2v-Dump-inspect-and-guestcaps-structs-when-running-.patch
+Patch0161:     0161-v2v-efi-Support-output-of-UEFI-guests-for-some-outpu.patch
+Patch0162:     0162-RHEL-7-v2v-efi-Remove-references-to-Fedora-kraxel-s-.patch
+Patch0163:     0163-p2v-Factor-out-code-for-parsing-vcpus-memory-from-co.patch
+Patch0164:     0164-p2v-Warn-if-vcpus-or-memory-would-be-larger-than-sup.patch
+Patch0165:     0165-v2v-Add-a-C-function-to-fetch-libvirt-hypervisor-cap.patch
+Patch0166:     0166-v2v-o-libvirt-Check-if-the-domain-exists-on-the-targ.patch
+Patch0167:     0167-p2v-Use-About-virt-p2v-VERSION-on-the-about-button.patch
+Patch0168:     0168-p2v-Switch-from-matchbox-window-manager-to-metacity.patch
+Patch0169:     0169-p2v-Add-Configure-Network-button-RHBZ-1167921.patch
+Patch0170:     0170-v2v-OVF-Fix-list-of-operating-system-variants-for-RH.patch
+Patch0171:     0171-p2v-Update-documentation-for-Configure-network-butto.patch
+Patch0172:     0172-v2v-Close-libvirt-connection-after-fetching-libvirt-.patch
+Patch0173:     0173-p2v-kickstart-Try-harder-to-stop-systemd-from-renami.patch
+Patch0174:     0174-p2v-Display-network-card-MAC-address-and-vendor-in-c.patch
+Patch0175:     0175-p2v-Explicitly-depend-on-nm-connection-editor.patch
+Patch0176:     0176-p2v-Force-systemd-default-target-to-be-multi-user-te.patch
+Patch0177:     0177-customize-Give-a-clear-error-message-if-host_cpu-not.patch
+Patch0178:     0178-customize-Allow-selinux-relabel-flag-to-work-on-cros.patch
+Patch0179:     0179-RHEL-7-All-qemu-kvm-in-RHEL-7-supports-discard-of-qc.patch
+Patch0180:     0180-p2v-Set-status-to-Conversion-cancelled-by-user-when-.patch
+Patch0181:     0181-p2v-Chomp-kernel-command-line-RHBZ-1229340.patch
+Patch0182:     0182-p2v-Chomp-kernel-command-line-fix-RHBZ-1229340.patch
+Patch0183:     0183-p2v-Update-documentation.patch
+Patch0184:     0184-p2v-Modify-etc-issue-with-clearer-instructions.patch
+Patch0185:     0185-p2v-Correct-parsing-of-proc-cmdline-including-quotin.patch
+Patch0186:     0186-p2v-Add-p2v.pre-p2v.post-p2v.fail-commands-RHBZ-1229.patch
+Patch0187:     0187-p2v-Fix-parsing-of-p2v.memory-parameter-RHBZ-1229262.patch
+Patch0188:     0188-p2v-Refactor-code-that-dumps-the-configuration-for-d.patch
+Patch0189:     0189-p2v-Make-sure-command-is-printed-before-running-it.patch
+Patch0190:     0190-p2v-Add-proper-test-for-command-line-parsing.patch
+Patch0191:     0191-RHEL-7-sparsify-Add-debugging-data-to-output.patch
+Patch0192:     0192-v2v-Don-t-fail-if-one-of-the-input-disks-is-blank-RH.patch
+Patch0193:     0193-v2v-Support-loading-virtio-win-drivers-from-virtio-w.patch
+Patch0194:     0194-v2v-Increase-the-timeout-of-VMware-curl-connections-.patch
+Patch0195:     0195-v2v-OVF-If-actual_size-field-is-estimated-add-a-comm.patch
+Patch0196:     0196-v2v-Free-XML-objects-in-the-correct-order.patch
+Patch0197:     0197-v2v-Fix-detection-of-Win2008R2-drivers-RHBZ-1234351.patch
+Patch0198:     0198-v2v-Match-any-non-Client-variant-instead-of-just-Ser.patch
+Patch0199:     0199-mllib-add-an-optional-filter-for-rm_rf_only_files.patch
+Patch0200:     0200-mllib-add-and-use-last_part_of.patch
+Patch0201:     0201-sysprep-rework-and-fix-cron-spool-operation-RHBZ-122.patch
+Patch0202:     0202-v2v-Catch-real-exception-thrown-by-failing-aug_get-R.patch
+Patch0203:     0203-v2v-o-libvirt-Add-readonly-yes-to-UEFI-loader-attrib.patch
+Patch0204:     0204-v2v-Add-a-check-before-copying-that-UEFI-is-supporte.patch
+Patch0205:     0205-RHEL-7-v2v-Refuse-to-convert-Windows-7-RHBZ-1184690-.patch
+Patch0206:     0206-RHEL-7-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0207:     0207-RHEL-7-daemon-umount-all-Hack-to-avoid-umount-sysroo.patch
+Patch0208:     0208-p2v-Disable-ssh-service-in-the-ISO-RHBZ-1248678.patch
+Patch0209:     0209-p2v-Allow-virt-p2v-make-kickstart-rhel-7.1-to-set-up.patch
+Patch0210:     0210-p2v-Display-full-package-version-including-extra-str.patch
+Patch0211:     0211-v2v-When-debugging-dump-OVF-to-stderr.patch
+Patch0212:     0212-ocaml-dynamically-generate-the-content-of-Guestfs.Er.patch
+Patch0213:     0213-ocaml-Add-handling-for-errno-ENOENT.patch
+Patch0214:     0214-v2v-ignore-missing-kernels-from-grub-RHBZ-1230412.patch
+Patch0215:     0215-p2v-Wait-for-network-to-come-online-before-testing-c.patch
+Patch0216:     0216-v2v-vcenter-Change-function-get_datacenter-get_dcPat.patch
+Patch0217:     0217-v2v-vcenter-Calculate-dcPath-correctly-RHBZ-1256823.patch
+Patch0218:     0218-v2v-Add-convenience-functions-for-parsing-xpath-expr.patch
+Patch0219:     0219-v2v-Convert-xpath_to_-to-use-xpath-convenience-funct.patch
+Patch0220:     0220-v2v-i-libvirtxml-Map-empty-network-or-bridge-name-to.patch
+Patch0221:     0221-RHEL-7-Fix-tests-for-libguestfs-winsupport-7.2.patch
+Patch0222:     0222-disk-create-Allow-preallocation-off-metadata-full.patch
+Patch0223:     0223-v2v-oa-preallocated-for-qcow2-output-now-fully-alloc.patch
+Patch0224:     0224-v2v-Fix-handling-of-extra-slashes-in-dcPath-calculat.patch
+Patch0225:     0225-p2v-Add-tar-to-the-kickstart.patch
+Patch0226:     0226-p2v-Clear-previous-version-and-driver-information-wh.patch
+Patch0227:     0227-v2v-o-rhev-o-vdsm-Review-XML-based-on-oVirt-descript.patch
+Patch0228:     0228-v2v-o-rhev-o-vdsm-Use-correct-DefaultDisplayType-for.patch
+Patch0229:     0229-v2v-windows-Refactor-Xen-uninstaller-detection-code.patch
+Patch0230:     0230-v2v-windows-Warn-if-Group-Policy-or-AV-software-may-.patch
+Patch0231:     0231-v2v-Error-if-certain-options-appear-twice-on-the-com.patch
+Patch0232:     0232-v2v-Add-dcpath-parameter-to-allow-dcPath-to-be-overr.patch
+Patch0233:     0233-v2v-o-rhev-o-vdsm-Set-DefaultDisplayType-back-to-1-R.patch
+Patch0234:     0234-v2v-Move-anti-virus-AV-detection-code-to-a-separate-.patch
+Patch0235:     0235-v2v-Detect-AVG-Technologies-as-AV-software-RHBZ-1261.patch
+Patch0236:     0236-perl-Set-program-name-to-the-true-name-instead-of-pe.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -163,7 +294,7 @@ BuildRequires: createrepo
 BuildRequires: glibc-static
 BuildRequires: libselinux-utils
 BuildRequires: libselinux-devel
-BuildRequires: fuse-devel
+BuildRequires: fuse, fuse-devel
 BuildRequires: pcre-devel
 BuildRequires: file-devel >= 5.11-22
 BuildRequires: libvirt-devel
@@ -177,17 +308,15 @@ BuildRequires: libconfig-devel
 BuildRequires: xz-devel
 BuildRequires: zip
 BuildRequires: unzip
-BuildRequires: ocaml >= 4.01.0-22.2
+BuildRequires: ocaml >= 4.01.0-22.5
 BuildRequires: ocaml-findlib-devel
 BuildRequires: ocaml-gettext-devel
 BuildRequires: systemd-units
 BuildRequires: netpbm-progs
 BuildRequires: icoutils
-BuildRequires: perl(XML::XPath)
-BuildRequires: perl(XML::XPath::XMLParser)
-# Temporary workaround for ppc64 on RHEL 7.
-%ifnarch ppc64
-BuildRequires: libvirt-daemon-kvm
+%ifnarch aarch64 %{power64}
+# RHBZ#1177910
+BuildRequires: libvirt-daemon-kvm >= 1.2.15-2
 %endif
 #BuildRequires: perl(Expect)
 BuildRequires: lua
@@ -204,7 +333,10 @@ BuildRequires: curl
 BuildRequires: xz
 BuildRequires: gtk2-devel
 BuildRequires: perl(Sys::Virt)
+%ifnarch aarch64 %{power64}
+# RHBZ#1177910
 BuildRequires: /usr/bin/qemu-img
+%endif
 BuildRequires: perl(Test::More)
 BuildRequires: perl(Test::Pod) >= 1.00
 BuildRequires: perl(Test::Pod::Coverage) >= 1.00
@@ -235,13 +367,22 @@ BuildRequires: gjs
 #   for f in `cat appliance/packagelist`; do echo $f; done | sort -u
 # However you have to edit the list down to packages which exist in
 # current RHEL, since supermin ignores non-existent packages.
-BuildRequires: acl attr augeas-libs bash binutils btrfs-progs bzip2 coreutils cpio cryptsetup diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage gfs2-utils grep gzip hivex iproute iputils kernel kmod less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pcre procps psmisc rsync scrub sed strace systemd tar udev util-linux vim-minimal xfsprogs xz yajl
+BuildRequires: acl attr augeas-libs bash binutils btrfs-progs bzip2 coreutils cpio cryptsetup diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage grep gzip hivex iproute iputils kernel kmod less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pcre procps psmisc rsync scrub sed strace systemd tar udev util-linux vim-minimal xfsprogs xz yajl
+%ifarch x86_64
+BuildRequires: gfs2-utils
+%endif
 %ifarch %{ix86} x86_64
 BuildRequires: syslinux syslinux-extlinux
 %endif
 
 # For building the appliance.
 Requires:      supermin5 >= 5.1.8-3
+
+# systemd was rebased in RHEL 7.2 (RHBZ#1199644)
+Requires:      systemd >= 219
+
+# RHBZ#1211321
+Requires:      kernel
 
 # New Augeas lenses RHBZ#1145249 RHBZ#1145495
 Requires:      augeas-libs >= 1.1.0-16
@@ -262,11 +403,17 @@ Requires:      /usr/bin/qemu-img
 %ifarch %{ix86} x86_64 %{arm} aarch64 %{power64}
 Requires:      libvirt-daemon-kvm >= 1.2.8-3
 %endif
-Requires:      selinux-policy >= 3.11.1-63
+%ifarch aarch64
+Requires:      AAVMF
+%endif
+%ifarch aarch64 %{power64}
+# RHBZ#1177910
+Requires:      qemu-kvm-rhev
+%endif
 
 # Conflicts with libguestfs-winsupport from RHEL 7.0.  You need to
-# use the RHEL 7.1 package.
-Conflicts:     libguestfs-winsupport <= 7.0
+# use the RHEL 7.2 package.
+Conflicts:     libguestfs-winsupport < 7.2
 
 # Provide our own custom requires for the supermin appliance.
 Source1:       libguestfs-find-requires.sh
@@ -282,11 +429,18 @@ Source5:       guestfish.sh
 
 # RHSRVANY and RHEV-APT, used for Windows virt-v2v conversions.
 # RHSRVANY is built from source under Fedora from
-# mingw32-srvany-1.0-14.20131118git5774c46c.fc21.noarch
-# RHEV-APT is taken from the RHEV Tools CD.
+# mingw32-srvany-1.0-15.20150115gitfd659e77.fc23.noarch
+# RHEV-APT is taken from the RHEV Tools CD
+# See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
 Source6:       rhsrvany.exe
-Source7:       RHEV-Application_Provisioning_Tool_46267.exe
+Source7:       RHEV-Application-Provisioning-Tool.exe_4.12
 
+# Update gnulib manually.
+# Can be removed when we rebase to > 1.28.1.
+Source8:       base64.c
+Source9:       base64.h
+
+Source98:      brew-overrides.sh
 Source99:      copy-patches.sh
 
 # https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries#Packages_granted_exceptions
@@ -351,6 +505,7 @@ Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
 for %{name}.
 
 
+%ifarch x86_64
 %package gfs2
 Summary:       GFS2 support for %{name}
 License:       LGPLv2+
@@ -360,6 +515,7 @@ Requires:      gfs2-utils
 %description gfs2
 This adds GFS2 support to %{name}.  Install it if you want to process
 disk images containing GFS2.
+%endif
 
 
 %package rsync
@@ -378,7 +534,8 @@ Summary:       Additional tools for virt-rescue
 License:       LGPLv2+
 Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
 Requires:      iputils
-Requires:      lsof
+# Temporarily required for virt-v2v workaround (RHBZ#1246032).
+#Requires:      lsof
 Requires:      openssh-clients
 Requires:      strace
 Requires:      vim-minimal
@@ -411,6 +568,15 @@ Requires:      /usr/bin/less
 Requires:      /usr/bin/man
 Requires:      /usr/bin/vi
 
+# Obsolete and replace earlier packages.
+# NB: This was present in RHEL 7.0, removed accidentally in RHEL 7.1
+# (causing RHBZ#1212002), then re-added.  Make sure to remove this
+# section completely in RHEL 8.0.
+Provides:      guestfish = %{epoch}:%{version}-%{release}
+Obsoletes:     guestfish < %{epoch}:%{version}-%{release}
+Provides:      libguestfs-mount = %{epoch}:%{version}-%{release}
+Obsoletes:     libguestfs-mount < %{epoch}:%{version}-%{release}
+
 # for virt-builder:
 Requires:      gnupg
 Requires:      xz
@@ -436,8 +602,6 @@ Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
 
 # NB: Only list deps here which are not picked up automatically.
 Requires:      perl(Sys::Virt)
-Requires:      perl(String::ShellQuote)
-Requires:      perl(XML::Writer)
 Requires:      perl(Win::Hivex) >= 1.2.7
 
 
@@ -521,7 +685,14 @@ License:       GPLv2+
 
 Requires:      %{name} = %{epoch}:%{version}-%{release}
 Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
-Requires:      qemu-kvm-rhev >= 2.1.0-3
+# First version that added support for ssh, curl, json: URLs.
+# (RHBZ#1226683, RHBZ#1226684, RHBZ#1226697).
+Requires:      qemu-kvm >= 1.5.3-92.el7
+
+# For Windows conversions.
+%ifarch x86_64 aarch64
+Requires:      libguestfs-winsupport >= 7.2
+%endif
 
 Requires:      gawk
 Requires:      gzip
@@ -575,8 +746,6 @@ required to use the OCaml bindings for %{name}.
 Summary:       Perl bindings for %{name} (Sys::Guestfs)
 Requires:      %{name} = %{epoch}:%{version}-%{release}
 Requires:      perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
-# RHBZ#523547
-Requires:      perl(XML::XPath)
 
 
 %description -n perl-Sys-Guestfs
@@ -721,6 +890,13 @@ git add .
 git commit -a -q -m "%{version} baseline"
 git am %{patches}
 
+# Because we updated gnulib configuration in patch
+# 0123-launch-libvirt-Implement-drive-secrets-RHBZ-1159016.patch we
+# need to add base64.{c,h} here as we cannot run gnulib-tool.
+# Can be removed when we rebase to > 1.28.1.
+cp %{SOURCE8} %{SOURCE9} src/
+sed -i 's,alloc.c,alloc.c base64.c base64.h,' src/Makefile.am
+
 # Patches affect Makefile.am and configure.ac, so rerun autotools.
 autoreconf
 autoconf
@@ -763,10 +939,13 @@ EOF
   extra=--with-supermin-packager-config=$(pwd)/yum.conf
 fi
 
-# Temporary workaround for ppc64 on RHEL 7.
-%ifarch ppc64
+# aarch64/ppc64/ppc64le doesn't yet have a working qemu available in
+# brew, and for that reason we have to hack things here.  See:
+# https://bugzilla.redhat.com/show_bug.cgi?id=1125575#c18
+# https://bugzilla.redhat.com/show_bug.cgi?id=1177910
+%ifarch aarch64 %{power64}
 export vmchannel_test=no
-export QEMU=/usr/bin/qemu-system-ppc64
+export QEMU=/usr/libexec/qemu-kvm
 %endif
 
 # In RHEL >= 7.1, supermin 5 has a different name:
@@ -905,9 +1084,12 @@ function move_to
     mv packages-t packages
     echo "$1" >> "$2"
 }
+%ifarch x86_64
 move_to gfs2-utils      zz-packages-gfs2
+%endif
 move_to iputils         zz-packages-rescue
-move_to lsof            zz-packages-rescue
+# Temporarily required for virt-v2v workaround (RHBZ#1246032).
+#move_to lsof            zz-packages-rescue
 move_to openssh-clients zz-packages-rescue
 move_to strace          zz-packages-rescue
 move_to vim-minimal     zz-packages-rescue
@@ -965,8 +1147,10 @@ cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 %{_includedir}/guestfs.h
 %{_libdir}/pkgconfig/libguestfs.pc
 
+%ifarch x86_64
 %files gfs2
 %{_libdir}/guestfs/supermin.d/zz-packages-gfs2
+%endif
 
 %files rsync
 %{_libdir}/guestfs/supermin.d/zz-packages-rsync
@@ -1162,12 +1346,240 @@ cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
 
 %changelog
+* Mon Sep 14 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55
+- Fix previous commit by applying the patch this time (1243493)
+
+* Sun Sep 13 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.54
+- v2v: Permit libguestfs-winsupport to be used by virt-win-reg and
+  virt-inspector (1243493)
+
+* Thu Sep 10 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.53
+- v2v: Error if certain options appear twice on the command line (1261242)
+- v2v: Add --dcpath parameter to allow dcPath to be overridden (1256823)
+- v2v: Partially revert: Fix OVF XML to enable qxl display (1260590)
+- v2v: Detect AVG Technologies as AV software (1261436)
+  resolves: rhbz#1261281
+
+* Tue Sep  8 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.52
+- v2v: Warn if Group Policy or AV software may result in 7B boot failure
+  (1260689)
+- v2v: Fix OVF XML to enable qxl display
+  resolves: rhbz#1260590
+
+* Tue Sep  1 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.51
+- v2v: Fix handling of extra slashes in dcPath calculation
+  resolves: rhbz#1258342 rhbz#1256823
+- v2v: Fix -oa preallocation option
+  resolves: rhbz#1251909
+
+* Sun Aug 30 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.50
+- v2v:
+  * When debugging, dump OVF to stderr.
+  * Ignore missing kernels from grub
+    resolves: rhbz#1230412
+  * Calculate VMware dcPath correctly (1256823)
+  * Map empty VMware network or bridge name to default (1257895)
+- p2v:
+  * Wait for network to come online before testing connection
+    resolves: rhbz#1256222
+- Fix tests to run correctly with libguestfs-winsupport 7.2.
+
+* Wed Aug 05 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.49
+- p2v: Closing incoming ports on the virt-p2v ISO
+  resolves: rhbz#1248678
+
+* Tue Jul 28 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.48
+- v2v: Include lsof in base appliance
+  resolves: rhbz#1246032
+
+* Thu Jul 23 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.47
+- v2v: Work around 'umount: /sysroot: target is busy'
+  resolves: rhbz#1246032
+- v2v: Permit libguestfs-winsupport to be used by virt-win-reg and
+  virt-inspector
+  resolves: rhbz#1243493
+
+* Tue Jul  7 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.46
+- v2v: Refuse to convert Windows > 7
+  reverts: rhbz#1190669
+- v2v: Depend directly on libguestfs-xfs
+  resolves: rhbz#1240275
+- v2v: Inclusion of libguestfs-winsupport in RHEL 7.2
+  resolves: rhbz#1240274, rhbz#1240276
+
+* Mon Jul  6 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.44
+- v2v: Fix error message when grub.conf is malformed
+  resolves: rhbz#1239053
+- v2v: Various fixes to conversion of UEFI systems
+  resolves: rhbz#1184690
+
+* Thu Jul  2 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.43
+- virt-sysprep: Don't delete /var/spool/at/.SEQ
+  resolves: rhbz#1238579
+
+* Wed Jul  1 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.42
+- v2v: Fix installation of virtio drivers in Windows 2008 and 2008 R2
+  resolves: rhbz#1237869
+  related: rhbz#1234351
+
+* Tue Jun 30 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.41
+- v2v: Extend the timeout when converting from VMware
+  resolves: rhbz#1146007
+- v2v: Fix memory safety when freeing libxml2 objects.
+- v2v: Add comment to OVF output if actual_size field is estimated.
+
+* Thu Jun 25 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.40
+- v2v: Disable support for Windows > 7.
+  reverts: rhbz#1190669
+- v2v: Add support for getting drivers from virtio-win ISO
+  resolves: rhbz#1234351
+
+* Tue Jun 16 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.39
+- v2v: Depend on qemu-kvm instead of qemu-kvm-rhev (except on aarch64/power).
+- v2v: Don't fail if one of the input disks is blank
+  resolves: rhbz#1232192
+- p2v: Fix parsing of p2v.memory parameter (1229262).
+
+* Tue Jun 09 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.38
+- p2v: Set conversion status when conversion is cancelled
+  resolves: rhbz#1226794
+- p2v: Fix kernel command line parsing
+  resolves: rhbz#1229340
+- p2v: In command line mode, power off machine after conversion
+  resolves: rhbz#1229385
+- Fix for rebased systemd in RHEL 7.2.
+
+* Fri May 29 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.37
+- ppc64le: Rebuild with fixed OCaml compiler
+  resolves: rhbz#1224676, rhbz#1224675
+- Fix virt-sparsify on qcow2 files when using qemu-kvm
+  resolves: rhbz#1225467
+- Remove some perl dependencies which are no longer actually used.
+- Further attempts to fix qemu-kvm dependency on aarch64, ppc64le
+  resolves: rhbz#1177910
+
+* Tue May 19 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.36
+- p2v: Fix network in virt-p2v appliance
+  resolves: rhbz#1222975
+- p2v: Display network card MAC and vendor in conversion dialog (855059).
+- p2v: More fixes to Add Network Connection dialog
+  related: rhbz#1167921
+- virt-builder: Fix --selinux-relabel flag on cross-arch builds
+  resolves: rhbz#1222993
+
+* Tue May 12 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.35
+- Further attempts to fix qemu-kvm dependency on aarch64, ppc64, ppc64le
+  resolves: rhbz#1177910
+- v2v: Fix memory leak in earlier fix for bug 889082
+  resolves: rhbz#889082
+
+* Mon May 11 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.33
+- p2v: Add restrictions for vCPUs and memory in client
+  resolves: rhbz#823758
+- v2v: Check if guest with same name already exists in libvirt
+  resolves: rhbz#889082
+- p2v: Add Network Connection dialog
+  resolves: rhbz#1167921
+- v2v: Fix list of operating system variants passed to RHEV
+  resolves: rhbz#1219857, rhbz#1213324, rhbz#1213691
+- ppc64: Remove part of temporary workaround
+  related: rhbz#1177910
+
+* Thu Apr 30 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.32
+- v2v: Support conversion of EFI guests
+  resolves: rhbz#1184690
+
+* Tue Apr 28 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.31
+- v2v: Keep listen address for VNC (updated fix)
+  resolves: rhbz#1174073
+
+* Fri Apr 24 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.29
+- v2v: Convert sound card of guests
+  resolves: rhbz#1176493
+
+* Mon Apr 20 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.28
+- Remove 'ssh:' URLs from documentation
+  resolves: rhbz#1212677
+- libguestfs-tools-c 'provides' guestfish
+  (NB: will be removed in RHEL 8, use 'Requires: /usr/bin/guestfish' instead)
+  resolves: rhbz#1212002
+- v2v: Fix: warning: unknown guest operating system: windows when converting
+  to RHEV targets
+  resolves: rhbz#1213324
+- v2v: Fix: warning: fstrim: fstrim: /sysroot/: FITRIM ioctl failed
+  resolves: rhbz#1168144
+
+* Thu Apr 16 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.26
+- v2v: Keep listen address for VNC
+  resolves: rhbz#1174073
+- v2v: Preserve display port configuration when converting guests
+- v2v: Support conversion of guests with disk type volume
+  resolves: rhbz#1146832
+- v2v: Initial support for gzipped ova imports.
+  related: rhbz#1186800
+
+* Mon Apr 13 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.25
+- Enable rbd (Ceph) support.
+- rbd: Implement drive secrets
+  resolves: rhbz#1159030
+- virt-resize: Fix 'no space left on device' when resizing extended partition
+  resolves: rhbz#1172660
+- v2v: Update RHEV-APT to latest
+  resolves: rhbz#1186850
+- v2v: Update rhsrvany.exe to latest
+  resolves: rhbz#1187231
+- Drop dependency on selinux-policy
+  resolves: rhbz#1196705
+- Depend on fuse
+  resolves: rhbz#1201507
+- v2v: Allow configurable location for virtio drivers [1209225]
+- Various fixes for setting long labels
+  resolves: rhbz#1164708
+- Fix mknod APIs not stripping permission bits from mode
+  resolves: rhbz#1182463
+- Allow LIBGUESTFS_TRACE=0, LIBGUESTFS_DEBUG=true etc
+  resolves: rhbz#1175196
+- Fix typo in description of ping-daemon API
+  resolves: rhbz#1175676
+- Disable gfs2 subpackage on !x86-64 [1211333]
+
+* Mon Apr 13 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.24
+- Open RHEL 7.2 branch.
+- Import brew-overrides.sh into dist-git.
+- copy-patches.sh: Relax arbitrary requirement to split patches into
+  backports and RHEL 7 specific patches.
+- v2v: Add --vdsm-ovf-output option
+  resolves: rhbz#1176598
+- v2v: Fix -o vdsm to work with multiple data domains
+  resolves: rhbz#1176591
+- v2v: Support conversions of Windows >= 8
+  resolves: rhbz#1190669
+- v2v: Document that vCenter >= 5.0 is required
+  resolves: rhbz#1174200
+
+* Thu Feb  5 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.23
+- Fix virt-resize (and hence virt-builder --size) on guests using
+  UEFI bootloaders.
+
+* Mon Jan 26 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.22
+- aarch64: Increase default appliance memory size.
+- Make gfs2-utils conditional on x86, as it will not be supported on ARM.
+- inspection: aarch64: Backport fix for inspection of EFI guests.
+
+* Fri Jan 23 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.20
+- aarch64: Depend on AAVMF package.
+
+* Thu Jan 22 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.19
+- aarch64: Add support for AAVMF
+  resolves: rhbz#1184504
+
 * Mon Dec 15 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.18
 - v2v: Copy graphics password from source to destination
   resolves: rhbz#1174123
 - p2v: Allow ports to be reused and specify source port number
   resolves: rhbz#1167774
-- p2v: Fix "Conversion was successful" dialog appearing on failure (1167601)
+- p2v: Fix "Conversion was successful" dialog appearing on failure
+  resolves: rhbz#1167601
 
 * Wed Dec 10 2014 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.17
 - v2v: Fix modifications to default kernel for legacy grub.

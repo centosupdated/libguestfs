@@ -20,11 +20,11 @@ This fixes commit 3596165282ccf2c5896894ec4e9a71c6da788463.
 (cherry picked from commit ad78d1492b02eaf5d810e2f9d012a5fed4f4124b)
 ---
  v2v/input_libvirt_other.ml         |  5 ++++-
- v2v/input_libvirt_vcenter_https.ml | 46 ++++++++++++++++++++++++--------------
+ v2v/input_libvirt_vcenter_https.ml | 44 ++++++++++++++++++++++++--------------
  v2v/input_libvirt_xen_ssh.ml       | 10 ++++++---
- v2v/input_libvirtxml.ml            | 38 +++++++++++++++++++++----------
- v2v/input_libvirtxml.mli           | 17 ++++++++++++--
- 5 files changed, 81 insertions(+), 35 deletions(-)
+ v2v/input_libvirtxml.ml            | 38 +++++++++++++++++++++-----------
+ v2v/input_libvirtxml.mli           | 17 +++++++++++++--
+ 5 files changed, 80 insertions(+), 34 deletions(-)
 
 diff --git a/v2v/input_libvirt_other.ml b/v2v/input_libvirt_other.ml
 index a771aa1..9f3eedb 100644
@@ -100,7 +100,10 @@ index 71c2edd..56097e0 100644
        let readahead = readahead_for_copying in
 -      map_source_to_uri ?readahead
 -        verbose parsed_uri scheme server orig_path in
--
++      let backing_qemu_uri =
++        map_source_to_uri ?readahead
++          verbose parsed_uri scheme server orig_path in
+ 
 -    (* Rebase the qcow2 overlay to adjust the readahead parameter. *)
 -    let cmd =
 -      sprintf "qemu-img rebase -u -b %s %s"
@@ -108,10 +111,6 @@ index 71c2edd..56097e0 100644
 -    if verbose then printf "%s\n%!" cmd;
 -    if Sys.command cmd <> 0 then
 -      warning ~prog (f_"qemu-img rebase failed (ignored)")
-+      let backing_qemu_uri =
-+        map_source_to_uri ?readahead
-+          verbose parsed_uri scheme server orig_path in
-+
 +      (* Rebase the qcow2 overlay to adjust the readahead parameter. *)
 +      let cmd =
 +        sprintf "qemu-img rebase -u -b %s %s"

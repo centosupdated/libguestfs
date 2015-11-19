@@ -39,12 +39,14 @@ index 7dde9be..5d98a86 100644
 +          (match uri.uri_user with Some user -> " " ^ quote user | None -> "")
 +          (quote url) in
 +      let lines = external_command ~prog cmd in
-+
+ 
+-let session_cookie = ref ""
 +      let dump_response chan =
 +        fprintf chan "%s\n" cmd;
 +        List.iter (fun x -> fprintf chan "%s\n" x) lines
 +      in
-+
+ 
+-(* Map an ESX <source/> to a qemu URI using the cURL driver
 +      if verbose then dump_response stdout;
 +
 +      (* Look for the last HTTP/x.y NNN status code in the output. *)
@@ -98,8 +100,7 @@ index 7dde9be..5d98a86 100644
 +      else
 +        Some !session_cookie
 +    )
- 
--let session_cookie = ref ""
++
 +(* Helper function to extract the datacenter from a URI. *)
 +let get_datacenter uri scheme =
 +  let default_dc = "ha-datacenter" in
@@ -123,8 +124,7 @@ index 7dde9be..5d98a86 100644
 +    default_dc
 +  | _ ->                            (* Don't know, so guess. *)
 +    default_dc
- 
--(* Map an ESX <source/> to a qemu URI using the cURL driver
++
 +(* Map the <source/> string to a qemu URI using the cURL driver
   * in qemu.  The 'path' will be something like
   *

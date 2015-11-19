@@ -12,10 +12,10 @@ tests are done, this should be equivalent to the previous code.
 
 (cherry picked from commit 3596165282ccf2c5896894ec4e9a71c6da788463)
 ---
- v2v/input_libvirt.ml     | 32 +++++++++++++++++++++++---------
+ v2v/input_libvirt.ml     | 36 +++++++++++++++++++++++++-----------
  v2v/input_libvirtxml.ml  | 31 ++++++++++++-------------------
  v2v/input_libvirtxml.mli | 11 +----------
- 3 files changed, 36 insertions(+), 38 deletions(-)
+ 3 files changed, 38 insertions(+), 40 deletions(-)
 
 diff --git a/v2v/input_libvirt.ml b/v2v/input_libvirt.ml
 index e8b1345..9d2869f 100644
@@ -53,19 +53,21 @@ index e8b1345..9d2869f 100644
    method source () =
      if verbose then printf "input_libvirt_xen_ssh: source()\n%!";
  
-+    error_if_libvirt_backend ();
-+    error_if_no_ssh_agent ();
-+
-     (* Get the libvirt XML.  This also checks (as a side-effect)
-      * that the domain is not running.  (RHBZ#1138586)
-      *)
-     let xml = Domainxml.dumpxml ?conn:libvirt_uri guest in
+-    (* Get the libvirt XML.  This also checks (as a side-effect)
+-     * that the domain is not running.  (RHBZ#1138586)
+-     *)
+-    let xml = Domainxml.dumpxml ?conn:libvirt_uri guest in
 -
--    error_if_libvirt_backend ();
--    error_if_no_ssh_agent ();
+     error_if_libvirt_backend ();
+     error_if_no_ssh_agent ();
+ 
++    (* Get the libvirt XML.  This also checks (as a side-effect)
++     * that the domain is not running.  (RHBZ#1138586)
++     *)
++    let xml = Domainxml.dumpxml ?conn:libvirt_uri guest in
 +    let { s_disks = disks } as source =
 +      Input_libvirtxml.parse_libvirt_xml ~verbose xml in
- 
++
      let mapf = Xen.map_path_to_uri verbose parsed_uri scheme server in
 -    Input_libvirtxml.parse_libvirt_xml ~verbose
 -      ~map_source_file:mapf ~map_source_dev:mapf xml
