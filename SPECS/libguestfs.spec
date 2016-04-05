@@ -20,7 +20,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.28.1
-Release:       1.55%{?dist}
+Release:       1.55%{?dist}.2
 License:       LGPLv2+
 
 # Source and patches.
@@ -271,6 +271,10 @@ Patch0233:     0233-v2v-o-rhev-o-vdsm-Set-DefaultDisplayType-back-to-1-R.patch
 Patch0234:     0234-v2v-Move-anti-virus-AV-detection-code-to-a-separate-.patch
 Patch0235:     0235-v2v-Detect-AVG-Technologies-as-AV-software-RHBZ-1261.patch
 Patch0236:     0236-perl-Set-program-name-to-the-true-name-instead-of-pe.patch
+Patch0237:     0237-v2v-Use-libvirt-supplied-vmware-datacenterpath-if-av.patch
+Patch0238:     0238-v2v-update-URL-with-glance-metadata.patch
+Patch0239:     0239-v2v-glance-Add-OUTPUT-TO-GLANCE-section-to-the-docum.patch
+Patch0240:     0240-v2v-glance-Allow-Glance-backend-to-import-multiple-d.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1346,6 +1350,14 @@ cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
 
 %changelog
+* Thu Mar 10 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55.el7_2.3
+- v2v: Copy additional disks to Glance
+  resolves: rhbz#1316625
+
+* Tue Feb 09 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55.el7_2.1
+- virt-v2v pull dcpath from libvirt <vmware:datacenterpath>
+  resolves: rhbz#1305526
+
 * Mon Sep 14 2015 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55
 - Fix previous commit by applying the patch this time (1243493)
 
