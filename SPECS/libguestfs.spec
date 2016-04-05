@@ -466,7 +466,7 @@ guest filesystem that Linux and qemu can, including but not limited
 to: ext2/3/4, btrfs, FAT and NTFS, LVM, many different disk partition
 schemes, qcow, qcow2, vmdk.
 
-Libguestfs for Red Hat Enterprise Linux is split into several subpackages.
+Libguestfs for CentOS Linux is split into several subpackages.
 The basic subpackages are:
 
                libguestfs  C library
@@ -1350,6 +1350,9 @@ cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
 
 %changelog
+* Tue Apr  5 2016 Johnny Hughes <johnny@centos.org> - 1:1.28.1-1.55.el7_2.3
+- Manual Debranding
+
 * Thu Mar 10 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55.el7_2.3
 - v2v: Copy additional disks to Glance
   resolves: rhbz#1316625
