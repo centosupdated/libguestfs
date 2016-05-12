@@ -20,7 +20,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.28.1
-Release:       1.55%{?dist}.2
+Release:       1.55%{?dist}.4
 License:       LGPLv2+
 
 # Source and patches.
@@ -275,6 +275,7 @@ Patch0237:     0237-v2v-Use-libvirt-supplied-vmware-datacenterpath-if-av.patch
 Patch0238:     0238-v2v-update-URL-with-glance-metadata.patch
 Patch0239:     0239-v2v-glance-Add-OUTPUT-TO-GLANCE-section-to-the-docum.patch
 Patch0240:     0240-v2v-glance-Allow-Glance-backend-to-import-multiple-d.patch
+Patch0241:     0241-sysprep-machine_id-simplify-implementation.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -466,7 +467,7 @@ guest filesystem that Linux and qemu can, including but not limited
 to: ext2/3/4, btrfs, FAT and NTFS, LVM, many different disk partition
 schemes, qcow, qcow2, vmdk.
 
-Libguestfs for CentOS Linux is split into several subpackages.
+Libguestfs for Red Hat Enterprise Linux is split into several subpackages.
 The basic subpackages are:
 
                libguestfs  C library
@@ -1350,8 +1351,9 @@ cp %{SOURCE7} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
 
 %changelog
-* Tue Apr  5 2016 Johnny Hughes <johnny@centos.org> - 1:1.28.1-1.55.el7_2.3
-- Manual Debranding
+* Wed Apr 27 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55.el7_2.4
+- virt-sysprep: Fix incorrect SELinux context on /etc/machine-id
+  resolves: rhbz#1330644
 
 * Thu Mar 10 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.28.1-1.55.el7_2.3
 - v2v: Copy additional disks to Glance
