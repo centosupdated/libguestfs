@@ -1,0 +1,27 @@
+From 9c51d502dee18a07950fac664773993bcc2350af Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Fri, 1 Apr 2016 10:01:32 +0100
+Subject: [PATCH] launch: direct: Add a comment about use of -display none.
+
+No functional change.
+
+(cherry picked from commit 77e1ac5a9737d2bc6fc963baa2c2c8f1b8f1b92d)
+---
+ src/launch-direct.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/launch-direct.c b/src/launch-direct.c
+index 25c97a7..92b45fd 100644
+--- a/src/launch-direct.c
++++ b/src/launch-direct.c
+@@ -376,6 +376,7 @@ launch_direct (guestfs_h *g, void *datav, const char *arg)
+   if (qemu_supports (g, data, "-nodefaults"))
+     ADD_CMDLINE ("-nodefaults");
+ 
++  /* This disables the host-side display (SDL, Gtk). */
+   ADD_CMDLINE ("-display");
+   ADD_CMDLINE ("none");
+ 
+-- 
+1.8.3.1
+
