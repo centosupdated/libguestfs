@@ -9,7 +9,7 @@ This reverts commit 8f3a2ca5358d5601be7a9247b6d08193c4e2da46.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/appliance/packagelist.in b/appliance/packagelist.in
-index 70af72d..4696a73 100644
+index 70af72d2..4696a73 100644
 --- a/appliance/packagelist.in
 +++ b/appliance/packagelist.in
 @@ -184,7 +184,7 @@ ifelse(MAGEIA,1,
@@ -22,5 +22,5 @@ index 70af72d..4696a73 100644
    gfs2-utils
    grub
 -- 
-1.8.3.1
+2.7.4
 

@@ -34,5 +34,5 @@ index d168b5e..1f38a0e 100755
  
  $UDEVD --daemon #--debug
 -- 
-1.8.3.1
+2.7.4
 

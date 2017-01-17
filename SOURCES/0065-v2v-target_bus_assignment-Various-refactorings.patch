@@ -79,5 +79,5 @@ index eb3ed58..0546004 100644
 +(* Return true if slot i is empty in the bus. *)
 +and slot_is_empty bus i = i >= Array.length !bus || !bus.(i) = BusSlotEmpty
 -- 
-1.8.3.1
+2.7.4
 

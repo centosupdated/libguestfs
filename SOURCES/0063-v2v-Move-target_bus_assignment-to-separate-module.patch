@@ -273,5 +273,5 @@ index c73482b..f2f1cff 100644
  and preserve_overlays overlays src_name =
    let overlay_dir = (open_guestfs ())#get_cachedir () in
 -- 
-1.8.3.1
+2.7.4
 

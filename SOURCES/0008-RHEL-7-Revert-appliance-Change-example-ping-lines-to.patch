@@ -24,5 +24,5 @@ index 311a0d4..a36d52b 100755
      echo -n "uptime: "; cat /proc/uptime
  fi
 -- 
-1.8.3.1
+2.7.4
 

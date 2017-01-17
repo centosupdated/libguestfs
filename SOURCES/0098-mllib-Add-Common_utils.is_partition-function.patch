@@ -247,5 +247,5 @@ index 5d0ce95..5bffbfe 100644
  	$(top_builddir)/mllib/regedit.cmo \
  	stringMap.cmo \
 -- 
-1.8.3.1
+2.7.4
 

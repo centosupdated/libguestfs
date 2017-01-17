@@ -23,5 +23,5 @@ index 17745b2..487e198 100644
  
  test-virt-p2v-pxe.vmlinuz test-virt-p2v-pxe.initramfs: stamp-test-virt-p2v-pxe-kernel
 -- 
-1.8.3.1
+2.7.4
 

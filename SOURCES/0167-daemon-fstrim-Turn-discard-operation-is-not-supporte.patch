@@ -49,5 +49,5 @@ index a515c4c..6cadc32 100644
  different operation that turns free space in the filesystem
  into zeroes.  It is valid to call C<guestfs_fstrim> either
 -- 
-1.8.3.1
+2.7.4
 

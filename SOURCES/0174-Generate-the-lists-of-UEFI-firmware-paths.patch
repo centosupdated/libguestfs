@@ -621,5 +621,5 @@ index 4daf38c..bdabab4 100644
  val compare_app2_versions : Guestfs.application2 -> Guestfs.application2 -> int
  (** Compare two app versions. *)
 -- 
-1.8.3.1
+2.7.4
 

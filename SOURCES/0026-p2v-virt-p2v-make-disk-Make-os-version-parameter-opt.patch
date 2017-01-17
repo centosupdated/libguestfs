@@ -126,5 +126,5 @@ index d401097..79bf499 100644
     -drive file=/var/tmp/p2v.img,if=virtio,index=0 \
     -drive file=/var/tmp/guest.img,if=virtio,index=1
 -- 
-1.8.3.1
+2.7.4
 

@@ -23,5 +23,5 @@ index 04b0e94..e7cb325 100644
       "%s"                       /* root=appliance_dev */
       " %s"                      /* selinux */
 -- 
-1.8.3.1
+2.7.4
 

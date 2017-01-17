@@ -70,5 +70,5 @@ index c7bfa24..214b5cd 100755
  
  guestfish --network -N test-rsync.img=fs -m /dev/sda1 <<EOF
 -- 
-1.8.3.1
+2.7.4
 

@@ -42,5 +42,5 @@ index 52f73ec..cbaf4f3 100644
      /* It's possible in future other formats will support discard, but
       * currently (qemu 1.7) none of them do.
 -- 
-1.8.3.1
+2.7.4
 

@@ -46,5 +46,5 @@ index 022eaab..9ab228a 100644
      ansi_magenta ();
      for (j = 0; j < last_free_column; ++j) {
 -- 
-1.8.3.1
+2.7.4
 

@@ -69,5 +69,5 @@ index a4fc987..1bc349a 100644
      slen = strlen (sentinel);
      if (memmem (buf, len, sentinel, slen) != NULL)
 -- 
-1.8.3.1
+2.7.4
 

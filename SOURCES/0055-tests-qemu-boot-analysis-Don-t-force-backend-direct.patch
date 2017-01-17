@@ -124,5 +124,5 @@ index f4c1d6c..37d8b3c 100644
        assert (len == 0 || message[len-1] != '\r');
      }
 -- 
-1.8.3.1
+2.7.4
 

@@ -68,5 +68,5 @@ index b54f971..de2a4b2 100644
        /* See comment about this in miniexpect.c. */
        if (errno == EIO)
 -- 
-1.8.3.1
+2.7.4
 

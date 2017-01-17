@@ -82,5 +82,5 @@ index 38ca4a5..4b87301 100644
  ignore_errors (void *ignore, virErrorPtr ignore2)
  {
 -- 
-1.8.3.1
+2.7.4
 

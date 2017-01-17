@@ -14,7 +14,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.32.7
-Release:       3%{?dist}
+Release:       3%{?dist}.2
 License:       LGPLv2+
 
 # Source and patches.
@@ -213,6 +213,15 @@ Patch0177:     0177-RHEL-7-p2v-Fix-build-warning.patch
 Patch0178:     0178-lib-Don-t-assert-fail-if-port-is-missing-in-XML-RHBZ.patch
 Patch0179:     0179-tests-Add-a-regression-test-for-RHBZ-1370424.patch
 Patch0180:     0180-tests-add-rhbz1370424.xml-to-EXTRA_DIST.patch
+Patch0181:     0181-inspect-change-is_root-flag-into-enum.patch
+Patch0182:     0182-inspect-mark-CoreOS-usr-partitions-with-own-USR-role.patch
+Patch0183:     0183-inspect-fix-existance-check-of-dev-mapper-devices.patch
+Patch0184:     0184-inspect-gather-info-from-usr-filesystems-as-well-RHB.patch
+Patch0185:     0185-appliance-Disable-EDD-edd-off-RHBZ-1404287.patch
+Patch0186:     0186-v2v-o-vdsm-Add-vdsm-compat-flag.-o-rhev-Drop-support.patch
+Patch0187:     0187-virt-v2v-Support-for-ova-exported-from-AWS-RHBZ-1371.patch
+Patch0188:     0188-v2v-i-disk-Move-code-that-creates-name-from-disk-to-.patch
+Patch0189:     0189-v2v-i-ova-Derive-the-name-from-the-OVA-filename.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -405,7 +414,7 @@ guest filesystem that Linux and qemu can, including but not limited
 to: ext2/3/4, btrfs, FAT and NTFS, LVM, many different disk partition
 schemes, qcow, qcow2, vmdk.
 
-Libguestfs for CentOS Linux is split into several subpackages.
+Libguestfs for Red Hat Enterprise Linux is split into several subpackages.
 The basic subpackages are:
 
                libguestfs  C library
@@ -1045,6 +1054,14 @@ move_to rsync           zz-packages-rsync
 move_to xfsprogs        zz-packages-xfs
 popd
 
+# If there is a bogus dependency on kernel-rt, rename it to 'kernel'
+# instead.  This happens when the version of kernel-rt in brew is
+# greater than the version of kernel (kernel-rt 'Provides: kernel').
+pushd $RPM_BUILD_ROOT%{_libdir}/guestfs/supermin.d
+sed 's/^kernel-rt$/kernel/' < packages > packages-t
+mv packages-t packages
+popd
+
 # Guestfish colour prompts.
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
 install -m 0644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
@@ -1334,8 +1351,18 @@ rm ocaml/html/.gitignore
 
 
 %changelog
-* Mon Nov 14 2016 Johnny Hughes <johnny@centos.org>  - 1:1.32.7-3
-- Manual Debranding
+* Thu Dec 22 2016 Pino Toscano <ptoscano@redhat.com> - 1:1.32.7-3.el7_3.2
+- v2v: improve import compatibility with OVAs produced by AWS
+  resolves: rhbz#1408124
+- Avoid spurious dependency on kernel-rt.
+
+* Wed Dec 21 2016 Pino Toscano <ptoscano@redhat.com> - 1:1.32.7-3.el7_3.1
+- Fix inspection with UsrMove and /usr in a separate partition
+  resolves: rhbz#1406289
+- Disable EDD when launching the appliance
+  resolves: rhbz#1406393
+- v2v: add --vdsm-compat=1.1 flag for VDSM
+  resolves: rhbz#1406854
 
 * Tue Aug 30 2016 Richard W.M. Jones <rjones@redhat.com> - 1:1.32.7-3
 - Rebase to libguestfs 1.32 in RHEL 7.3

@@ -102,5 +102,5 @@ index 93c4c55..f4adde4 100644
        config->password && strlen (config->password) > 0) {
      CLEANUP_FREE char *ssh_message = NULL;
 -- 
-1.8.3.1
+2.7.4
 

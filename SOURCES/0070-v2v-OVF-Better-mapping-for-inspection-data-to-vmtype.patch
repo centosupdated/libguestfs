@@ -104,5 +104,5 @@ index 8dc3fea..f1d8de5 100644
  
  (* Determine the ovf:OperatingSystemSection_Type from libguestfs
 -- 
-1.8.3.1
+2.7.4
 
