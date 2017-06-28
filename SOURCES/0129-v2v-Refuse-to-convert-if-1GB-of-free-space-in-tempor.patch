@@ -140,5 +140,5 @@ index 4ea02ab..c68bcb5 100644
  
  Nothing in virt-v2v inherently needs root access, and it will run just
 -- 
-2.7.4
+1.8.3.1
 

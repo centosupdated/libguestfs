@@ -134,5 +134,5 @@ index d4058ac..a5f3f9e 100644
  gobject/src/optargs-hivex_open.c
  gobject/src/optargs-inspect_get_icon.c
 -- 
-2.7.4
+1.8.3.1
 

@@ -28,5 +28,5 @@ index ff8f5df..3b76486 100755
  # Update the system clock.
  hwclock -u -s
 -- 
-2.7.4
+1.8.3.1
 

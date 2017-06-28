@@ -203,5 +203,5 @@ index e805291..db2a125 100644
  static void
  check_for_duplicated_bsd_root (guestfs_h *g)
 -- 
-2.7.4
+1.8.3.1
 

@@ -600,5 +600,5 @@ index bcb7841..c0239ff 100755
 -grep -sq -- '-drive file=ssh://rich@example.com/disk.img,' "$DEBUG_QEMU_FILE" || fail
 -rm "$DEBUG_QEMU_FILE"
 -- 
-2.7.4
+1.8.3.1
 

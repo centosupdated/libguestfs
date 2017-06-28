@@ -34,5 +34,5 @@ index a3b4af9..764b0f8 100644
    gtk_misc_set_alignment (GTK_MISC (log_label), 0., 0.5);
    gtk_misc_set_padding (GTK_MISC (log_label), 10, 10);
 -- 
-2.7.4
+1.8.3.1
 

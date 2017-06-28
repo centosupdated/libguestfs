@@ -53,5 +53,5 @@ index e82c476..e805291 100644
  
      /* CoreOS is designed to contain 2 /usr partitions (USR-A, USR-B):
 -- 
-2.7.4
+1.8.3.1
 

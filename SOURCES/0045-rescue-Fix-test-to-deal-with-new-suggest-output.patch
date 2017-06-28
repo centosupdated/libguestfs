@@ -29,5 +29,5 @@ index e3cb59d..a8b41e2 100755
      cat virt-rescue-suggest.out
      exit 1
 -- 
-2.7.4
+1.8.3.1
 

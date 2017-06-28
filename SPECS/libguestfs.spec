@@ -14,7 +14,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.32.7
-Release:       3%{?dist}.2
+Release:       3%{?dist}.3
 License:       LGPLv2+
 
 # Source and patches.
@@ -222,6 +222,7 @@ Patch0186:     0186-v2v-o-vdsm-Add-vdsm-compat-flag.-o-rhev-Drop-support.patch
 Patch0187:     0187-virt-v2v-Support-for-ova-exported-from-AWS-RHBZ-1371.patch
 Patch0188:     0188-v2v-i-disk-Move-code-that-creates-name-from-disk-to-.patch
 Patch0189:     0189-v2v-i-ova-Derive-the-name-from-the-OVA-filename.patch
+patch0190:     0190-v2v-o-glance-set-all-properties-during-creation-RHBZ.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1351,6 +1352,10 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Fri May 19 2017 Richard W.M. Jones <rjones@redhat.com> - 1:1.32.7-3.el7_3.3
+- v2v: -o glance: set all properties during creation
+  resolves: rhbz#1452570
+
 * Thu Dec 22 2016 Pino Toscano <ptoscano@redhat.com> - 1:1.32.7-3.el7_3.2
 - v2v: improve import compatibility with OVAs produced by AWS
   resolves: rhbz#1408124

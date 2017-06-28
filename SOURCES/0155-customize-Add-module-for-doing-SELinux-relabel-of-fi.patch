@@ -244,5 +244,5 @@ index 46cc324..b689aef 100644
  	$(top_builddir)/customize/subscription_manager.cmo \
  	$(top_builddir)/customize/customize_cmdline.cmo \
 -- 
-2.7.4
+1.8.3.1
 

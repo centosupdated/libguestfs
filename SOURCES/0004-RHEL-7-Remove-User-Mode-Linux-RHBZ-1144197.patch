@@ -68,5 +68,5 @@ index 0e2149e..38be7a8 100644
  static int
  shutdown_uml (guestfs_h *g, void *datav, int check_for_errors)
 -- 
-2.7.4
+1.8.3.1
 

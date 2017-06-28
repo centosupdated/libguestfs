@@ -38,5 +38,5 @@ index 55b1a35..6793d57 100755
  # Increase the SCSI timeout so we can read remote images.
  shopt -s nullglob
 -- 
-2.7.4
+1.8.3.1
 

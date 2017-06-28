@@ -28,5 +28,5 @@ index d35fb49..1c57d05 100644
      FIND ("supermin:mini-initrd", 0,
            data->events[j].source == GUESTFS_EVENT_APPLIANCE &&
 -- 
-2.7.4
+1.8.3.1
 

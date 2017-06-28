@@ -44,5 +44,5 @@ index 229069f..40b4810 100644
        * currently provide EFI, and if the device is compiled in it
        * will try to call the EFI function GetTime unconditionally
 -- 
-2.7.4
+1.8.3.1
 

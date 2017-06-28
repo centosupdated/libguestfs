@@ -155,5 +155,5 @@ index 7e3ead5..f8717fc 100644
   * will return non-NULL even if the file/directory does not exist.
   * You have to call guestfs_is_file{,_opts} etc.
 -- 
-2.7.4
+1.8.3.1
 

@@ -24,5 +24,5 @@ index 5ffe3d8..9e9043a 100644
                      size_gb ? size_gb : "", model ? model : "",
                      serial ? "s/n " : "", serial ? serial : "") == -1)
 -- 
-2.7.4
+1.8.3.1
 

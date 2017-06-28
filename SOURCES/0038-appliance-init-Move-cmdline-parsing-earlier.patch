@@ -92,5 +92,5 @@ index 239b50e..55b1a35 100755
      cmd="$cmd --channel $guestfs_channel"
    fi
 -- 
-2.7.4
+1.8.3.1
 

@@ -25,5 +25,5 @@ index 09a78ef..905d1e3 100644
            strstr (data->events[j].message, "ftrace: allocating"),
            1);
 -- 
-2.7.4
+1.8.3.1
 
