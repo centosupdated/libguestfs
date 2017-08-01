@@ -1,17 +1,17 @@
-From 9fe323359240b77e8feb6104fc1518084ed8ecf9 Mon Sep 17 00:00:00 2001
+From 07dfad456fb78bbb5c3c1342f45c48dff4db2c36 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 19 Sep 2014 13:38:20 +0100
 Subject: [PATCH] RHEL 7: Remove User-Mode Linux (RHBZ#1144197).
 
 This isn't supported in RHEL 7.
 ---
- src/launch-uml.c | 13 +++++++++++++
+ lib/launch-uml.c | 13 +++++++++++++
  1 file changed, 13 insertions(+)
 
-diff --git a/src/launch-uml.c b/src/launch-uml.c
-index 0e2149e..38be7a8 100644
---- a/src/launch-uml.c
-+++ b/src/launch-uml.c
+diff --git a/lib/launch-uml.c b/lib/launch-uml.c
+index c391af3..3033daa 100644
+--- a/lib/launch-uml.c
++++ b/lib/launch-uml.c
 @@ -44,7 +44,9 @@ struct backend_uml_data {
    char umid[UML_UMID_LEN+1];    /* umid=<...> unique ID. */
  };
@@ -48,7 +48,7 @@ index 0e2149e..38be7a8 100644
    struct backend_uml_data *data = datav;
    CLEANUP_FREE_STRINGSBUF DECLARE_STRINGSBUF (cmdline);
    int console_sock = -1, daemon_sock = -1;
-@@ -488,8 +498,10 @@ launch_uml (guestfs_h *g, void *datav, const char *arg)
+@@ -486,8 +496,10 @@ launch_uml (guestfs_h *g, void *datav, const char *arg)
    }
    g->state = CONFIG;
    return -1;
@@ -59,7 +59,7 @@ index 0e2149e..38be7a8 100644
  /* This is called from the forked subprocess just before vmlinux runs,
   * so it can just print the message straight to stderr, where it will
   * be picked up and funnelled through the usual appliance event API.
-@@ -519,6 +531,7 @@ print_vmlinux_command_line (guestfs_h *g, char **argv)
+@@ -517,6 +529,7 @@ print_vmlinux_command_line (guestfs_h *g, char **argv)
  
    fputc ('\n', stderr);
  }
@@ -68,5 +68,5 @@ index 0e2149e..38be7a8 100644
  static int
  shutdown_uml (guestfs_h *g, void *datav, int check_for_errors)
 -- 
-1.8.3.1
+2.9.4
 

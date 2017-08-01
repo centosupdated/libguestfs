@@ -1,23 +1,25 @@
-From 46238a80e68fcb4c8b65b6f4aab050aa0316a8e7 Mon Sep 17 00:00:00 2001
+From ee68d9b7941ced89bc91878f09eb528773e624db Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL 7: Remove 9p APIs from RHEL (RHBZ#921710).
 
 ---
- Makefile.am          |   2 +-
- daemon/9p.c          | 221 ---------------------------------------------------
- daemon/Makefile.am   |   1 -
- generator/actions.ml |  23 ------
- gobject/Makefile.inc |   2 -
- po/POTFILES          |   2 -
- 6 files changed, 1 insertion(+), 250 deletions(-)
+ Makefile.am               |   2 +-
+ daemon/9p.c               | 225 ----------------------------------------------
+ daemon/Makefile.am        |   1 -
+ docs/C_SOURCE_FILES       |   1 -
+ generator/actions_core.ml |  21 -----
+ generator/proc_nr.ml      |   2 -
+ gobject/Makefile.inc      |   2 -
+ po/POTFILES               |   2 -
+ 8 files changed, 1 insertion(+), 255 deletions(-)
  delete mode 100644 daemon/9p.c
 
 diff --git a/Makefile.am b/Makefile.am
-index 524e397..c77fc34 100644
+index 12486de..14b277a 100644
 --- a/Makefile.am
 +++ b/Makefile.am
-@@ -71,7 +71,7 @@ SUBDIRS += tests/xfs
+@@ -73,7 +73,7 @@ SUBDIRS += tests/xfs
  SUBDIRS += tests/charsets
  SUBDIRS += tests/xml
  SUBDIRS += tests/mount-local
@@ -28,10 +30,10 @@ index 524e397..c77fc34 100644
  SUBDIRS += tests/disk-labels
 diff --git a/daemon/9p.c b/daemon/9p.c
 deleted file mode 100644
-index a9e36d1..0000000
+index bd564a5..0000000
 --- a/daemon/9p.c
 +++ /dev/null
-@@ -1,221 +0,0 @@
+@@ -1,225 +0,0 @@
 -/* libguestfs - the guestfsd daemon
 - * Copyright (C) 2011 Red Hat Inc.
 - *
@@ -105,9 +107,13 @@ index a9e36d1..0000000
 -    if (d == NULL) break;
 -
 -    if (STRPREFIX (d->d_name, "virtio")) {
--      char mount_tag_path[256];
--      snprintf (mount_tag_path, sizeof mount_tag_path,
--                BUS_PATH "/%s/mount_tag", d->d_name);
+-      CLEANUP_FREE char *mount_tag_path = NULL;
+-      if (asprintf (&mount_tag_path, BUS_PATH "/%s/mount_tag",
+-                    d->d_name) == -1) {
+-        reply_with_perror ("asprintf");
+-        closedir (dir);
+-        return NULL;
+-      }
 -
 -      /* A bit unclear, but it looks like the virtio transport allows
 -       * the mount tag length to be unlimited (or up to 65536 bytes).
@@ -254,28 +260,39 @@ index a9e36d1..0000000
 -  return 0;
 -}
 diff --git a/daemon/Makefile.am b/daemon/Makefile.am
-index 997d89f..20a6289 100644
+index 9381742..0670cda 100644
 --- a/daemon/Makefile.am
 +++ b/daemon/Makefile.am
-@@ -83,7 +83,6 @@ endif
- # https://rwmj.wordpress.com/2015/09/30/make-and-queuing-theory/#content
+@@ -48,7 +48,6 @@ endif
  guestfsd_SOURCES = \
- 	stubs.c \
+ 	../common/errnostring/errnostring.h \
+ 	../common/protocol/guestfs_protocol.h \
 -	9p.c \
  	acl.c \
  	actions.h \
  	available.c \
-diff --git a/generator/actions.ml b/generator/actions.ml
-index 304fd80..9248ded 100644
---- a/generator/actions.ml
-+++ b/generator/actions.ml
-@@ -9359,29 +9359,6 @@ This returns true iff the device exists and contains all zero bytes.
+diff --git a/docs/C_SOURCE_FILES b/docs/C_SOURCE_FILES
+index 26abcc9..608eaea 100644
+--- a/docs/C_SOURCE_FILES
++++ b/docs/C_SOURCE_FILES
+@@ -49,7 +49,6 @@ common/windows/windows.h
+ customize/crypt-c.c
+ customize/dummy.c
+ customize/perl_edit-c.c
+-daemon/9p.c
+ daemon/acl.c
+ daemon/actions.h
+ daemon/augeas.c
+diff --git a/generator/actions_core.ml b/generator/actions_core.ml
+index ed89f74..2567981 100644
+--- a/generator/actions_core.ml
++++ b/generator/actions_core.ml
+@@ -6372,27 +6372,6 @@ This returns true iff the device exists and contains all zero bytes.
  Note that for large devices this can take a long time to run." };
  
    { defaults with
 -    name = "list_9p"; added = (1, 11, 12);
 -    style = RStringList "mounttags", [], [];
--    proc_nr = Some 285;
 -    shortdesc = "list 9p filesystems";
 -    longdesc = "\
 -List all 9p filesystems attached to the guest.  A list of
@@ -284,7 +301,6 @@ index 304fd80..9248ded 100644
 -  { defaults with
 -    name = "mount_9p"; added = (1, 11, 12);
 -    style = RErr, [String "mounttag"; String "mountpoint"], [OString "options"];
--    proc_nr = Some 286;
 -    camel_name = "Mount9P";
 -    shortdesc = "mount 9p filesystem";
 -    longdesc = "\
@@ -298,21 +314,34 @@ index 304fd80..9248ded 100644
 -  { defaults with
      name = "list_dm_devices"; added = (1, 11, 15);
      style = RStringList "devices", [], [];
-     proc_nr = Some 287;
+     shortdesc = "list device mapper devices";
+diff --git a/generator/proc_nr.ml b/generator/proc_nr.ml
+index b3be319..7f92e04 100644
+--- a/generator/proc_nr.ml
++++ b/generator/proc_nr.ml
+@@ -295,8 +295,6 @@ let proc_nr = [
+ 282, "internal_autosync";
+ 283, "is_zero";
+ 284, "is_zero_device";
+-285, "list_9p";
+-286, "mount_9p";
+ 287, "list_dm_devices";
+ 288, "ntfsresize";
+ 289, "btrfs_filesystem_resize";
 diff --git a/gobject/Makefile.inc b/gobject/Makefile.inc
-index 3bb8041..20c98ff 100644
+index 8fa8599..7a52726 100644
 --- a/gobject/Makefile.inc
 +++ b/gobject/Makefile.inc
-@@ -87,7 +87,6 @@ guestfs_gobject_headers= \
-   include/guestfs-gobject/optargs-mkfs_btrfs.h \
+@@ -92,7 +92,6 @@ guestfs_gobject_headers= \
+   include/guestfs-gobject/optargs-mksquashfs.h \
    include/guestfs-gobject/optargs-mkswap.h \
    include/guestfs-gobject/optargs-mktemp.h \
 -  include/guestfs-gobject/optargs-mount_9p.h \
    include/guestfs-gobject/optargs-mount_local.h \
    include/guestfs-gobject/optargs-ntfsclone_out.h \
    include/guestfs-gobject/optargs-ntfsfix.h \
-@@ -173,7 +172,6 @@ guestfs_gobject_sources= \
-   src/optargs-mkfs_btrfs.c \
+@@ -184,7 +183,6 @@ guestfs_gobject_sources= \
+   src/optargs-mksquashfs.c \
    src/optargs-mkswap.c \
    src/optargs-mktemp.c \
 -  src/optargs-mount_9p.c \
@@ -320,19 +349,19 @@ index 3bb8041..20c98ff 100644
    src/optargs-ntfsclone_out.c \
    src/optargs-ntfsfix.c \
 diff --git a/po/POTFILES b/po/POTFILES
-index d025941..d4058ac 100644
+index 904e751..143d1cd 100644
 --- a/po/POTFILES
 +++ b/po/POTFILES
-@@ -14,7 +14,6 @@ cat/ls.c
- cat/visit.c
- customize/crypt-c.c
+@@ -39,7 +39,6 @@ customize/crypt-c.c
+ customize/dummy.c
  customize/perl_edit-c.c
+ customize/test-password.pl
 -daemon/9p.c
  daemon/acl.c
  daemon/augeas.c
  daemon/available.c
-@@ -213,7 +212,6 @@ gobject/src/optargs-mkfs.c
- gobject/src/optargs-mkfs_btrfs.c
+@@ -266,7 +265,6 @@ gobject/src/optargs-mkfs_btrfs.c
+ gobject/src/optargs-mksquashfs.c
  gobject/src/optargs-mkswap.c
  gobject/src/optargs-mktemp.c
 -gobject/src/optargs-mount_9p.c
@@ -340,5 +369,5 @@ index d025941..d4058ac 100644
  gobject/src/optargs-ntfsclone_out.c
  gobject/src/optargs-ntfsfix.c
 -- 
-1.8.3.1
+2.9.4
 

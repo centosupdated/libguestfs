@@ -6,7 +6,7 @@ set -e
 # directory.  Use it like this:
 #   ./copy-patches.sh
 
-rhel_version=7.3
+rhel_version=7.4
 
 # Check we're in the right directory.
 if [ ! -f libguestfs.spec ]; then
@@ -24,13 +24,14 @@ fi
 
 # Get the base version of libguestfs.
 version=`grep '^Version:' libguestfs.spec | awk '{print $2}'`
+tag="v$version"
 
 # Remove any existing patches.
 git rm -f [0-9]*.patch ||:
 rm -f [0-9]*.patch
 
 # Get the patches.
-(cd $git_checkout; rm -f [0-9]*.patch; git format-patch -N $version)
+(cd $git_checkout; rm -f [0-9]*.patch; git format-patch -N $tag)
 mv $git_checkout/[0-9]*.patch .
 
 # Remove any not to be applied.

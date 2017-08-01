@@ -1,4 +1,4 @@
-From 6d6400678ed8c13071ff78e955e811182757037c Mon Sep 17 00:00:00 2001
+From 8d2911ce34aca7ba67c9921fb8cb9207e2215fa8 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 10 Oct 2014 17:45:39 +0100
 Subject: [PATCH] RHEL 7: Revert "appliance: add dhcp-client on Mageia"
@@ -9,10 +9,10 @@ This reverts commit 8f3a2ca5358d5601be7a9247b6d08193c4e2da46.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/appliance/packagelist.in b/appliance/packagelist.in
-index 70af72d2..4696a73 100644
+index 8ed3afe..0477bfc 100644
 --- a/appliance/packagelist.in
 +++ b/appliance/packagelist.in
-@@ -184,7 +184,7 @@ ifelse(MAGEIA,1,
+@@ -188,7 +188,7 @@ ifelse(MAGEIA,1,
    chkconfig /* for /etc/init.d */
    cdrkit-genisoimage
    cdrkit-isotools
@@ -22,5 +22,5 @@ index 70af72d2..4696a73 100644
    gfs2-utils
    grub
 -- 
-1.8.3.1
+2.9.4
 

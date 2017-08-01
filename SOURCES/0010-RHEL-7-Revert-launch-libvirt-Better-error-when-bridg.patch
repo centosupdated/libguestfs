@@ -1,4 +1,4 @@
-From e43178e3a02b89cf7119be371c9eab4b8101bff3 Mon Sep 17 00:00:00 2001
+From 39c453f02083fa1b17a826a3b44b3405b601d792 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 21 Sep 2015 12:38:50 -0400
 Subject: [PATCH] RHEL 7: Revert "launch: libvirt: Better error when bridge /
@@ -6,14 +6,14 @@ Subject: [PATCH] RHEL 7: Revert "launch: libvirt: Better error when bridge /
 
 This reverts commit edcd02a965ae6675c0ee9ecd8d98a1a641c6ef60.
 ---
- src/launch-libvirt.c | 47 -----------------------------------------------
+ lib/launch-libvirt.c | 47 -----------------------------------------------
  1 file changed, 47 deletions(-)
 
-diff --git a/src/launch-libvirt.c b/src/launch-libvirt.c
-index 38ca4a5..4b87301 100644
---- a/src/launch-libvirt.c
-+++ b/src/launch-libvirt.c
-@@ -156,7 +156,6 @@ static int is_blk (const char *path);
+diff --git a/lib/launch-libvirt.c b/lib/launch-libvirt.c
+index bc5d4d2..0c2879d 100644
+--- a/lib/launch-libvirt.c
++++ b/lib/launch-libvirt.c
+@@ -155,7 +155,6 @@ static int is_blk (const char *path);
  static void ignore_errors (void *ignore, virErrorPtr ignore2);
  static void set_socket_create_context (guestfs_h *g);
  static void clear_socket_create_context (guestfs_h *g);
@@ -21,7 +21,7 @@ index 38ca4a5..4b87301 100644
  
  #if HAVE_LIBSELINUX
  static void selinux_warning (guestfs_h *g, const char *func, const char *selinux_op, const char *data);
-@@ -423,9 +422,6 @@ launch_libvirt (guestfs_h *g, void *datav, const char *libvirt_uri)
+@@ -437,9 +436,6 @@ launch_libvirt (guestfs_h *g, void *datav, const char *libvirt_uri)
      guestfs_int_get_backend_setting_bool (g, "internal_libvirt_norelabel_disks");
    guestfs_pop_error_handler (g);
  
@@ -31,7 +31,7 @@ index 38ca4a5..4b87301 100644
    /* Locate and/or build the appliance. */
    TRACE0 (launch_build_libvirt_appliance_start);
  
-@@ -1979,49 +1975,6 @@ is_blk (const char *path)
+@@ -2009,49 +2005,6 @@ is_blk (const char *path)
    return S_ISBLK (statbuf.st_mode);
  }
  
@@ -82,5 +82,5 @@ index 38ca4a5..4b87301 100644
  ignore_errors (void *ignore, virErrorPtr ignore2)
  {
 -- 
-1.8.3.1
+2.9.4
 

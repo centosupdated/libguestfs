@@ -1,4 +1,4 @@
-From bad8f20afb430335fe956354233dc5b7fc2d583c Mon Sep 17 00:00:00 2001
+From d40e0b93a58edc9c67184e0108731556bc44b46f Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 2 Oct 2014 16:44:00 +0100
 Subject: [PATCH] RHEL 7: Revert "tests: rsync: Skip this test when the backend
@@ -10,12 +10,12 @@ This reverts commit 765dc6237ce7b93dd2f33d99be53eae92e048a7a.
  1 file changed, 7 insertions(+), 28 deletions(-)
 
 diff --git a/tests/rsync/test-rsync.sh b/tests/rsync/test-rsync.sh
-index c7bfa24..214b5cd 100755
+index c6d98cf..2463962 100755
 --- a/tests/rsync/test-rsync.sh
 +++ b/tests/rsync/test-rsync.sh
-@@ -33,33 +33,10 @@ if ! rsync --help >/dev/null 2>&1; then
-     exit 77
- fi
+@@ -26,33 +26,10 @@ skip_if_skipped
+ skip_unless rsync --help
+ skip_unless_feature_available rsync
  
 -# Get host IP address.  XXX Bit of a hack.
 -backend="$(guestfish get-backend)"
@@ -49,9 +49,9 @@ index c7bfa24..214b5cd 100755
 +    exit 77
 +fi
  
- # If rsync is not available, bail.
- if ! guestfish -a /dev/null run : available rsync; then
-@@ -79,7 +56,7 @@ port="$(awk 'BEGIN{srand(); print 65000+int(500*rand())}' </dev/null)"
+ pwd="$(pwd)"
+ datadir="$(cd ../../test-data/files && pwd)"
+@@ -66,7 +43,7 @@ port="$(awk 'BEGIN{srand(); print 65000+int(500*rand())}' </dev/null)"
  
  # Write an rsync daemon config file.
  cat > rsyncd.conf <<EOF
@@ -60,7 +60,7 @@ index c7bfa24..214b5cd 100755
  port = $port
  pid file = $pwd/rsyncd.pid
  [src]
-@@ -103,6 +80,8 @@ function cleanup ()
+@@ -90,6 +67,8 @@ function cleanup ()
  }
  trap cleanup INT TERM QUIT EXIT
  
@@ -70,5 +70,5 @@ index c7bfa24..214b5cd 100755
  
  guestfish --network -N test-rsync.img=fs -m /dev/sda1 <<EOF
 -- 
-1.8.3.1
+2.9.4
 
