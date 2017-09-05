@@ -9,7 +9,7 @@ This isn't supported in RHEL 7.
  1 file changed, 7 insertions(+)
 
 diff --git a/lib/launch-unix.c b/lib/launch-unix.c
-index 8ce4ca5..9be2b9c 100644
+index 8ce4ca5b4..9be2b9c5f 100644
 --- a/lib/launch-unix.c
 +++ b/lib/launch-unix.c
 @@ -37,6 +37,12 @@
@@ -34,5 +34,5 @@ index 8ce4ca5..9be2b9c 100644
  
  static int
 -- 
-2.9.4
+2.13.4
 

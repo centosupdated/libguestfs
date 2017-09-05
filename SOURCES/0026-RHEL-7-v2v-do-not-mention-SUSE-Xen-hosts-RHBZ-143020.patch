@@ -9,7 +9,7 @@ They are not supported in RHEL 7.
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index f4def73..7ad674d 100644
+index f4def737a..7ad674d43 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -1178,8 +1178,7 @@ Remove the F<guest.xml> and F<guest-disk*> files.
@@ -23,5 +23,5 @@ index f4def73..7ad674d 100644
  Virt-v2v uses libvirt for access to the remote Xen host, and therefore
  the input mode should be I<-i libvirt>.  As this is the default, you
 -- 
-2.9.4
+2.13.4
 

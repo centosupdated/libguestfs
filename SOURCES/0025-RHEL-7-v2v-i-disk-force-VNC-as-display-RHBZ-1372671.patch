@@ -9,7 +9,7 @@ The SDL output mode is not supported in RHEL 7's qemu-kvm.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/v2v/input_disk.ml b/v2v/input_disk.ml
-index 27f8553..1f319a4 100644
+index 27f855352..1f319a487 100644
 --- a/v2v/input_disk.ml
 +++ b/v2v/input_disk.ml
 @@ -83,7 +83,7 @@ class input_disk input_format disk = object
@@ -22,5 +22,5 @@ index 27f8553..1f319a4 100644
        s_video = None;
        s_sound = None;
 -- 
-2.9.4
+2.13.4
 

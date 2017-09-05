@@ -19,7 +19,7 @@ Fixes commit ca40078cdda9167d4658ddfe24c828c7ee76be37.
  5 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/v2v/test-v2v-i-vmx-1.expected b/v2v/test-v2v-i-vmx-1.expected
-index d32a299..902a850 100644
+index d32a29987..902a850c5 100644
 --- a/v2v/test-v2v-i-vmx-1.expected
 +++ b/v2v/test-v2v-i-vmx-1.expected
 @@ -1,4 +1,4 @@
@@ -29,7 +29,7 @@ index d32a299..902a850 100644
  
      source name: BZ1308535_21disks
 diff --git a/v2v/test-v2v-i-vmx-2.expected b/v2v/test-v2v-i-vmx-2.expected
-index dc3eb60..6e87862 100644
+index dc3eb60f2..6e87862ac 100644
 --- a/v2v/test-v2v-i-vmx-2.expected
 +++ b/v2v/test-v2v-i-vmx-2.expected
 @@ -1,4 +1,4 @@
@@ -39,7 +39,7 @@ index dc3eb60..6e87862 100644
  
      source name: Fedora 20
 diff --git a/v2v/test-v2v-i-vmx-3.expected b/v2v/test-v2v-i-vmx-3.expected
-index 9e64352..0d1585b 100644
+index 9e643526f..0d1585b96 100644
 --- a/v2v/test-v2v-i-vmx-3.expected
 +++ b/v2v/test-v2v-i-vmx-3.expected
 @@ -1,4 +1,4 @@
@@ -49,7 +49,7 @@ index 9e64352..0d1585b 100644
  
      source name: RHEL 7.1 UEFI
 diff --git a/v2v/test-v2v-i-vmx-4.expected b/v2v/test-v2v-i-vmx-4.expected
-index a70533d..06f58d7 100644
+index a70533d2e..06f58d7ad 100644
 --- a/v2v/test-v2v-i-vmx-4.expected
 +++ b/v2v/test-v2v-i-vmx-4.expected
 @@ -1,4 +1,4 @@
@@ -59,7 +59,7 @@ index a70533d..06f58d7 100644
  
      source name: Windows 7 x64
 diff --git a/v2v/test-v2v-i-vmx.sh b/v2v/test-v2v-i-vmx.sh
-index 5353e7e..997103d 100755
+index 5353e7e2a..997103d41 100755
 --- a/v2v/test-v2v-i-vmx.sh
 +++ b/v2v/test-v2v-i-vmx.sh
 @@ -37,6 +37,7 @@ for i in 1 2 3 4; do
@@ -71,5 +71,5 @@ index 5353e7e..997103d 100755
          < test-v2v-i-vmx-$i.actual.old > test-v2v-i-vmx-$i.actual
      rm test-v2v-i-vmx-$i.actual.old
 -- 
-2.9.4
+2.13.4
 

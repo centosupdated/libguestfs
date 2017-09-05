@@ -17,7 +17,7 @@ Signed-off-by: Pavel Butsykin <pbutsykin@virtuozzo.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/v2v/windows_virtio.ml b/v2v/windows_virtio.ml
-index 2f5349d..965d6ac 100644
+index 2f5349d25..965d6ac8b 100644
 --- a/v2v/windows_virtio.ml
 +++ b/v2v/windows_virtio.ml
 @@ -220,6 +220,13 @@ and ddb_regedits inspect drv_name drv_pciid =
@@ -35,5 +35,5 @@ index 2f5349d..965d6ac 100644
        "Configurations"; drv_config ],
      [ "ConfigFlags", REG_DWORD 0_l;
 -- 
-2.9.4
+2.13.4
 

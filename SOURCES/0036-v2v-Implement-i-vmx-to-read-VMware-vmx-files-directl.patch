@@ -54,7 +54,7 @@ real guests.
  create mode 100755 v2v/test-v2v-i-vmx.sh
 
 diff --git a/v2v/Makefile.am b/v2v/Makefile.am
-index 2974064..0df759e 100644
+index 297406496..0df759eca 100644
 --- a/v2v/Makefile.am
 +++ b/v2v/Makefile.am
 @@ -38,6 +38,7 @@ SOURCES_MLI = \
@@ -122,7 +122,7 @@ index 2974064..0df759e 100644
  v2v_unit_tests_XOBJECTS = $(v2v_unit_tests_BOBJECTS:.cmo=.cmx)
  
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index a2f132b..0850f91 100644
+index a2f132b6c..0850f9136 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
 @@ -86,6 +86,7 @@ let parse_cmdline () =
@@ -153,7 +153,7 @@ index a2f132b..0850f91 100644
    if in_place then
 diff --git a/v2v/input_vmx.ml b/v2v/input_vmx.ml
 new file mode 100644
-index 0000000..bb09f0b
+index 000000000..bb09f0bf8
 --- /dev/null
 +++ b/v2v/input_vmx.ml
 @@ -0,0 +1,349 @@
@@ -508,7 +508,7 @@ index 0000000..bb09f0b
 +let () = Modules_list.register_input_module "vmx"
 diff --git a/v2v/input_vmx.mli b/v2v/input_vmx.mli
 new file mode 100644
-index 0000000..f236f87
+index 000000000..f236f8716
 --- /dev/null
 +++ b/v2v/input_vmx.mli
 @@ -0,0 +1,22 @@
@@ -535,7 +535,7 @@ index 0000000..f236f87
 +val input_vmx : string -> Types.input
 +(** [input_vmx filename] sets up an input from vmware vmx file. *)
 diff --git a/v2v/name_from_disk.ml b/v2v/name_from_disk.ml
-index 82f0925..452d946 100644
+index 82f09250a..452d9462c 100644
 --- a/v2v/name_from_disk.ml
 +++ b/v2v/name_from_disk.ml
 @@ -24,7 +24,7 @@ let name_from_disk disk =
@@ -549,7 +549,7 @@ index 82f0925..452d946 100644
    let rec loop = function
 diff --git a/v2v/parse_vmx.ml b/v2v/parse_vmx.ml
 new file mode 100644
-index 0000000..33ec17d
+index 000000000..33ec17d3d
 --- /dev/null
 +++ b/v2v/parse_vmx.ml
 @@ -0,0 +1,381 @@
@@ -936,7 +936,7 @@ index 0000000..33ec17d
 +    Failure _ | Not_found -> false
 diff --git a/v2v/parse_vmx.mli b/v2v/parse_vmx.mli
 new file mode 100644
-index 0000000..0e4f21f
+index 000000000..0e4f21f07
 --- /dev/null
 +++ b/v2v/parse_vmx.mli
 @@ -0,0 +1,89 @@
@@ -1031,7 +1031,7 @@ index 0000000..0e4f21f
 +(** Same as {!print} but it creates a printable (multiline) string. *)
 diff --git a/v2v/test-v2v-i-vmx-1.expected b/v2v/test-v2v-i-vmx-1.expected
 new file mode 100644
-index 0000000..d32a299
+index 000000000..d32a29987
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-1.expected
 @@ -0,0 +1,42 @@
@@ -1079,7 +1079,7 @@ index 0000000..d32a299
 +
 diff --git a/v2v/test-v2v-i-vmx-1.vmx b/v2v/test-v2v-i-vmx-1.vmx
 new file mode 100644
-index 0000000..3f2f060
+index 000000000..3f2f060a5
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-1.vmx
 @@ -0,0 +1,172 @@
@@ -1257,7 +1257,7 @@ index 0000000..3f2f060
 +tools.remindInstall = "TRUE"
 diff --git a/v2v/test-v2v-i-vmx-2.expected b/v2v/test-v2v-i-vmx-2.expected
 new file mode 100644
-index 0000000..dc3eb60
+index 000000000..dc3eb60f2
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-2.expected
 @@ -0,0 +1,22 @@
@@ -1285,7 +1285,7 @@ index 0000000..dc3eb60
 +
 diff --git a/v2v/test-v2v-i-vmx-2.vmx b/v2v/test-v2v-i-vmx-2.vmx
 new file mode 100644
-index 0000000..d9dcf3a
+index 000000000..d9dcf3a5c
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-2.vmx
 @@ -0,0 +1,84 @@
@@ -1375,7 +1375,7 @@ index 0000000..d9dcf3a
 +tools.syncTime = "FALSE"
 diff --git a/v2v/test-v2v-i-vmx-3.expected b/v2v/test-v2v-i-vmx-3.expected
 new file mode 100644
-index 0000000..9e64352
+index 000000000..9e643526f
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-3.expected
 @@ -0,0 +1,22 @@
@@ -1403,7 +1403,7 @@ index 0000000..9e64352
 +
 diff --git a/v2v/test-v2v-i-vmx-3.vmx b/v2v/test-v2v-i-vmx-3.vmx
 new file mode 100644
-index 0000000..c392155
+index 000000000..c39215555
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-3.vmx
 @@ -0,0 +1,91 @@
@@ -1500,7 +1500,7 @@ index 0000000..c392155
 +tools.syncTime = "FALSE"
 diff --git a/v2v/test-v2v-i-vmx-4.expected b/v2v/test-v2v-i-vmx-4.expected
 new file mode 100644
-index 0000000..a70533d
+index 000000000..a70533d2e
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-4.expected
 @@ -0,0 +1,22 @@
@@ -1528,7 +1528,7 @@ index 0000000..a70533d
 +
 diff --git a/v2v/test-v2v-i-vmx-4.vmx b/v2v/test-v2v-i-vmx-4.vmx
 new file mode 100644
-index 0000000..7756cf2
+index 000000000..7756cf248
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx-4.vmx
 @@ -0,0 +1,88 @@
@@ -1622,7 +1622,7 @@ index 0000000..7756cf2
 +tools.remindInstall = "TRUE"
 diff --git a/v2v/test-v2v-i-vmx.sh b/v2v/test-v2v-i-vmx.sh
 new file mode 100755
-index 0000000..5353e7e
+index 000000000..5353e7e2a
 --- /dev/null
 +++ b/v2v/test-v2v-i-vmx.sh
 @@ -0,0 +1,48 @@
@@ -1675,7 +1675,7 @@ index 0000000..5353e7e
 +
 +rm test-v2v-i-vmx-*.actual
 diff --git a/v2v/v2v_unit_tests.ml b/v2v/v2v_unit_tests.ml
-index bd65788..dd805a3 100644
+index bd65788b0..dd805a3ab 100644
 --- a/v2v/v2v_unit_tests.ml
 +++ b/v2v/v2v_unit_tests.ml
 @@ -787,6 +787,148 @@ let test_qemu_img_supports ctx =
@@ -1836,7 +1836,7 @@ index bd65788..dd805a3 100644
  
  let () =
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 7ad674d..31d1ce0 100644
+index 7ad674d43..31d1ce029 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -41,7 +41,8 @@ libguestfs E<ge> 1.28.
@@ -1950,5 +1950,5 @@ index 7ad674d..31d1ce0 100644
  You can use the L<virt-v2v-copy-to-local(1)> tool to copy the guest
  off the hypervisor into a local file, and then convert it.
 -- 
-2.9.4
+2.13.4
 

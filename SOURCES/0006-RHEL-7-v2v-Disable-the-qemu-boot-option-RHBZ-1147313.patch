@@ -14,7 +14,7 @@ qemu script.
  2 files changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index c294e57..9f02098 100644
+index c294e5778..9f02098c0 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
 @@ -199,7 +199,6 @@ let parse_cmdline () =
@@ -35,7 +35,7 @@ index c294e57..9f02098 100644
        output_format, output_alloc
  
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 838b598..79c742e 100644
+index 838b5986f..79c742e3f 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -145,11 +145,6 @@ Since F<guest-domain.xml> contains the path(s) to the guest disk
@@ -73,5 +73,5 @@ index 838b598..79c742e 100644
  
  =item B<--quiet>
 -- 
-2.9.4
+2.13.4
 

@@ -39,7 +39,7 @@ for end users.
  3 files changed, 46 insertions(+), 6 deletions(-)
 
 diff --git a/p2v/conversion.c b/p2v/conversion.c
-index 0c17ef2..beda2b8 100644
+index 0c17ef242..beda2b89b 100644
 --- a/p2v/conversion.c
 +++ b/p2v/conversion.c
 @@ -95,6 +95,7 @@ static void generate_libvirt_xml (struct config *, struct data_conn *, const cha
@@ -143,7 +143,7 @@ index 0c17ef2..beda2b8 100644
 +  fclose (fp);
 +}
 diff --git a/p2v/virt-p2v.pod b/p2v/virt-p2v.pod
-index 4a5f587..ee870fd 100644
+index 4a5f58724..ee870fdd9 100644
 --- a/p2v/virt-p2v.pod
 +++ b/p2v/virt-p2v.pod
 @@ -767,6 +767,14 @@ Note this is not "real" libvirt XML (and must B<never> be loaded into
@@ -162,7 +162,7 @@ index 4a5f587..ee870fd 100644
  
  I<(after conversion)>
 diff --git a/v2v/v2v.ml b/v2v/v2v.ml
-index 551524d..cc7b889 100644
+index 551524dc5..cc7b88966 100644
 --- a/v2v/v2v.ml
 +++ b/v2v/v2v.ml
 @@ -42,8 +42,8 @@ let rec main () =
@@ -177,5 +177,5 @@ index 551524d..cc7b889 100644
    (* Print the libvirt version if debugging.  Note that if
     * we're configured --without-libvirt, then this will throw
 -- 
-2.9.4
+2.13.4
 

@@ -10,7 +10,7 @@ This reverts commit 765dc6237ce7b93dd2f33d99be53eae92e048a7a.
  1 file changed, 7 insertions(+), 28 deletions(-)
 
 diff --git a/tests/rsync/test-rsync.sh b/tests/rsync/test-rsync.sh
-index c6d98cf..2463962 100755
+index c6d98cfd1..246396276 100755
 --- a/tests/rsync/test-rsync.sh
 +++ b/tests/rsync/test-rsync.sh
 @@ -26,33 +26,10 @@ skip_if_skipped
@@ -70,5 +70,5 @@ index c6d98cf..2463962 100755
  
  guestfish --network -N test-rsync.img=fs -m /dev/sda1 <<EOF
 -- 
-2.9.4
+2.13.4
 

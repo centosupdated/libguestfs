@@ -12,7 +12,7 @@ versions the real Bytes.sub_string function is used instead.
  1 file changed, 1 insertion(+)
 
 diff --git a/m4/guestfs_ocaml.m4 b/m4/guestfs_ocaml.m4
-index 0479e70..d8bd89f 100644
+index 0479e70ab..d8bd89f00 100644
 --- a/m4/guestfs_ocaml.m4
 +++ b/m4/guestfs_ocaml.m4
 @@ -120,6 +120,7 @@ AS_IF([test "x$have_Bytes_module" = "xno"],[
@@ -24,5 +24,5 @@ index 0479e70..d8bd89f 100644
      ln -s ../generator/bytes.ml mllib/bytes.ml
      OCAML_GENERATOR_BYTES_COMPAT_CMO='$(top_builddir)/generator/bytes.cmo'
 -- 
-2.9.4
+2.13.4
 

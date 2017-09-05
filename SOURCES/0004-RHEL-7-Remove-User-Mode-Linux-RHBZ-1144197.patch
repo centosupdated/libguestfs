@@ -9,7 +9,7 @@ This isn't supported in RHEL 7.
  1 file changed, 13 insertions(+)
 
 diff --git a/lib/launch-uml.c b/lib/launch-uml.c
-index c391af3..3033daa 100644
+index c391af309..3033daa88 100644
 --- a/lib/launch-uml.c
 +++ b/lib/launch-uml.c
 @@ -44,7 +44,9 @@ struct backend_uml_data {
@@ -68,5 +68,5 @@ index c391af3..3033daa 100644
  static int
  shutdown_uml (guestfs_h *g, void *datav, int check_for_errors)
 -- 
-2.9.4
+2.13.4
 

@@ -10,7 +10,7 @@ This reverts commit a03bffa15a5357d5d0244595caf99607be1ec3ab.
  1 file changed, 97 deletions(-)
 
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 79c742e..fca0a2a 100644
+index 79c742e3f..fca0a2a93 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -145,103 +145,6 @@ Since F<guest-domain.xml> contains the path(s) to the guest disk
@@ -118,5 +118,5 @@ index 79c742e..fca0a2a 100644
  
  =over 4
 -- 
-2.9.4
+2.13.4
 

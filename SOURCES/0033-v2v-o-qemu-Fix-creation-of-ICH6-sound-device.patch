@@ -11,7 +11,7 @@ Fixes commit f6ece2c01a9a1a43d6715103e7dbdda0f09ee862.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/v2v/output_qemu.ml b/v2v/output_qemu.ml
-index 84efd45..abff29c 100644
+index 84efd4529..abff29c2b 100644
 --- a/v2v/output_qemu.ml
 +++ b/v2v/output_qemu.ml
 @@ -183,7 +183,7 @@ object
@@ -24,5 +24,5 @@ index 84efd45..abff29c 100644
            | PCSpeaker -> arg "-soundhw" "pcspk" (* not qdev-ified *)
            | SB16      -> arg "-device" "sb16"
 -- 
-2.9.4
+2.13.4
 

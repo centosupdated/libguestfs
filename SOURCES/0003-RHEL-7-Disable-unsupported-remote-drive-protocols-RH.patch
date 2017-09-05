@@ -33,7 +33,7 @@ In RHEL 7.2: rbd (Ceph) support was enabled.
  8 files changed, 15 insertions(+), 347 deletions(-)
 
 diff --git a/docs/guestfs-testing.pod b/docs/guestfs-testing.pod
-index 1e88ed4..ce64755 100644
+index 1e88ed4df..ce64755db 100644
 --- a/docs/guestfs-testing.pod
 +++ b/docs/guestfs-testing.pod
 @@ -113,26 +113,6 @@ image.  To exit, type C<exit>.
@@ -64,7 +64,7 @@ index 1e88ed4..ce64755 100644
  
  Run L<virt-alignment-scan(1)> on guests or disk images:
 diff --git a/fish/guestfish.pod b/fish/guestfish.pod
-index 3b71c3a..cbaaca5 100644
+index 3b71c3a21..cbaaca516 100644
 --- a/fish/guestfish.pod
 +++ b/fish/guestfish.pod
 @@ -131,9 +131,9 @@ To list what is available do:
@@ -165,7 +165,7 @@ index 3b71c3a..cbaaca5 100644
  
  Some (not all) long-running commands send progress notification
 diff --git a/fish/test-add-uri.sh b/fish/test-add-uri.sh
-index 756df99..8f84fd3 100755
+index 756df997b..8f84fd31b 100755
 --- a/fish/test-add-uri.sh
 +++ b/fish/test-add-uri.sh
 @@ -40,14 +40,6 @@ function fail ()
@@ -214,7 +214,7 @@ index 756df99..8f84fd3 100755
  rm test-add-uri.out
  rm test-add-uri.img
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index 2567981..e4b2b8c 100644
+index 2567981d7..e4b2b8c4c 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
 @@ -522,29 +522,6 @@ F<filename> is interpreted as a local file or device.
@@ -299,7 +299,7 @@ index 2567981..e4b2b8c 100644
  example if using the libvirt backend and if the libvirt backend is configured to
  start the qemu appliance as a special user such as C<qemu.qemu>.  If in doubt,
 diff --git a/lib/drives.c b/lib/drives.c
-index 4cf41cd..2d86ca8 100644
+index 4cf41cd9b..2d86ca88a 100644
 --- a/lib/drives.c
 +++ b/lib/drives.c
 @@ -165,6 +165,7 @@ create_drive_non_file (guestfs_h *g,
@@ -367,7 +367,7 @@ index 4cf41cd..2d86ca8 100644
      error (g, _("unknown protocol '%s'"), protocol);
      drv = NULL; /*FALLTHROUGH*/
 diff --git a/lib/guestfs.pod b/lib/guestfs.pod
-index e02cda6..41aa7ad 100644
+index e02cda6f8..41aa7ad83 100644
 --- a/lib/guestfs.pod
 +++ b/lib/guestfs.pod
 @@ -714,70 +714,6 @@ servers.  The server string is documented in
@@ -485,7 +485,7 @@ index e02cda6..41aa7ad 100644
  
  Libguestfs has APIs for inspecting an unknown disk image to find out
 diff --git a/tests/disks/test-qemu-drive-libvirt.sh b/tests/disks/test-qemu-drive-libvirt.sh
-index a1a7b89..aefd7cb 100755
+index a1a7b8906..aefd7cb4a 100755
 --- a/tests/disks/test-qemu-drive-libvirt.sh
 +++ b/tests/disks/test-qemu-drive-libvirt.sh
 @@ -64,34 +64,6 @@ check_output
@@ -524,7 +524,7 @@ index a1a7b89..aefd7cb 100755
  
  $guestfish -d pool1 run ||:
 diff --git a/tests/disks/test-qemu-drive.sh b/tests/disks/test-qemu-drive.sh
-index 19dd60a..583e031 100755
+index 19dd60a2f..583e031bd 100755
 --- a/tests/disks/test-qemu-drive.sh
 +++ b/tests/disks/test-qemu-drive.sh
 @@ -62,45 +62,6 @@ check_output
@@ -599,5 +599,5 @@ index 19dd60a..583e031 100755
 -grep -sq -- '-drive file=ssh://rich@example.com/disk.img,' "$DEBUG_QEMU_FILE" || fail
 -rm "$DEBUG_QEMU_FILE"
 -- 
-2.9.4
+2.13.4
 

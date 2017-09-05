@@ -12,7 +12,7 @@ Same as the function defined in fish/fish.c.
  2 files changed, 23 insertions(+)
 
 diff --git a/mllib/common_utils.ml b/mllib/common_utils.ml
-index e1d6329..4593614 100644
+index e1d63292e..4593614aa 100644
 --- a/mllib/common_utils.ml
 +++ b/mllib/common_utils.ml
 @@ -70,6 +70,25 @@ module Char = struct
@@ -42,7 +42,7 @@ index e1d6329..4593614 100644
  
  module String = struct
 diff --git a/mllib/common_utils.mli b/mllib/common_utils.mli
-index 1cd38ba..ec41a8f 100644
+index 1cd38ba83..ec41a8ff8 100644
 --- a/mllib/common_utils.mli
 +++ b/mllib/common_utils.mli
 @@ -43,6 +43,10 @@ module Char : sig
@@ -57,5 +57,5 @@ index 1cd38ba..ec41a8f 100644
  (** Override the Char module from stdlib. *)
  
 -- 
-2.9.4
+2.13.4
 

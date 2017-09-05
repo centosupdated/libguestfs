@@ -12,7 +12,7 @@ For rationale behind this, see:
  1 file changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/lib/qemu.c b/lib/qemu.c
-index d60692f..6bb54b7 100644
+index d60692f0d..6bb54b70d 100644
 --- a/lib/qemu.c
 +++ b/lib/qemu.c
 @@ -610,10 +610,6 @@ guestfs_int_discard_possible (guestfs_h *g, struct drive *drv,
@@ -42,5 +42,5 @@ index d60692f..6bb54b7 100644
      /* It's possible in future other formats will support discard, but
       * currently (qemu 1.7) none of them do.
 -- 
-2.9.4
+2.13.4
 

@@ -12,7 +12,7 @@ It doesn't let us use guestfish for arbitrary Windows edits.
  4 files changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/test-data/phony-guests/make-windows-img.sh b/test-data/phony-guests/make-windows-img.sh
-index 2d18ea4..9eed756 100755
+index 2d18ea489..9eed756d8 100755
 --- a/test-data/phony-guests/make-windows-img.sh
 +++ b/test-data/phony-guests/make-windows-img.sh
 @@ -37,6 +37,7 @@ fi
@@ -24,7 +24,7 @@ index 2d18ea4..9eed756 100755
  run
  
 diff --git a/tests/charsets/test-charset-fidelity.c b/tests/charsets/test-charset-fidelity.c
-index 952256e..d45e83c 100644
+index 952256edd..d45e83c13 100644
 --- a/tests/charsets/test-charset-fidelity.c
 +++ b/tests/charsets/test-charset-fidelity.c
 @@ -93,6 +93,8 @@ main (int argc, char *argv[])
@@ -37,7 +37,7 @@ index 952256e..d45e83c 100644
      exit (EXIT_FAILURE);
  
 diff --git a/v2v/test-v2v-virtio-win-iso.sh b/v2v/test-v2v-virtio-win-iso.sh
-index 6e99f0f..a8e572c 100755
+index 6e99f0f1d..a8e572c5f 100755
 --- a/v2v/test-v2v-virtio-win-iso.sh
 +++ b/v2v/test-v2v-virtio-win-iso.sh
 @@ -79,6 +79,12 @@ mktest ()
@@ -63,7 +63,7 @@ index 6e99f0f..a8e572c 100755
  
  rm -r $d
 diff --git a/v2v/test-v2v-windows-conversion.sh b/v2v/test-v2v-windows-conversion.sh
-index f1da222..ff94fe3 100755
+index f1da222a9..ff94fe39b 100755
 --- a/v2v/test-v2v-windows-conversion.sh
 +++ b/v2v/test-v2v-windows-conversion.sh
 @@ -73,6 +73,12 @@ mktest ()
@@ -89,5 +89,5 @@ index f1da222..ff94fe3 100755
  
  # We also update the Registry several times, for firstboot, and (ONLY
 -- 
-2.9.4
+2.13.4
 

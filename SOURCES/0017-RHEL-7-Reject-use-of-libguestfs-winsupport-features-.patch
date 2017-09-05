@@ -9,7 +9,7 @@ Subject: [PATCH] RHEL 7: Reject use of libguestfs-winsupport features except
  1 file changed, 17 insertions(+)
 
 diff --git a/generator/c.ml b/generator/c.ml
-index 606c898..bba57c5 100644
+index 606c89807..bba57c56f 100644
 --- a/generator/c.ml
 +++ b/generator/c.ml
 @@ -1856,12 +1856,29 @@ and generate_client_actions actions () =
@@ -43,5 +43,5 @@ index 606c898..bba57c5 100644
       * as a progress bar hint.
       *)
 -- 
-2.9.4
+2.13.4
 

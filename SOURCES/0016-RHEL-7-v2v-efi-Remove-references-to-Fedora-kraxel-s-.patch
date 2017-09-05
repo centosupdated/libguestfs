@@ -10,7 +10,7 @@ Subject: [PATCH] RHEL 7: v2v: efi: Remove references to Fedora / kraxel's OVMF
  2 files changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/generator/UEFI.ml b/generator/UEFI.ml
-index 95797aa..881009c 100644
+index 95797aad9..881009cfb 100644
 --- a/generator/UEFI.ml
 +++ b/generator/UEFI.ml
 @@ -30,12 +30,6 @@ open Docstrings
@@ -27,7 +27,7 @@ index 95797aa..881009c 100644
      "/usr/share/OVMF/OVMF_CODE.fd",
      None,
 diff --git a/v2v/utils.ml b/v2v/utils.ml
-index 8f1053e..212c8a0 100644
+index 8f1053ec9..212c8a0a0 100644
 --- a/v2v/utils.ml
 +++ b/v2v/utils.ml
 @@ -54,7 +54,6 @@ let find_uefi_firmware guest_arch =
@@ -48,5 +48,5 @@ index 8f1053e..212c8a0 100644
         if Sys.file_exists code && Sys.file_exists vars_template then ret
         else loop rest
 -- 
-2.9.4
+2.13.4
 

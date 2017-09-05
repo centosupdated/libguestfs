@@ -10,7 +10,7 @@ This reverts commit 07c0926b588db5c86214917b609c2f477c817c0e.
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/appliance/init b/appliance/init
-index 8a26e1a..624e20f 100755
+index 8a26e1a02..624e20fa6 100755
 --- a/appliance/init
 +++ b/appliance/init
 @@ -154,7 +154,8 @@ if test "$guestfs_verbose" = 1 && test "$guestfs_boot_analysis" != 1; then
@@ -24,5 +24,5 @@ index 8a26e1a..624e20f 100755
      echo -n "uptime: "; cat /proc/uptime
  fi
 -- 
-2.9.4
+2.13.4
 

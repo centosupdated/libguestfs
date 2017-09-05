@@ -15,7 +15,7 @@ https://www.redhat.com/archives/libguestfs/2014-October/msg00220.html
  3 files changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/appliance/Makefile.am b/appliance/Makefile.am
-index 05b9d42..1e142cb 100644
+index 05b9d42e9..1e142cbd0 100644
 --- a/appliance/Makefile.am
 +++ b/appliance/Makefile.am
 @@ -92,8 +92,6 @@ supermin.d/daemon.tar.gz: ../daemon/guestfsd guestfs_lvm_conf.aug guestfs_shadow
@@ -28,7 +28,7 @@ index 05b9d42..1e142cb 100644
  	rm -r tmp-d
  	mv $@-t $@
 diff --git a/daemon/augeas.c b/daemon/augeas.c
-index 5adc959..dc5266e 100644
+index 5adc959a5..dc5266ee4 100644
 --- a/daemon/augeas.c
 +++ b/daemon/augeas.c
 @@ -134,7 +134,7 @@ do_aug_init (const char *root, int flags)
@@ -58,7 +58,7 @@ index 5adc959..dc5266e 100644
    return 0;
  }
 diff --git a/daemon/lvm-filter.c b/daemon/lvm-filter.c
-index 5c9ce18..bd32626 100644
+index 5c9ce1866..bd32626e6 100644
 --- a/daemon/lvm-filter.c
 +++ b/daemon/lvm-filter.c
 @@ -140,7 +140,7 @@ set_filter (char *const *filters)
@@ -80,5 +80,5 @@ index 5c9ce18..bd32626 100644
    if (r == -1) {
      AUGEAS_ERROR ("aug_transform");
 -- 
-2.9.4
+2.13.4
 

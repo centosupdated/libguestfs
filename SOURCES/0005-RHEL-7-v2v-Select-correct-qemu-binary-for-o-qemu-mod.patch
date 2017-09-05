@@ -16,7 +16,7 @@ support cases.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/v2v/qemu_command.ml b/v2v/qemu_command.ml
-index ccdda8a..19757e0 100644
+index ccdda8ad4..19757e007 100644
 --- a/v2v/qemu_command.ml
 +++ b/v2v/qemu_command.ml
 @@ -32,7 +32,7 @@ and arg =
@@ -29,5 +29,5 @@ index ccdda8a..19757e0 100644
  let flag t k =
    assert (String.is_prefix k "-");
 -- 
-2.9.4
+2.13.4
 

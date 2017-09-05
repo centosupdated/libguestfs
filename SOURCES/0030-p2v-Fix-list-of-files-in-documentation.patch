@@ -9,7 +9,7 @@ Subject: [PATCH] p2v: Fix list of files in documentation.
  1 file changed, 13 insertions(+), 15 deletions(-)
 
 diff --git a/p2v/virt-p2v.pod b/p2v/virt-p2v.pod
-index ee870fd..7fd6371 100644
+index ee870fdd9..7fd637152 100644
 --- a/p2v/virt-p2v.pod
 +++ b/p2v/virt-p2v.pod
 @@ -724,18 +724,6 @@ Into this directory are written various files which include:
@@ -62,5 +62,5 @@ index ee870fd..7fd6371 100644
  This is the wrapper script which is used when running virt-v2v.  For
  interest only, do not attempt to run this script yourself.
 -- 
-2.9.4
+2.13.4
 

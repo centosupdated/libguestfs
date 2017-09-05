@@ -14,7 +14,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.36.3
-Release:       6%{?dist}.2
+Release:       6%{?dist}.3
 License:       LGPLv2+
 
 # Source and patches.
@@ -76,6 +76,7 @@ Patch0040:     0040-v2v-o-rhv-Add-Windows-2016-Server-type-in-OVF-output.patch
 Patch0041:     0041-daemon-lvm-Pass-yes-option-to-force-pvresize-RHBZ-14.patch
 Patch0042:     0042-resize-make-sure-the-input-disk-is-read-only.patch
 Patch0043:     0043-lib-libvirt-Pass-copyonread-flag-through-to-the-libv.patch
+Patch0044:     0044-RHEL-7-v2v-disable-unconfig-of-manually-installed-VM.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1291,6 +1292,10 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Wed Aug 02 2017 Pino Toscano <ptoscano@redhat.com> - 1:1.36.3-6.el7_4.3
+- v2v: disable unconfiguration of manually installed VMware tools.
+  resolves: rhbz#1480623
+
 * Mon Jul 17 2017 Pino Toscano <ptoscano@redhat.com> - 1:1.36.3-6.el7_4.2
 - Make sure kernel-rt is never used as Requires.
   resolves: rhbz#1471829

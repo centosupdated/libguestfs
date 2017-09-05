@@ -20,7 +20,7 @@ Note this does NOT break earlier versions which just ignore this flag.
  1 file changed, 1 insertion(+)
 
 diff --git a/daemon/lvm.c b/daemon/lvm.c
-index a270b13..085e852 100644
+index a270b1305..085e852f1 100644
 --- a/daemon/lvm.c
 +++ b/daemon/lvm.c
 @@ -625,6 +625,7 @@ do_pvresize_size (const char *device, int64_t size)
@@ -32,5 +32,5 @@ index a270b13..085e852 100644
                 device, NULL);
    if (r == -1) {
 -- 
-2.9.4
+2.13.4
 

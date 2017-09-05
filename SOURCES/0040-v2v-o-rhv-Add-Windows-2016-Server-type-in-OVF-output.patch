@@ -15,7 +15,7 @@ https://github.com/oVirt/ovirt-engine/commit/d233325d7b808e8bae83645ac645dfea9df
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/v2v/OVF.ml b/v2v/OVF.ml
-index 1f838f5..e380d35 100644
+index 1f838f543..e380d35f6 100644
 --- a/v2v/OVF.ml
 +++ b/v2v/OVF.ml
 @@ -194,9 +194,13 @@ and get_ostype = function
@@ -34,5 +34,5 @@ index 1f838f5..e380d35 100644
        i_major_version = major; i_minor_version = minor; i_arch = arch;
        i_product_name = product } ->
 -- 
-2.9.4
+2.13.4
 

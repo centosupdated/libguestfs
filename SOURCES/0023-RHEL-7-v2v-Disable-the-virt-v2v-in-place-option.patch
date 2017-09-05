@@ -16,7 +16,7 @@ wish to support in RHEL.
  delete mode 100755 v2v/test-v2v-in-place.sh
 
 diff --git a/v2v/Makefile.am b/v2v/Makefile.am
-index 133a411..2974064 100644
+index 133a411bc..297406496 100644
 --- a/v2v/Makefile.am
 +++ b/v2v/Makefile.am
 @@ -291,7 +291,6 @@ if HAVE_LIBVIRT
@@ -36,7 +36,7 @@ index 133a411..2974064 100644
  	test-v2v-networks-and-bridges-expected.xml \
  	test-v2v-networks-and-bridges.sh \
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index 9f02098..9aecb5c 100644
+index 9f02098c0..9aecb5cd6 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
 @@ -179,7 +179,7 @@ let parse_cmdline () =
@@ -60,7 +60,7 @@ index 9f02098..9aecb5c 100644
    let error_option_cannot_be_used_in_output_mode mode opt =
      error (f_"-o %s: %s option cannot be used in this output mode") mode opt
 diff --git a/v2v/test-v2v-docs.sh b/v2v/test-v2v-docs.sh
-index d341852..c5d98de 100755
+index d341852b7..c5d98de7f 100755
 --- a/v2v/test-v2v-docs.sh
 +++ b/v2v/test-v2v-docs.sh
 @@ -22,4 +22,4 @@ $TEST_FUNCTIONS
@@ -71,7 +71,7 @@ index d341852..c5d98de 100755
 +  --ignore=--dcPath,--debug-overlay,--ic,--if,--in-place,--no-trim,--oa,--oc,--of,--on,--os,--vmtype
 diff --git a/v2v/test-v2v-in-place.sh b/v2v/test-v2v-in-place.sh
 deleted file mode 100755
-index 6f7d78f..0000000
+index 6f7d78f39..000000000
 --- a/v2v/test-v2v-in-place.sh
 +++ /dev/null
 @@ -1,108 +0,0 @@
@@ -184,7 +184,7 @@ index 6f7d78f..0000000
 -# Clean up.
 -rm -r $d
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index fca0a2a..c45828b 100644
+index fca0a2a93..c45828b58 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -15,8 +15,6 @@ virt-v2v - Convert a guest to use KVM
@@ -269,5 +269,5 @@ index fca0a2a..c45828b 100644
  
  The I<--machine-readable> option can be used to make the output more
 -- 
-2.9.4
+2.13.4
 

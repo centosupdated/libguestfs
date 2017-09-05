@@ -20,7 +20,7 @@ informational files.
  3 files changed, 33 insertions(+), 25 deletions(-)
 
 diff --git a/p2v/conversion.c b/p2v/conversion.c
-index beda2b8..0da9a62 100644
+index beda2b89b..0da9a62e0 100644
 --- a/p2v/conversion.c
 +++ b/p2v/conversion.c
 @@ -366,28 +366,19 @@ start_conversion (struct config *config,
@@ -64,7 +64,7 @@ index beda2b8..0da9a62 100644
    /* Do the conversion.  This runs until virt-v2v exits. */
    if (notify_ui)
 diff --git a/p2v/p2v.h b/p2v/p2v.h
-index 5223aa2..b26648a 100644
+index 5223aa216..b26648a01 100644
 --- a/p2v/p2v.h
 +++ b/p2v/p2v.h
 @@ -128,7 +128,7 @@ extern int test_connection (struct config *);
@@ -77,7 +77,7 @@ index 5223aa2..b26648a 100644
  /* nbd.c */
  extern void set_nbd_option (const char *opt);
 diff --git a/p2v/ssh.c b/p2v/ssh.c
-index 8beaf74..bfeb806 100644
+index 8beaf74bb..bfeb80661 100644
 --- a/p2v/ssh.c
 +++ b/p2v/ssh.c
 @@ -572,14 +572,18 @@ start_ssh (unsigned spawn_flags, struct config *config,
@@ -130,5 +130,5 @@ index 8beaf74..bfeb806 100644
  
  #if DEBUG_STDERR
 -- 
-2.9.4
+2.13.4
 

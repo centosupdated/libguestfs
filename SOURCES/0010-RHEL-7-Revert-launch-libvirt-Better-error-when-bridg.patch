@@ -10,7 +10,7 @@ This reverts commit edcd02a965ae6675c0ee9ecd8d98a1a641c6ef60.
  1 file changed, 47 deletions(-)
 
 diff --git a/lib/launch-libvirt.c b/lib/launch-libvirt.c
-index bc5d4d2..0c2879d 100644
+index bc5d4d215..0c2879dbf 100644
 --- a/lib/launch-libvirt.c
 +++ b/lib/launch-libvirt.c
 @@ -155,7 +155,6 @@ static int is_blk (const char *path);
@@ -82,5 +82,5 @@ index bc5d4d2..0c2879d 100644
  ignore_errors (void *ignore, virErrorPtr ignore2)
  {
 -- 
-2.9.4
+2.13.4
 

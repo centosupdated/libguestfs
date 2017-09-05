@@ -11,7 +11,7 @@ This reverts commit 224de20b9a8d5ea56f6337f19b4ca237bb88eca0.
  2 files changed, 21 insertions(+), 33 deletions(-)
 
 diff --git a/lib/guestfs.pod b/lib/guestfs.pod
-index 41aa7ad..6443e3b 100644
+index 41aa7ad83..6443e3bae 100644
 --- a/lib/guestfs.pod
 +++ b/lib/guestfs.pod
 @@ -1441,16 +1441,6 @@ On Fedora, install C<kernel-debuginfo> for the C<vmlinux> file
@@ -32,7 +32,7 @@ index 41aa7ad..6443e3b 100644
  
  I<Note (1):> This is B<highly experimental> and has a tendency to eat
 diff --git a/lib/launch-libvirt.c b/lib/launch-libvirt.c
-index 168bba6..bc5d4d2 100644
+index 168bba6ac..bc5d4d215 100644
 --- a/lib/launch-libvirt.c
 +++ b/lib/launch-libvirt.c
 @@ -115,7 +115,6 @@ struct backend_libvirt_data {
@@ -115,5 +115,5 @@ index 168bba6..bc5d4d2 100644
      free (data->secrets[i].secret);
    free (data->secrets);
 -- 
-2.9.4
+2.13.4
 

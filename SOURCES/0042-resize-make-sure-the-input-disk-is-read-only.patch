@@ -11,7 +11,7 @@ Fixes commit 8a2b0738d1b79f288b14fc35294567430d10b7ec.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/resize/resize.ml b/resize/resize.ml
-index dc96b23..4028aa1 100644
+index dc96b23ea..4028aa1ac 100644
 --- a/resize/resize.ml
 +++ b/resize/resize.ml
 @@ -348,7 +348,7 @@ read the man page virt-resize(1).
@@ -24,5 +24,5 @@ index dc96b23..4028aa1 100644
      add_drive_uri g ?format:output_format ~readonly:false ~cachemode:"unsafe"
        (snd outfile);
 -- 
-2.9.4
+2.13.4
 

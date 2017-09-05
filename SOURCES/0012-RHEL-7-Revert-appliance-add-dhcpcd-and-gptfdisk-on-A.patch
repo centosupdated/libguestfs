@@ -10,7 +10,7 @@ This reverts commit 979e7a49147f4ef1387337db262bf7ea12f627e3.
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/appliance/packagelist.in b/appliance/packagelist.in
-index 0477bfc..961a2a3 100644
+index 0477bfc55..961a2a3b1 100644
 --- a/appliance/packagelist.in
 +++ b/appliance/packagelist.in
 @@ -105,8 +105,7 @@ ifelse(ARCHLINUX,1,
@@ -24,5 +24,5 @@ index 0477bfc..961a2a3 100644
    hivex
    iproute2
 -- 
-2.9.4
+2.13.4
 

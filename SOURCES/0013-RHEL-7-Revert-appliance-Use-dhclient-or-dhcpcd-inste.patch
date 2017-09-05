@@ -11,7 +11,7 @@ This reverts commit 67e6f32a240c7c234e6af637c1cd324b36a82cd3.
  2 files changed, 6 insertions(+), 16 deletions(-)
 
 diff --git a/appliance/init b/appliance/init
-index 624e20f..2e18be4 100755
+index 624e20fa6..2e18be4fe 100755
 --- a/appliance/init
 +++ b/appliance/init
 @@ -118,15 +118,12 @@ shopt -u nullglob
@@ -37,7 +37,7 @@ index 624e20f..2e18be4 100755
  # Scan for MDs.
  mdadm -As --auto=yes --run
 diff --git a/appliance/packagelist.in b/appliance/packagelist.in
-index 961a2a3..b437b02 100644
+index 961a2a3b1..b437b02e0 100644
 --- a/appliance/packagelist.in
 +++ b/appliance/packagelist.in
 @@ -26,7 +26,6 @@ ifelse(REDHAT,1,
@@ -90,5 +90,5 @@ index 961a2a3..b437b02 100644
    gfs2-utils
    grub
 -- 
-2.9.4
+2.13.4
 
