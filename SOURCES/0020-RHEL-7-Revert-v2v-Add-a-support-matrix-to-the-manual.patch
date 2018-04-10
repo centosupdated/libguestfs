@@ -1,4 +1,4 @@
-From db662b2d47088d792bb158103719ac07dfc8e3e0 Mon Sep 17 00:00:00 2001
+From 6af2d1ad18bfd41491c3415be64712b0f842b920 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 21 Sep 2015 15:49:17 +0100
 Subject: [PATCH] RHEL 7: Revert "v2v: Add a support matrix to the manual
@@ -10,7 +10,7 @@ This reverts commit a03bffa15a5357d5d0244595caf99607be1ec3ab.
  1 file changed, 97 deletions(-)
 
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 79c742e3f..fca0a2a93 100644
+index ff91e29b8..5bef6ae8a 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -145,103 +145,6 @@ Since F<guest-domain.xml> contains the path(s) to the guest disk
@@ -98,7 +98,7 @@ index 79c742e3f..fca0a2a93 100644
 -
 -=item Ubuntu 10.04, 12.04, 14.04, 16.04, and up
 -
--=item Windows XP to Windows 8.1 / Windows Server 2012 R2
+-=item Windows XP to Windows 10 / Windows Server 2016
 -
 -We use Windows internal version numbers, see
 -L<https://en.wikipedia.org/wiki/List_of_Microsoft_Windows_versions>
@@ -118,5 +118,5 @@ index 79c742e3f..fca0a2a93 100644
  
  =over 4
 -- 
-2.13.4
+2.14.3
 

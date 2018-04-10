@@ -1,4 +1,4 @@
-From 93d34d8282b48c737fe2e1e749dfa916086b15c9 Mon Sep 17 00:00:00 2001
+From 00ff00aa5a5ce998bd3cfe0457ace9f783e2e3ae Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Sun, 30 Aug 2015 03:21:57 -0400
 Subject: [PATCH] RHEL 7: Fix tests for libguestfs-winsupport 7.2.
@@ -89,5 +89,5 @@ index f1da222a9..ff94fe39b 100755
  
  # We also update the Registry several times, for firstboot, and (ONLY
 -- 
-2.13.4
+2.14.3
 

@@ -1,4 +1,4 @@
 SOURCES/RHEV-Application-Provisioning-Tool.exe_4.12
-SOURCES/libguestfs-1.36.3.tar.gz
+SOURCES/libguestfs-1.36.10.tar.gz
 SOURCES/libguestfs.keyring
 SOURCES/rhsrvany.exe

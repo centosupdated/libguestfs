@@ -1,4 +1,4 @@
-From 1995428106fe0e14832e0b0d07e5b71740b193a4 Mon Sep 17 00:00:00 2001
+From ef6ad315f02830f04a467cd32be09e2b25ce3824 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Wed, 27 May 2015 10:03:00 -0400
 Subject: [PATCH] RHEL 7: All qemu-kvm in RHEL 7 supports discard of qcow2
@@ -12,10 +12,10 @@ For rationale behind this, see:
  1 file changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/lib/qemu.c b/lib/qemu.c
-index d60692f0d..6bb54b70d 100644
+index a5278129c..c9debe937 100644
 --- a/lib/qemu.c
 +++ b/lib/qemu.c
-@@ -610,10 +610,6 @@ guestfs_int_discard_possible (guestfs_h *g, struct drive *drv,
+@@ -963,10 +963,6 @@ guestfs_int_discard_possible (guestfs_h *g, struct drive *drv,
     * discard option on -drive at all.
     */
    bool qemu15 = guestfs_int_version_ge (qemu_version, 1, 5, 0);
@@ -26,7 +26,7 @@ index d60692f0d..6bb54b70d 100644
  
    if (!qemu15)
      NOT_SUPPORTED (g, false,
-@@ -638,12 +634,8 @@ guestfs_int_discard_possible (guestfs_h *g, struct drive *drv,
+@@ -991,12 +987,8 @@ guestfs_int_discard_possible (guestfs_h *g, struct drive *drv,
    }
    else if (STREQ (drv->src.format, "raw"))
      /* OK */ ;
@@ -42,5 +42,5 @@ index d60692f0d..6bb54b70d 100644
      /* It's possible in future other formats will support discard, but
       * currently (qemu 1.7) none of them do.
 -- 
-2.13.4
+2.14.3
 

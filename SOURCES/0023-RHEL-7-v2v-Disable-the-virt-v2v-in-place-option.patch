@@ -1,4 +1,4 @@
-From c299f3e835dd3480960df3ea941099a43f399b96 Mon Sep 17 00:00:00 2001
+From 56aa0b649b144e78e791e134ee33422c273a8f22 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 14 Jan 2016 11:53:42 -0500
 Subject: [PATCH] RHEL 7: v2v: Disable the virt-v2v --in-place option.
@@ -36,7 +36,7 @@ index 133a411bc..297406496 100644
  	test-v2v-networks-and-bridges-expected.xml \
  	test-v2v-networks-and-bridges.sh \
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index 9f02098c0..9aecb5cd6 100644
+index 5a1ea04f3..3e3d5c312 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
 @@ -179,7 +179,7 @@ let parse_cmdline () =
@@ -48,7 +48,7 @@ index 9f02098c0..9aecb5cd6 100644
      [ L"machine-readable" ], Getopt.Set machine_readable, s_"Make output machine readable";
      [ S 'n'; L"network" ],        Getopt.String ("in:out", add_network),    s_"Map network 'in' to 'out'";
      [ L"no-copy" ], Getopt.Clear do_copy,         s_"Just write the metadata";
-@@ -333,6 +333,10 @@ read the man page virt-v2v(1).
+@@ -335,6 +335,10 @@ read the man page virt-v2v(1).
            error (f_"expecting an OVA file name on the command line") in
        Input_ova.input_ova filename in
  
@@ -184,7 +184,7 @@ index 6f7d78f39..000000000
 -# Clean up.
 -rm -r $d
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index fca0a2a93..c45828b58 100644
+index 5bef6ae8a..1c866e773 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -15,8 +15,6 @@ virt-v2v - Convert a guest to use KVM
@@ -227,7 +227,7 @@ index fca0a2a93..c45828b58 100644
  =item B<--machine-readable>
  
  This option is used to make the output more machine friendly
-@@ -1632,7 +1613,7 @@ Minimum free space: 10 MB
+@@ -1657,7 +1638,7 @@ Minimum free space: 10 MB
  =head2 Minimum free space check in the host
  
  You must have sufficient free space in the host directory used to
@@ -236,7 +236,7 @@ index fca0a2a93..c45828b58 100644
  which directory this is, use:
  
   $ df -h "`guestfish get-cachedir`"
-@@ -1750,31 +1731,6 @@ that instead.
+@@ -1789,31 +1770,6 @@ that instead.
     </devices>
   </domain>
  
@@ -269,5 +269,5 @@ index fca0a2a93..c45828b58 100644
  
  The I<--machine-readable> option can be used to make the output more
 -- 
-2.13.4
+2.14.3
 

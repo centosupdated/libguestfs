@@ -1,4 +1,4 @@
-From 706ec2c841cda0de58a52001b1567d2b72fdacdf Mon Sep 17 00:00:00 2001
+From 5a411a67cf166eb44b8f88858eabaa80d6a0d504 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 2 Oct 2014 16:44:07 +0100
 Subject: [PATCH] RHEL 7: Revert "launch: libvirt: Use qemu-bridge-helper to
@@ -32,7 +32,7 @@ index 41aa7ad83..6443e3bae 100644
  
  I<Note (1):> This is B<highly experimental> and has a tendency to eat
 diff --git a/lib/launch-libvirt.c b/lib/launch-libvirt.c
-index 168bba6ac..bc5d4d215 100644
+index 4ddf9b87f..def9cfe07 100644
 --- a/lib/launch-libvirt.c
 +++ b/lib/launch-libvirt.c
 @@ -115,7 +115,6 @@ struct backend_libvirt_data {
@@ -43,7 +43,7 @@ index 168bba6ac..bc5d4d215 100644
    char name[DOMAIN_NAME_LEN];   /* random name */
    bool is_kvm;                  /* false = qemu, true = kvm (from capabilities)*/
    struct version libvirt_version; /* libvirt version */
-@@ -436,12 +435,6 @@ launch_libvirt (guestfs_h *g, void *datav, const char *libvirt_uri)
+@@ -435,12 +434,6 @@ launch_libvirt (guestfs_h *g, void *datav, const char *libvirt_uri)
      guestfs_get_backend_setting (g, "internal_libvirt_imagelabel");
    data->selinux_norelabel_disks =
      guestfs_int_get_backend_setting_bool (g, "internal_libvirt_norelabel_disks");
@@ -56,7 +56,7 @@ index 168bba6ac..bc5d4d215 100644
    guestfs_pop_error_handler (g);
  
    if (g->enable_network && check_bridge_exists (g, data->network_bridge) == -1)
-@@ -1384,19 +1377,6 @@ construct_libvirt_xml_devices (guestfs_h *g,
+@@ -1383,19 +1376,6 @@ construct_libvirt_xml_devices (guestfs_h *g,
        } end_element ();
      } end_element ();
  
@@ -76,7 +76,7 @@ index 168bba6ac..bc5d4d215 100644
      /* Libvirt adds some devices by default.  Indicate to libvirt
       * that we don't want them.
       */
-@@ -1771,6 +1751,27 @@ construct_libvirt_xml_qemu_cmdline (guestfs_h *g,
+@@ -1793,6 +1773,27 @@ construct_libvirt_xml_qemu_cmdline (guestfs_h *g,
        attribute ("value", tmpdir);
      } end_element ();
  
@@ -104,7 +104,7 @@ index 168bba6ac..bc5d4d215 100644
      /* The qemu command line arguments requested by the caller. */
      for (hp = g->hv_params; hp; hp = hp->next) {
        start_element ("qemu:arg") {
-@@ -2096,9 +2097,6 @@ shutdown_libvirt (guestfs_h *g, void *datav, int check_for_errors)
+@@ -2118,9 +2119,6 @@ shutdown_libvirt (guestfs_h *g, void *datav, int check_for_errors)
    free (data->selinux_imagelabel);
    data->selinux_imagelabel = NULL;
  
@@ -115,5 +115,5 @@ index 168bba6ac..bc5d4d215 100644
      free (data->secrets[i].secret);
    free (data->secrets);
 -- 
-2.13.4
+2.14.3
 

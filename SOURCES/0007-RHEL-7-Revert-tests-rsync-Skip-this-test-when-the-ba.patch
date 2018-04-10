@@ -1,4 +1,4 @@
-From d40e0b93a58edc9c67184e0108731556bc44b46f Mon Sep 17 00:00:00 2001
+From 4706dff15716286461c0826da9f703dc1b49177d Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 2 Oct 2014 16:44:00 +0100
 Subject: [PATCH] RHEL 7: Revert "tests: rsync: Skip this test when the backend
@@ -70,5 +70,5 @@ index c6d98cfd1..246396276 100755
  
  guestfish --network -N test-rsync.img=fs -m /dev/sda1 <<EOF
 -- 
-2.13.4
+2.14.3
 

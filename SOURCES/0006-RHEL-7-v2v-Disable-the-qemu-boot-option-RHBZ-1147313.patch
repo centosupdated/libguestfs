@@ -1,4 +1,4 @@
-From d4f2cb392ed4b88b14f3c3f8e08b02b5f52a9430 Mon Sep 17 00:00:00 2001
+From ba16c33451e806c58601eceec54e4c7048f398bc Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 30 Sep 2014 10:50:27 +0100
 Subject: [PATCH] RHEL 7: v2v: Disable the --qemu-boot option (RHBZ#1147313).
@@ -14,7 +14,7 @@ qemu script.
  2 files changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index c294e5778..9f02098c0 100644
+index c7c7437ec..5a1ea04f3 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
 @@ -199,7 +199,6 @@ let parse_cmdline () =
@@ -25,7 +25,7 @@ index c294e5778..9f02098c0 100644
      [ L"root" ],    Getopt.String ("ask|... ", set_root_choice), s_"How to choose root filesystem";
      [ L"vdsm-compat" ], Getopt.Symbol ("0.10|1.1", ["0.10"; "1.1"], set_vdsm_compat), s_"Write qcow2 with compat=0.10|1.1";
      [ L"vdsm-image-uuid" ], Getopt.String ("uuid", add_vdsm_image_uuid), s_"Output image UUID(s)";
-@@ -403,6 +402,8 @@ read the man page virt-v2v(1).
+@@ -405,6 +404,8 @@ read the man page virt-v2v(1).
          | Some d when not (is_directory d) ->
             error (f_"-os %s: output directory does not exist or is not a directory") d
          | Some d -> d in
@@ -35,7 +35,7 @@ index c294e5778..9f02098c0 100644
        output_format, output_alloc
  
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 838b5986f..79c742e3f 100644
+index 5d4ed9ae5..ff91e29b8 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -145,11 +145,6 @@ Since F<guest-domain.xml> contains the path(s) to the guest disk
@@ -73,5 +73,5 @@ index 838b5986f..79c742e3f 100644
  
  =item B<--quiet>
 -- 
-2.13.4
+2.14.3
 

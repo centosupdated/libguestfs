@@ -1,4 +1,4 @@
-From ee68d9b7941ced89bc91878f09eb528773e624db Mon Sep 17 00:00:00 2001
+From 5cb76a0fdc42cecd218b905acfd4d3ce07faf748 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL 7: Remove 9p APIs from RHEL (RHBZ#921710).
@@ -16,7 +16,7 @@ Subject: [PATCH] RHEL 7: Remove 9p APIs from RHEL (RHBZ#921710).
  delete mode 100644 daemon/9p.c
 
 diff --git a/Makefile.am b/Makefile.am
-index 12486deee..14b277a35 100644
+index 494892206..ffe002837 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -73,7 +73,7 @@ SUBDIRS += tests/xfs
@@ -30,7 +30,7 @@ index 12486deee..14b277a35 100644
  SUBDIRS += tests/disk-labels
 diff --git a/daemon/9p.c b/daemon/9p.c
 deleted file mode 100644
-index bd564a5be..000000000
+index fc5b01736..000000000
 --- a/daemon/9p.c
 +++ /dev/null
 @@ -1,225 +0,0 @@
@@ -216,7 +216,7 @@ index bd564a5be..000000000
 -  struct stat statbuf;
 -  int r;
 -
--  ABS_PATH (mountpoint, , return -1);
+-  ABS_PATH (mountpoint, 0, return -1);
 -
 -  mp = sysroot_path (mountpoint);
 -  if (!mp) {
@@ -260,10 +260,10 @@ index bd564a5be..000000000
 -  return 0;
 -}
 diff --git a/daemon/Makefile.am b/daemon/Makefile.am
-index 9381742c8..0670cda90 100644
+index 31414653f..7aeaf7b8d 100644
 --- a/daemon/Makefile.am
 +++ b/daemon/Makefile.am
-@@ -48,7 +48,6 @@ endif
+@@ -49,7 +49,6 @@ endif
  guestfsd_SOURCES = \
  	../common/errnostring/errnostring.h \
  	../common/protocol/guestfs_protocol.h \
@@ -272,7 +272,7 @@ index 9381742c8..0670cda90 100644
  	actions.h \
  	available.c \
 diff --git a/docs/C_SOURCE_FILES b/docs/C_SOURCE_FILES
-index 26abcc9bb..608eaea76 100644
+index f54015de0..d7fa51cf6 100644
 --- a/docs/C_SOURCE_FILES
 +++ b/docs/C_SOURCE_FILES
 @@ -49,7 +49,6 @@ common/windows/windows.h
@@ -284,13 +284,14 @@ index 26abcc9bb..608eaea76 100644
  daemon/actions.h
  daemon/augeas.c
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index ed89f74aa..2567981d7 100644
+index 5e487df02..dc54d616a 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
-@@ -6372,27 +6372,6 @@ This returns true iff the device exists and contains all zero bytes.
+@@ -6371,27 +6371,6 @@ This returns true iff the device exists and contains all zero bytes.
+ 
  Note that for large devices this can take a long time to run." };
  
-   { defaults with
+-  { defaults with
 -    name = "list_9p"; added = (1, 11, 12);
 -    style = RStringList "mounttags", [], [];
 -    shortdesc = "list 9p filesystems";
@@ -311,10 +312,9 @@ index ed89f74aa..2567981d7 100644
 -Any other options required can be passed in the optional C<options>
 -parameter." };
 -
--  { defaults with
+   { defaults with
      name = "list_dm_devices"; added = (1, 11, 15);
      style = RStringList "devices", [], [];
-     shortdesc = "list device mapper devices";
 diff --git a/generator/proc_nr.ml b/generator/proc_nr.ml
 index b3be31996..7f92e0427 100644
 --- a/generator/proc_nr.ml
@@ -349,7 +349,7 @@ index 8fa8599d3..7a5272684 100644
    src/optargs-ntfsclone_out.c \
    src/optargs-ntfsfix.c \
 diff --git a/po/POTFILES b/po/POTFILES
-index 904e751de..143d1cd9d 100644
+index 447b2a1e3..2856b36a3 100644
 --- a/po/POTFILES
 +++ b/po/POTFILES
 @@ -39,7 +39,6 @@ customize/crypt-c.c
@@ -369,5 +369,5 @@ index 904e751de..143d1cd9d 100644
  gobject/src/optargs-ntfsclone_out.c
  gobject/src/optargs-ntfsfix.c
 -- 
-2.13.4
+2.14.3
 

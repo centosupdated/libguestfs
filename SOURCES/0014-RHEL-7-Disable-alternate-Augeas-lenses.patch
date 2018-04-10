@@ -1,4 +1,4 @@
-From 08a8b9cf677d1c21890e14fcb34f49bf0800e912 Mon Sep 17 00:00:00 2001
+From 060fa25dd5046c3b6cea8c0d2c55ac9607042e9c Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 24 Oct 2014 16:33:50 +0100
 Subject: [PATCH] RHEL 7: Disable alternate Augeas lenses.
@@ -9,20 +9,18 @@ not required in RHEL.
 See:
 https://www.redhat.com/archives/libguestfs/2014-October/msg00220.html
 ---
- appliance/Makefile.am | 2 --
+ appliance/Makefile.am | 1 -
  daemon/augeas.c       | 5 ++++-
- daemon/lvm-filter.c   | 4 ++--
- 3 files changed, 6 insertions(+), 5 deletions(-)
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/appliance/Makefile.am b/appliance/Makefile.am
-index 05b9d42e9..1e142cbd0 100644
+index 42896b9a7..6cc147a18 100644
 --- a/appliance/Makefile.am
 +++ b/appliance/Makefile.am
-@@ -92,8 +92,6 @@ supermin.d/daemon.tar.gz: ../daemon/guestfsd guestfs_lvm_conf.aug guestfs_shadow
+@@ -91,7 +91,6 @@ supermin.d/daemon.tar.gz: ../daemon/guestfsd guestfs_shadow.aug
  	rm -rf tmp-d
  	mkdir -p tmp-d$(DAEMON_SUPERMIN_DIR) tmp-d/etc tmp-d/usr/share/guestfs
  	ln ../daemon/guestfsd tmp-d$(DAEMON_SUPERMIN_DIR)/guestfsd
--	ln $(srcdir)/guestfs_lvm_conf.aug tmp-d/usr/share/guestfs/guestfs_lvm_conf.aug
 -	ln $(srcdir)/guestfs_shadow.aug tmp-d/usr/share/guestfs/guestfs_shadow.aug
  	( cd tmp-d && tar zcf - * ) > $@-t
  	rm -r tmp-d
@@ -57,28 +55,6 @@ index 5adc959a5..dc5266ee4 100644
  
    return 0;
  }
-diff --git a/daemon/lvm-filter.c b/daemon/lvm-filter.c
-index 5c9ce1866..bd32626e6 100644
---- a/daemon/lvm-filter.c
-+++ b/daemon/lvm-filter.c
-@@ -140,7 +140,7 @@ set_filter (char *const *filters)
-    * but do that only after having applied the transformation.
-    */
-   const int flags = AUG_NO_ERR_CLOSE | AUG_NO_LOAD;
--  aug = aug_init (lvm_system_dir, "/usr/share/guestfs/", flags);
-+  aug = aug_init (lvm_system_dir, NULL, flags);
-   if (!aug) {
-     reply_with_error ("augeas initialization failed");
-     return -1;
-@@ -151,7 +151,7 @@ set_filter (char *const *filters)
-     return -1;
-   }
- 
--  r = aug_transform (aug, "guestfs_lvm_conf", "/lvm/lvm.conf",
-+  r = aug_transform (aug, "lvm", "/lvm/lvm.conf",
-                      0 /* = included */);
-   if (r == -1) {
-     AUGEAS_ERROR ("aug_transform");
 -- 
-2.13.4
+2.14.3
 
