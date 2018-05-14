@@ -14,7 +14,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.36.10
-Release:       6%{?dist}
+Release:       6%{?dist}.2
 License:       LGPLv2+
 
 # Source and patches.
@@ -114,6 +114,7 @@ Patch0078:     0078-builder-use-the-template-arch-when-caching-all-templ.patch
 Patch0079:     0079-v2v-docs-Match-the-two-instances-of-path-to-nbdkit-i.patch
 Patch0080:     0080-launch-direct-Omit-locking-option-for-non-file-disks.patch
 Patch0081:     0081-launch-direct-Use-old-style-file-and-format-paramete.patch
+Patch0082:     0082-customize-allow-missing-SELINUXTYPE-in-SELinux-confi.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -965,6 +966,13 @@ gzip --best installed-docs/*.xml
 # Split up the monolithic packages file in the supermin appliance so
 # we can install dependencies in subpackages.
 pushd $RPM_BUILD_ROOT%{_libdir}/guestfs/supermin.d
+
+# Fix the qemu-img-ma dependency, in case it was used instead of
+# qemu-img (qemu-img-ma 'Provides: qemu-img'), which is the case of
+# all the architectures different than x86_64.
+sed 's/^qemu-img-ma$/qemu-img/' < packages > packages-t
+mv packages-t packages
+
 function move_to
 {
     grep -Ev "^$1$" < packages > packages-t
@@ -1318,6 +1326,14 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Mon Apr 23 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6.el7_5.2
+- Fix qemu-img-ma dependency
+  resolves: rhbz#1570533
+
+* Thu Mar 29 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6.el7_5.1
+- Fix SELinux relabelling when the SELinux config has no SELINUXTYPE key
+  resolves: rhbz#1558922
+
 * Mon Jan 22 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6
 - Rebase to libguestfs 1.36.10 in RHEL 7.5.
   resolves: rhbz#1472272
