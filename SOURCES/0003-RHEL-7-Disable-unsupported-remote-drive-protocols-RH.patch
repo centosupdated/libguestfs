@@ -1,4 +1,4 @@
-From 0b0b38041f963b36be1d2e38a7cd7743cece0722 Mon Sep 17 00:00:00 2001
+From a3b29ff1114ffe50a09e9505b377697999751a84 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 29 Jul 2013 14:47:56 +0100
 Subject: [PATCH] RHEL 7: Disable unsupported remote drive protocols
@@ -22,21 +22,21 @@ We hope to gradually add some of these back over the lifetime of RHEL 7.
 
 In RHEL 7.2: rbd (Ceph) support was enabled.
 ---
- docs/guestfs-testing.pod               |  20 -------
- fish/guestfish.pod                     |  66 ++--------------------
- fish/test-add-uri.sh                   |  32 -----------
- generator/actions_core.ml              |  50 +----------------
- lib/drives.c                           |   8 +++
- lib/guestfs.pod                        | 100 ---------------------------------
- tests/disks/test-qemu-drive-libvirt.sh |  28 ---------
- tests/disks/test-qemu-drive.sh         |  60 --------------------
+ docs/guestfs-testing.pod               |  20 -----
+ fish/guestfish.pod                     |  66 ++--------------
+ fish/test-add-uri.sh                   |  32 --------
+ generator/actions_core.ml              |  50 +------------
+ lib/drives.c                           |   8 ++
+ lib/guestfs.pod                        | 100 -------------------------
+ tests/disks/test-qemu-drive-libvirt.sh |  28 -------
+ tests/disks/test-qemu-drive.sh         |  60 ---------------
  8 files changed, 16 insertions(+), 348 deletions(-)
 
 diff --git a/docs/guestfs-testing.pod b/docs/guestfs-testing.pod
-index 1e88ed4df..ce64755db 100644
+index f558964bf..8f264ed17 100644
 --- a/docs/guestfs-testing.pod
 +++ b/docs/guestfs-testing.pod
-@@ -113,26 +113,6 @@ image.  To exit, type C<exit>.
+@@ -109,26 +109,6 @@ image.  To exit, type C<exit>.
  If you get an error, try enabling debugging (add C<-v> to the command
  line).  Also make sure that L<libguestfs-test-tool(1)> succeeds.
  
@@ -64,7 +64,7 @@ index 1e88ed4df..ce64755db 100644
  
  Run L<virt-alignment-scan(1)> on guests or disk images:
 diff --git a/fish/guestfish.pod b/fish/guestfish.pod
-index feaae7f8c..a9fc8d2df 100644
+index bbf43aad5..f4762f929 100644
 --- a/fish/guestfish.pod
 +++ b/fish/guestfish.pod
 @@ -131,9 +131,9 @@ To list what is available do:
@@ -79,7 +79,7 @@ index feaae7f8c..a9fc8d2df 100644
  
  =head2 Remote control
  
-@@ -1120,12 +1120,12 @@ L<guestfs(3)/REMOTE STORAGE>>.
+@@ -1127,12 +1127,12 @@ L<guestfs(3)/REMOTE STORAGE>>.
  On the command line, you can use the I<-a> option to add network
  block devices using a URI-style format, for example:
  
@@ -94,7 +94,7 @@ index feaae7f8c..a9fc8d2df 100644
  
  The possible I<-a URI> formats are described below.
  
-@@ -1135,40 +1135,6 @@ The possible I<-a URI> formats are described below.
+@@ -1142,40 +1142,6 @@ The possible I<-a URI> formats are described below.
  
  Add the local disk image (or device) called F<disk.img>.
  
@@ -135,7 +135,7 @@ index feaae7f8c..a9fc8d2df 100644
  =head2 B<-a nbd://example.com[:port]>
  
  =head2 B<-a nbd://example.com[:port]/exportname>
-@@ -1203,35 +1169,13 @@ The equivalent API command would be:
+@@ -1210,35 +1176,13 @@ The equivalent API command would be:
  
   ><fs> add pool/disk protocol:rbd server:tcp:example.com:port
  
@@ -222,10 +222,10 @@ index 756df997b..8f84fd31b 100755
  rm test-add-uri.out
  rm test-add-uri.img
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index dc54d616a..ee2539c09 100644
+index 237edafce..aca5b1f43 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
-@@ -522,29 +522,6 @@ F<filename> is interpreted as a local file or device.
+@@ -297,29 +297,6 @@ F<filename> is interpreted as a local file or device.
  This is the default if the optional protocol parameter
  is omitted.
  
@@ -255,7 +255,7 @@ index dc54d616a..ee2539c09 100644
  =item C<protocol = \"nbd\">
  
  Connect to the Network Block Device server.
-@@ -561,22 +538,6 @@ The C<secret> parameter may be supplied.  See below.
+@@ -336,22 +313,6 @@ The C<secret> parameter may be supplied.  See below.
  
  See also: L<guestfs(3)/CEPH>.
  
@@ -278,7 +278,7 @@ index dc54d616a..ee2539c09 100644
  =back
  
  =item C<server>
-@@ -587,13 +548,8 @@ is a list of server(s).
+@@ -362,13 +323,8 @@ is a list of server(s).
   Protocol       Number of servers required
   --------       --------------------------
   file           List must be empty or param not used at all
@@ -292,7 +292,7 @@ index dc54d616a..ee2539c09 100644
  
  Each list element is a string specifying a server.  The string must be
  in one of the following formats:
-@@ -609,10 +565,10 @@ for the protocol is used (see F</etc/services>).
+@@ -384,10 +340,10 @@ for the protocol is used (see F</etc/services>).
  
  =item C<username>
  
@@ -307,7 +307,7 @@ index dc54d616a..ee2539c09 100644
  example if using the libvirt backend and if the libvirt backend is configured to
  start the qemu appliance as a special user such as C<qemu.qemu>.  If in doubt,
 diff --git a/lib/drives.c b/lib/drives.c
-index 509522430..d3887c148 100644
+index 82ef30093..ba5d07ed0 100644
 --- a/lib/drives.c
 +++ b/lib/drives.c
 @@ -165,6 +165,7 @@ create_drive_non_file (guestfs_h *g,
@@ -372,10 +372,10 @@ index 509522430..d3887c148 100644
    }
 +#endif /* DISABLED IN RHEL 7 */
    else {
-     error (g, _("unknown protocol '%s'"), protocol);
+     error (g, _("unknown protocol ‘%s’"), protocol);
      drv = NULL; /*FALLTHROUGH*/
 diff --git a/lib/guestfs.pod b/lib/guestfs.pod
-index e02cda6f8..41aa7ad83 100644
+index d5a0e81e7..684f8dc6c 100644
 --- a/lib/guestfs.pod
 +++ b/lib/guestfs.pod
 @@ -714,70 +714,6 @@ servers.  The server string is documented in
@@ -493,7 +493,7 @@ index e02cda6f8..41aa7ad83 100644
  
  Libguestfs has APIs for inspecting an unknown disk image to find out
 diff --git a/tests/disks/test-qemu-drive-libvirt.sh b/tests/disks/test-qemu-drive-libvirt.sh
-index 3520e8a83..7671afb4a 100755
+index ab8052de1..ad22b2fbb 100755
 --- a/tests/disks/test-qemu-drive-libvirt.sh
 +++ b/tests/disks/test-qemu-drive-libvirt.sh
 @@ -64,34 +64,6 @@ check_output
@@ -607,5 +607,5 @@ index 19dd60a2f..583e031bd 100755
 -grep -sq -- '-drive file=ssh://rich@example.com/disk.img,' "$DEBUG_QEMU_FILE" || fail
 -rm "$DEBUG_QEMU_FILE"
 -- 
-2.14.3
+2.17.1
 

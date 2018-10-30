@@ -1,5 +1,12 @@
 %global _hardened_build 1
 
+# Architectures where virt-v2v is shipped.
+#
+# not on aarch64 because it is not useful there
+# not on %%{power64} because of RHBZ#1287826
+# not on s390x because it is not useful there
+%global v2v_arches x86_64
+
 # Trim older changelog entries.
 # https://lists.fedoraproject.org/pipermail/devel/2013-April/thread.html#181627
 %global _changelog_trimtime %(date +%s -d "2 years ago")
@@ -13,22 +20,22 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.36.10
-Release:       6%{?dist}.2
+Version:       1.38.2
+Release:       12%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
 URL:           http://libguestfs.org/
-Source0:       http://libguestfs.org/download/1.36-stable/%{name}-%{version}.tar.gz
+Source0:       http://libguestfs.org/download/1.38-stable/%{name}-%{version}.tar.gz
 
 %if 0%{verify_tarball_signature}
-Source1:       http://libguestfs.org/download/1.36-stable/%{name}-%{version}.tar.gz.sig
+Source1:       http://libguestfs.org/download/1.38-stable/%{name}-%{version}.tar.gz.sig
 %endif
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
 
 # RHEL 7 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-7.5
+# https://github.com/libguestfs/libguestfs/tree/rhel-7.6
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
@@ -39,82 +46,82 @@ Patch0003:     0003-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
 Patch0004:     0004-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
 Patch0005:     0005-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
 Patch0006:     0006-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0007:     0007-RHEL-7-Revert-tests-rsync-Skip-this-test-when-the-ba.patch
-Patch0008:     0008-RHEL-7-Revert-appliance-Change-example-ping-lines-to.patch
-Patch0009:     0009-RHEL-7-Revert-launch-libvirt-Use-qemu-bridge-helper-.patch
-Patch0010:     0010-RHEL-7-Revert-launch-libvirt-Better-error-when-bridg.patch
-Patch0011:     0011-RHEL-7-Revert-appliance-add-dhcp-client-on-Mageia.patch
-Patch0012:     0012-RHEL-7-Revert-appliance-add-dhcpcd-and-gptfdisk-on-A.patch
-Patch0013:     0013-RHEL-7-Revert-appliance-Use-dhclient-or-dhcpcd-inste.patch
-Patch0014:     0014-RHEL-7-Disable-alternate-Augeas-lenses.patch
-Patch0015:     0015-RHEL-7-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0016:     0016-RHEL-7-v2v-efi-Remove-references-to-Fedora-kraxel-s-.patch
-Patch0017:     0017-RHEL-7-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0018:     0018-RHEL-7-daemon-umount-all-Hack-to-avoid-umount-sysroo.patch
-Patch0019:     0019-RHEL-7-Fix-tests-for-libguestfs-winsupport-7.2.patch
-Patch0020:     0020-RHEL-7-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
-Patch0021:     0021-RHEL-7-All-qemu-kvm-in-RHEL-7-supports-discard-of-qc.patch
-Patch0022:     0022-RHEL-7-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0023:     0023-RHEL-7-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0024:     0024-RHEL-7-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0025:     0025-RHEL-7-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0026:     0026-sysprep-Remove-DHCP_HOSTNAME-from-ifcfg-files-RHBZ-1.patch
-Patch0027:     0027-p2v-Run-fewer-scp-commands.patch
-Patch0028:     0028-p2v-Fix-list-of-files-in-documentation.patch
-Patch0029:     0029-p2v-tests-Fix-fake-scp-command-so-it-can-handle-mult.patch
-Patch0030:     0030-v2v-Implement-i-vmx-to-read-VMware-vmx-files-directl.patch
-Patch0031:     0031-v2v-tests-Fix-i-vmx-test-so-it-is-more-stable.patch
-Patch0032:     0032-RHEL-7-v2v-disable-unconfig-of-manually-installed-VM.patch
-Patch0033:     0033-v2v-i-ova-Prefer-pigz-or-pxz-for-uncompressing-OVA-f.patch
-Patch0034:     0034-v2v-add-crypto-support-RHBZ-1451665.patch
-Patch0035:     0035-v2v-Implement-input-from-nbdkit-vddk-plugin-RHBZ-147.patch
-Patch0036:     0036-s390x-launch-libvirt-Use-console-device-sclp-for-app.patch
-Patch0037:     0037-s390x-launch-direct-Use-sclp-as-serial-console-on-th.patch
-Patch0038:     0038-s390x-appliance-Use-dev-ttysclp0-for-serial-console.patch
-Patch0039:     0039-init-Add-comment-that-we-should-consider-using-proc-.patch
-Patch0040:     0040-s390x-launch-direct-Use-virtio-ccw-on-this-architect.patch
-Patch0041:     0041-s390x-tests-regressions-Skip-IDE-tests-on-S-390.patch
-Patch0042:     0042-lib-Add-VIRTIO_DEVICE_NAME-macro-to-handle-virtio-mm.patch
-Patch0043:     0043-v2v-i-vmx-Allow-deviceType-field-to-be-completely-om.patch
-Patch0044:     0044-v2v-i-vmx-Add-a-test-case-which-lacks-scsi0-0.device.patch
-Patch0045:     0045-v2v-vddk-Print-passthrough-options.patch
-Patch0046:     0046-v2v-vddk-Check-if-nbdkit-supports-selinux-label-befo.patch
-Patch0047:     0047-v2v-vddk-Force-source-format-to-raw.patch
-Patch0048:     0048-v2v-Remove-dcpath-parameter-and-related-functionalit.patch
-Patch0049:     0049-v2v-vCenter-Refactor-the-API-to-this-module.patch
-Patch0050:     0050-v2v-vCenter-Split-up-get_session_cookie-function.patch
-Patch0051:     0051-v2v-vCenter-Factor-out-get_https_url-code.patch
-Patch0052:     0052-v2v-vCenter-Handle-disks-with-snapshots-RHBZ-1172425.patch
-Patch0053:     0053-generator-Deprecate-direct-mode-guestfs_set_direct-g.patch
-Patch0054:     0054-New-API-internal-get-console-socket-to-support-virt-.patch
-Patch0055:     0055-lib-Return-EPIPE-for-appliance-closed-the-connection.patch
-Patch0056:     0056-rescue-Modify-virt-rescue-so-it-doesn-t-use-direct-m.patch
-Patch0057:     0057-rescue-Implement-m-and-i-options.patch
-Patch0058:     0058-rescue-Implement-escape-sequences.patch
-Patch0059:     0059-rescue-Move-suggest-code-to-separate-file.patch
-Patch0060:     0060-rescue-docs-It-is-no-longer-necessary-to-mount-files.patch
-Patch0061:     0061-rescue-docs-Note-that-you-can-run-virt-rescue-on-dis.patch
-Patch0062:     0062-rescue-Don-t-document-suggest-option-in-help-output.patch
-Patch0063:     0063-v2v-bootloaders-search-grub-config-for-all-distribut.patch
-Patch0064:     0064-rescue-fix-size-check.patch
-Patch0065:     0065-rescue-initialize-CLEANUP-pointer-variable.patch
-Patch0066:     0066-v2v-i-ova-parse-MAC-address-from-rasd-Address-RHBZ-1.patch
-Patch0067:     0067-v2v-Fix-RPM-file-owned-test-RHBZ-1503958.patch
-Patch0068:     0068-v2v-bootloaders-handle-no-default-grubby-kernel-RHBZ.patch
-Patch0069:     0069-lib-libvirt-stop-using-shareable-for-appliance-disk-.patch
-Patch0070:     0070-v2v-vddk-Make-it-clearer-that-you-should-not-run-nbd.patch
-Patch0071:     0071-podwrapper-nbdkit-man-pages-are-libguestfs-man-pages.patch
-Patch0072:     0072-v2v-vddk-Update-minimum-version-of-nbdkit-to-1.1.16.patch
-Patch0073:     0073-v2v-vddk-Further-rework-documentation.patch
-Patch0074:     0074-v2v-docs-Remove-min-version-of-VDDK-recommend-nbdkit.patch
-Patch0075:     0075-v2v-docs-State-that-vddk-thumbprint-is-only-required.patch
-Patch0076:     0076-v2v-vddk-Switch-to-using-it-vddk-to-specify-VDDK-as-.patch
-Patch0077:     0077-v2v-i-vmx-Enhance-VMX-support-with-ability-to-use-it.patch
-Patch0078:     0078-builder-use-the-template-arch-when-caching-all-templ.patch
-Patch0079:     0079-v2v-docs-Match-the-two-instances-of-path-to-nbdkit-i.patch
-Patch0080:     0080-launch-direct-Omit-locking-option-for-non-file-disks.patch
-Patch0081:     0081-launch-direct-Use-old-style-file-and-format-paramete.patch
-Patch0082:     0082-customize-allow-missing-SELINUXTYPE-in-SELinux-confi.patch
+Patch0007:     0007-RHEL-7-move-VIRTIO_DEVICE_NAME-macro-to-guestfs-inte.patch
+Patch0008:     0008-RHEL-7-Revert-tests-rsync-Skip-this-test-when-the-ba.patch
+Patch0009:     0009-RHEL-7-Revert-appliance-Change-example-ping-lines-to.patch
+Patch0010:     0010-RHEL-7-Revert-launch-libvirt-Use-qemu-bridge-helper-.patch
+Patch0011:     0011-RHEL-7-Revert-launch-libvirt-Better-error-when-bridg.patch
+Patch0012:     0012-RHEL-7-Revert-appliance-add-dhcp-client-on-Mageia.patch
+Patch0013:     0013-RHEL-7-Revert-appliance-add-dhcpcd-and-gptfdisk-on-A.patch
+Patch0014:     0014-RHEL-7-Revert-appliance-Use-dhclient-or-dhcpcd-inste.patch
+Patch0015:     0015-RHEL-7-Disable-alternate-Augeas-lenses.patch
+Patch0016:     0016-RHEL-7-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0017:     0017-RHEL-7-v2v-efi-Remove-references-to-Fedora-kraxel-s-.patch
+Patch0018:     0018-RHEL-7-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0019:     0019-RHEL-7-daemon-umount-all-Hack-to-avoid-umount-sysroo.patch
+Patch0020:     0020-RHEL-7-Fix-tests-for-libguestfs-winsupport-7.2.patch
+Patch0021:     0021-RHEL-7-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
+Patch0022:     0022-RHEL-7-All-qemu-kvm-in-RHEL-7-supports-discard-of-qc.patch
+Patch0023:     0023-RHEL-7-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0024:     0024-RHEL-7-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0025:     0025-RHEL-7-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0026:     0026-RHEL-7-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0027:     0027-RHEL-7-v2v-disable-unconfig-of-manually-installed-VM.patch
+Patch0028:     0028-v2v-Use-Std_utils.qemu_input_filename-instead-of-pre.patch
+Patch0029:     0029-v2v-o-null-support-older-qemu-img-RHBZ-1580309.patch
+Patch0030:     0030-v2v-ovf-Create-OVF-more-aligned-with-the-standard.patch
+Patch0031:     0031-v2v-vdsm-add-vdsm-fixed-ovf-option.patch
+Patch0032:     0032-v2v-OVF-Code-formatting.patch
+Patch0033:     0033-v2v-DOM-Add-doc_to_string-function.patch
+Patch0034:     0034-v2v-Add-op-output-password-file-option.patch
+Patch0035:     0035-v2v-cmdline-Move-definition-to-before-its-only-use.patch
+Patch0036:     0036-v2v-Add-general-mechanism-for-input-and-output-optio.patch
+Patch0037:     0037-v2v-OVF-write-ovirt-id-attribute-for-the-OS-in-OVirt.patch
+Patch0038:     0038-v2v-OVF-fix-ovf-id-for-VirtualSystem-in-OVirt-flavou.patch
+Patch0039:     0039-v2v-Add-o-rhv-upload-output-mode-RHBZ-1557273.patch
+Patch0040:     0040-v2v-refer-to-the-right-embed-script-in-EXTRA_DIST.patch
+Patch0041:     0041-v2v-o-rhv-upload-Don-t-require-of-raw-parameter.patch
+Patch0042:     0042-v2v-o-rhv-upload-install-RHV-tools-RHBZ-1561828.patch
+Patch0043:     0043-v2v-Map-Windows-Server-2012-R2-x86-64-to-ovirt-ID-25.patch
+Patch0044:     0044-v2v-fix-build-rules-for-output_rhv_upload_-_source.m.patch
+Patch0045:     0045-v2v-fix-rhevexp-typo-in-documentation.patch
+Patch0046:     0046-v2v-add-and-use-Create_ovf.ovf_flavour_to_string.patch
+Patch0047:     0047-daemon-Move-lvmetad-to-early-in-the-appliance-boot-p.patch
+Patch0048:     0048-v2v-o-rhv-upload-Set-inactivity-timeout-RHBZ-1586198.patch
+Patch0049:     0049-v2v-linux-fix-kernel-detection-when-split-in-differe.patch
+Patch0050:     0050-New-API-inspect_get_osinfo.patch
+Patch0051:     0051-inspector-show-the-per-OS-osinfo-guess-RHBZ-1544842.patch
+Patch0052:     0052-lib-libvirt-Convert-all-socket-parameters-to-an-abso.patch
+Patch0053:     0053-v2v-o-rhv-upload-Optimize-http-request-sending.patch
+Patch0054:     0054-v2v-o-rhv-upload-Log-full-imageio-response-on-failur.patch
+Patch0055:     0055-v2v-Add-Disk-ovf-capacity-attribute-containing-disk-.patch
+Patch0056:     0056-v2v-File-ovf-size-changed-to-the-actual-size-if-know.patch
+Patch0057:     0057-p2v-Allow-virt-v2v-input-and-output-drivers-containi.patch
+Patch0058:     0058-v2v-o-libvirt-Don-t-write-only-vendor-without-model-.patch
+Patch0059:     0059-v2v-rvh-upload-plugin-Always-read-the-response.patch
+Patch0060:     0060-v2v-rhv-upload-plugin-Fix-name-error.patch
+Patch0061:     0061-v2v-rhv-upload-plugin-Remove-unused-variables.patch
+Patch0062:     0062-v2v-o-rhv-upload-Always-fetch-server-options-when-op.patch
+Patch0063:     0063-v2v-o-rhv-upload-Use-Unix-domain-socket-to-access-im.patch
+Patch0064:     0064-v2v-improve-os-documentation-for-rhv-upload.patch
+Patch0065:     0065-v2v-rhv-upload-plugin-Remove-unneeded-auth.patch
+Patch0066:     0066-v2v-rhv-upload-plugin-Improve-error-handling.patch
+Patch0067:     0067-v2v-rhv-upload-plugin-Optimize-only-direct-upload.patch
+Patch0068:     0068-v2v-rhv-plugin-find-suitable-host-RHBZ-1596810-RHBZ-.patch
+Patch0069:     0069-v2v-change-QXL-ResourceType-in-OVirt-flavour-RHBZ-15.patch
+Patch0070:     0070-v2v-o-rhv-upload-check-for-ovirtsdk4-RHBZ-1601943.patch
+Patch0071:     0071-v2v-rhv-plugin-fix-DC-search-string.patch
+Patch0072:     0072-v2v-rhv-plugin-case-sensitive-search-queries.patch
+Patch0073:     0073-Revert-lvm-do-not-pass-cache-to-vgscan.patch
+Patch0074:     0074-daemon-inspect-ignore-fstab-devs-that-cannot-be-reso.patch
+Patch0075:     0075-v2v-parse_libvirt_xml-handle-srN-CDROM-devices-RHBZ-.patch
+Patch0076:     0076-v2v-o-rhv-upload-Fix-error-message-disk-numbering-RH.patch
+Patch0077:     0077-v2v-o-rhv-upload-Properly-replace-SD_UUID-in-OVF-RHB.patch
+Patch0078:     0078-ppc64le-Don-t-use-cpu-parameter-under-any-circumstan.patch
+Patch0079:     0079-RHEL-7-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0080:     0080-RHEL-7-o-rhv-upload-Use-Python-2-instead-of-Python-3.patch
+Patch0081:     0081-RHEL-7-v2v-rhv-upload-Disable-Nagle-algorithm.patch
+Patch0082:     0082-RHEL-7-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -142,7 +149,7 @@ Source7:       libguestfs.keyring
 # RHEV-APT is taken from the RHEV Tools CD
 # See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
 Source96:      rhsrvany.exe
-Source97:      RHEV-Application-Provisioning-Tool.exe_4.12
+Source97:      RHEV-Application-Provisioning-Tool.exe_4.42
 
 Source98:      brew-overrides.sh
 Source99:      copy-patches.sh
@@ -151,6 +158,7 @@ Source99:      copy-patches.sh
 BuildRequires: gcc
 BuildRequires: supermin5-devel >= 5.1.16-2
 BuildRequires: hivex-devel >= 1.3.10-5.8.el7
+BuildRequires: ocaml-hivex-devel
 BuildRequires: perl(Pod::Simple)
 BuildRequires: perl(Pod::Man)
 BuildRequires: /usr/bin/pod2text
@@ -279,7 +287,6 @@ Requires:      lvm2 >= 7:2.02.166-1.el7
 
 # For core inspection API.
 Requires:      libdb-utils
-Requires:      osinfo-db
 
 # For core mount-local (FUSE) API.
 Requires:      fuse
@@ -470,6 +477,9 @@ Requires:      xz
 #Requires:     nbdkit, nbdkit-plugin-xz
 Requires:      curl
 
+# for virt-builder-repository:
+Requires:      osinfo-db
+
 
 %description tools-c
 This package contains miscellaneous system administrator command line
@@ -585,7 +595,7 @@ diskimage-builder command.  It is compatible with most
 diskimage-builder elements.
 
 
-%ifnarch %{power64} s390x
+%ifarch %{v2v_arches}
 %package -n virt-v2v
 Summary:       Convert a virtual machine to run on KVM
 License:       GPLv2+
@@ -616,13 +626,17 @@ Requires:      OVMF
 Requires:      AAVMF
 %endif
 
+# Needed for -it vddk, and -o rhv-upload.
+Requires:      nbdkit
+Requires:      nbdkit-plugin-python2
+Requires:      nbdkit-plugin-vddk
+
 
 %description -n virt-v2v
 Virt-v2v converts virtual machines from non-KVM hypervisors
 to run under KVM.
 
 To convert physical machines, see the virt-p2v-maker package.
-%endif
 
 
 %package -n virt-p2v-maker
@@ -649,6 +663,7 @@ conversion.  You also need virt-v2v installed somewhere else to
 complete the conversion.
 
 To convert virtual machines from other hypervisors, see virt-v2v.
+%endif
 
 
 %package bash-completion
@@ -776,23 +791,15 @@ To develop software against these bindings, you need to install
 %package gobject-devel
 Summary:       GObject bindings for %{name}
 Requires:      %{name}-gobject = %{epoch}:%{version}-%{release}
-Requires:      gtk-doc
+
+Provides: libguestfs-gobject-doc = %{epoch}:%{version}-%{release}
+Obsoletes: libguestfs-gobject-doc < %{epoch}:%{version}-%{release}
 
 %description gobject-devel
 %{name}-gobject contains GObject bindings for %{name}.
 
 This package is needed if you want to write software using the
 GObject bindings.  It also contains GObject Introspection information.
-
-
-%package gobject-doc
-Summary:       Documentation for %{name} GObject bindings
-BuildArch:     noarch
-Requires:      %{name}-gobject-devel = %{epoch}:%{version}-%{release}
-
-%description gobject-doc
-%{name}-gobject-doc contains documentation for
-%{name} GObject bindings.
 
 
 %package man-pages-ja
@@ -1012,8 +1019,7 @@ mkdir -p $RPM_BUILD_ROOT%{_datadir}/virt-tools
 cp %{SOURCE96} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhsrvany.exe
 cp %{SOURCE97} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
-%ifarch %{power64} s390x
-# We don't ship virt-v2v on POWER (RHBZ#1287826).
+%ifnarch %{v2v_arches}
 rm $RPM_BUILD_ROOT%{_bindir}/virt-p2v*
 rm $RPM_BUILD_ROOT%{_bindir}/virt-v2v*
 rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-p2v*
@@ -1030,7 +1036,7 @@ rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/v2v_test_harness
 rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/stublibs/dllv2v_test_harness*
 rm -f $RPM_BUILD_ROOT%{_mandir}/man1/virt-v2v-test-harness.1*
 
-%ifnarch %{power64} s390x
+%ifarch %{v2v_arches}
 # Delete kiwi tools.
 rm $RPM_BUILD_ROOT%{_bindir}/virt-p2v-make-kiwi
 rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-p2v-make-kiwi.1*
@@ -1141,6 +1147,8 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_mandir}/man1/virt-alignment-scan.1*
 %{_bindir}/virt-builder
 %{_mandir}/man1/virt-builder.1*
+%{_bindir}/virt-builder-repository
+%{_mandir}/man1/virt-builder-repository.1*
 %{_bindir}/virt-cat
 %{_mandir}/man1/virt-cat.1*
 %{_bindir}/virt-copy-in
@@ -1200,7 +1208,7 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_libdir}/guestfs/supermin.d/zz-packages-dib
 
 
-%ifnarch %{power64} s390x
+%ifarch %{v2v_arches}
 %files -n virt-v2v
 %doc COPYING README v2v/TODO
 %{_bindir}/virt-v2v
@@ -1307,10 +1315,7 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_includedir}/guestfs-gobject/*.h
 %{_datadir}/gir-1.0/Guestfs-1.0.gir
 %{_libdir}/pkgconfig/libguestfs-gobject-1.0.pc
-
-
-%files gobject-doc
-%{_datadir}/gtk-doc/html/guestfs
+%{_mandir}/man3/guestfs-gobject.3*
 
 
 %files man-pages-ja
@@ -1326,13 +1331,59 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
-* Mon Apr 23 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6.el7_5.2
-- Fix qemu-img-ma dependency
-  resolves: rhbz#1570533
-
-* Thu Mar 29 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6.el7_5.1
+* Fri Aug 31 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.38.2-12
+- Rebase to libguestfs 1.38.2 in RHEL 7.6.
+  resolves: rhbz#1551055
+- v2v: warn about unknown VMware controller types
+  resolves: rhbz#1510801
+- df: show correct sizes in human-readable mode for filesystems with
+  block size = 512
+  resolves: rhbz#1525262
+- v2v: fix example URL in man page
+  resolves: rhbz#1540535
 - Fix SELinux relabelling when the SELinux config has no SELINUXTYPE key
-  resolves: rhbz#1558922
+  resolves: rhbz#1541525
+- Fix qemu-img-ma dependency in non-x86_64 architectures
+  resolves: rhbz#1568676
+- v2v: update "resume=/dev/sdaX" entries in GRUB command lines
+  resolves: rhbz#1532224
+- v2v: fix virtio-rng and memballoon OVF fragment for RHV
+  resolves: rhbz#1550168
+- v2v: detect whether the root filesystem was not mounted in read-write mode
+  resolves: rhbz#1567763
+- v2v: import OVAs with snapshots
+  resolves: rhbz#1570407
+- v2v: ship a newer version of rhev-apt.exe
+  resolves: rhbz#1571237
+- Move the osinfo-db dependency to libguestfs-tools-c, since it's the only
+  place where it used now (by virt-builder-repository).
+- v2v: new 'rhv-upload' method to stream images directly to oVirt/RHV using
+  oVirt REST API
+  resolves: rhbz#1557273
+- Start lvmetad earlier when booting the appliance
+  resolves: rhbz#1581810
+- v2v: fix kernel detection in Ubuntu guests since 18.04
+  resolves: rhbz#1591248
+- v2v: convert the CPU topology correctly
+  resolves: rhbz#1541908
+- Add a new inspect_get_osinfo API, and add its result to the output of
+  virt-inspector
+  resolves: rhbz#1544842
+- Pass absolute paths to NBD sockets when using the libvirt backend
+  resolves: rhbz#1588451
+- v2v: do not write only <vendor> without <model> in libvirt XMLs
+  resolves: rhbz#1591789
+- v2v: depend on nbdkit, nbdkit-plugin-python2, and nbdkit-plugin-vddk,
+  used for -it vddk, and -o rhv-upload
+  resolves: rhbz#1589776
+  resolves: rhbz#1608718
+- v2v/p2v: disable on aarch64, since it is not supported (nor even working)
+  there
+  resolves: rhbz#1601488
+- v2v: handle srN devices in libvirt XML (for virt-p2v)
+  resolves: rhbz#1612785
+- Do not use the -cpu parameter under any circumstances for ppc64le.
+  resolves: rhbz#1605071
 
 * Mon Jan 22 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.36.10-6
 - Rebase to libguestfs 1.36.10 in RHEL 7.5.

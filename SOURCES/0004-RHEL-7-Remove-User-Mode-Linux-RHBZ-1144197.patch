@@ -1,4 +1,4 @@
-From 30f46900825b5a48024220d651d12166e2d8fe92 Mon Sep 17 00:00:00 2001
+From adeeafce7f7ada1c8b98120745388d5a51b27ca3 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 19 Sep 2014 13:38:20 +0100
 Subject: [PATCH] RHEL 7: Remove User-Mode Linux (RHBZ#1144197).
@@ -9,7 +9,7 @@ This isn't supported in RHEL 7.
  1 file changed, 13 insertions(+)
 
 diff --git a/lib/launch-uml.c b/lib/launch-uml.c
-index 65745ff47..3b67f2598 100644
+index b8825cf56..1acf8db27 100644
 --- a/lib/launch-uml.c
 +++ b/lib/launch-uml.c
 @@ -44,7 +44,9 @@ struct backend_uml_data {
@@ -68,5 +68,5 @@ index 65745ff47..3b67f2598 100644
  static int
  shutdown_uml (guestfs_h *g, void *datav, int check_for_errors)
 -- 
-2.14.3
+2.17.1
 
