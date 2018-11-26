@@ -21,7 +21,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.38.2
-Release:       12%{?dist}
+Release:       12%{?dist}.1
 License:       LGPLv2+
 
 # Source and patches.
@@ -122,6 +122,8 @@ Patch0079:     0079-RHEL-7-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
 Patch0080:     0080-RHEL-7-o-rhv-upload-Use-Python-2-instead-of-Python-3.patch
 Patch0081:     0081-RHEL-7-v2v-rhv-upload-Disable-Nagle-algorithm.patch
 Patch0082:     0082-RHEL-7-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
+Patch0083:     0083-v2v-docs-Describe-support-for-SHA-2-certs-for-Window.patch
+Patch0084:     0084-v2v-windows-Fix-rhev-apt-command-line-RHBZ-1624902.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1331,6 +1333,13 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Fri Oct 12 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.38.2-12.el7_6.1
+- v2v: update documentation regarding SHA-2 certificates in Windows 7 and
+  Windows Server 2008 R2
+  resolves: rhbz#1632788
+- v2v: fix rhev-apt firstboot command for Windows
+  resolves: rhbz#1625216
+
 * Fri Aug 31 2018 Pino Toscano <ptoscano@redhat.com> - 1:1.38.2-12
 - Rebase to libguestfs 1.38.2 in RHEL 7.6.
   resolves: rhbz#1551055
