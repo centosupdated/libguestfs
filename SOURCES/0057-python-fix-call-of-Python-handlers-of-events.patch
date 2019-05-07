@@ -1,0 +1,40 @@
+From da45c7c305a8ed03b7b1b11f6524e1321c5ad2b3 Mon Sep 17 00:00:00 2001
+From: Pino Toscano <ptoscano@redhat.com>
+Date: Tue, 22 Jan 2019 12:43:11 +0100
+Subject: [PATCH] python: fix call of Python handlers of events
+
+Make sure to reference the arguments, to make sure they are kept alive
+during the function call; this is visible when setting an event handler
+for the CLOSE event, and testing it with Python 3.
+
+This does not seem to create a memory leak e.g. with Python 2.
+
+Also, switch away from the quasi-internal PyEval_CallObject to the
+public PyObject_CallObject, which takes care of doing safety checks.
+
+(cherry picked from commit 85235aec837716f1ddb2926b9a59a02543195500)
+---
+ python/handle.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/python/handle.c b/python/handle.c
+index 1ffa4588a..13a93ad8c 100644
+--- a/python/handle.c
++++ b/python/handle.c
+@@ -136,11 +136,12 @@ guestfs_int_py_event_callback_wrapper (guestfs_h *g,
+   args = Py_BuildValue ("(Kis#O)",
+                         (unsigned PY_LONG_LONG) event, event_handle,
+                         buf, buf_len, py_array);
++  Py_INCREF (args);
+ 
+   if (PyEval_ThreadsInitialized ())
+     py_save = PyGILState_Ensure ();
+ 
+-  py_r = PyEval_CallObject (py_callback, args);
++  py_r = PyObject_CallObject (py_callback, args);
+ 
+   if (PyEval_ThreadsInitialized ())
+     PyGILState_Release (py_save);
+-- 
+2.20.1
+

@@ -1,0 +1,30 @@
+From c5460f73b805c754ad736dcacc7d6bf7a5f6cfb7 Mon Sep 17 00:00:00 2001
+From: Pino Toscano <ptoscano@redhat.com>
+Date: Mon, 7 Jan 2019 12:23:25 +0100
+Subject: [PATCH] v2v: further doc update for VMware roles
+
+Remove "Allow virtual machine download", added with
+commit 37955f14aa628bedbe0c06bddb5f8fa4f508cc62, because it does not
+seem to be actually needed.
+
+Related: RHBZ#1530967
+(cherry picked from commit 5e5896752ef06872696f1da05b414fc9eca94015)
+---
+ v2v/virt-v2v.pod | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
+index d4d8578cb..f4d200e3d 100644
+--- a/v2v/virt-v2v.pod
++++ b/v2v/virt-v2v.pod
+@@ -1357,7 +1357,6 @@ Enable (check) the following objects:
+    Provisioning:
+      - Allow disk access
+      - Allow read-only disk access
+-     - Allow virtual machine download
+ 
+ =back
+ 
+-- 
+2.20.1
+

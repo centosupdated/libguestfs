@@ -1,0 +1,27 @@
+From 1e72a13be2bbe054f0a15cdf5cc08c58fe5c43ab Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Mon, 1 Oct 2018 09:51:15 +0100
+Subject: [PATCH] inspection: Parse os-release "opensuse-leap" as opensuse
+ (RHBZ#1634248).
+
+(cherry picked from commit 70407cd622dda6f088a0876e1e1ae669e9f8a281)
+---
+ daemon/inspect_fs_unix.ml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/daemon/inspect_fs_unix.ml b/daemon/inspect_fs_unix.ml
+index f4b2fea14..33b93256f 100644
+--- a/daemon/inspect_fs_unix.ml
++++ b/daemon/inspect_fs_unix.ml
+@@ -142,7 +142,7 @@ and distro_of_os_release_id = function
+   | "frugalware" -> Some DISTRO_FRUGALWARE
+   | "mageia" -> Some DISTRO_MAGEIA
+   | "neokylin" -> Some DISTRO_NEOKYLIN
+-  | "opensuse" -> Some DISTRO_OPENSUSE
++  | "opensuse" | "opensuse-leap" -> Some DISTRO_OPENSUSE
+   | "pld" -> Some DISTRO_PLD_LINUX
+   | "rhel" -> Some DISTRO_RHEL
+   | "sles" | "sled" -> Some DISTRO_SLES
+-- 
+2.20.1
+

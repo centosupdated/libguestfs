@@ -1,0 +1,39 @@
+From e4ba4ed8bbb033318e85407099a87912124e0040 Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Wed, 21 Nov 2018 10:55:45 +0000
+Subject: [PATCH] v2v: docs: Remove sentence about supporting qemu-kvm-rhev in
+ RHEL (RHBZ#1651977).
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The previous support documentation said that for UEFI guests, when
+using RHEL ≥ 7.3 host, you must use qemu-kvm-rhev.  For RHEL 8 this is
+inaccurate since qemu-kvm-rhev no longer exists.
+
+To fix this I've dropped the whole sentence.  It only applies to the
+downstream product (RHEL) and so RHEL can add the right documentation
+if it needs to.
+
+Thanks: Ming Xie, Pino Toscano.
+(cherry picked from commit 0e6bbcee7e30f6f1c3b92b77b5214c549d023044)
+---
+ v2v/virt-v2v.pod | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
+index dc443b717..4b53cdc0e 100644
+--- a/v2v/virt-v2v.pod
++++ b/v2v/virt-v2v.pod
+@@ -1132,8 +1132,6 @@ automatically, but note that the same version of OVMF must be
+ installed on the conversion host as is installed on the target
+ hypervisor, else you will have to adjust paths in the metadata.
+ 
+-On RHEL E<ge> 7.3, only qemu-kvm-rhev (not qemu-kvm) is supported.
+-
+ =item UEFI on OpenStack
+ 
+ Not supported.
+-- 
+2.20.1
+
