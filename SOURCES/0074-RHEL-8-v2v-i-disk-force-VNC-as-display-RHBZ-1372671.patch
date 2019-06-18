@@ -1,4 +1,4 @@
-From 24a339f74a0abca4f84fd00d3a2afc9c2564b8eb Mon Sep 17 00:00:00 2001
+From 97a0e8b9a0e9da9c10f739e3234cb2442011dff3 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 2 Mar 2017 14:21:37 +0100
 Subject: [PATCH] RHEL 8: v2v: -i disk: force VNC as display (RHBZ#1372671)
@@ -22,5 +22,5 @@ index 7ecd19fd3..e2b16cf70 100644
        s_video = None;
        s_sound = None;
 -- 
-2.20.1
+2.21.0
 

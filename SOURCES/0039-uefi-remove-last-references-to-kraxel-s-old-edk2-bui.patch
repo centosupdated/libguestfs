@@ -40,5 +40,5 @@ index e880001eb..67e2028f3 100644
      | "aarch64" -> Uefi.uefi_aarch64_firmware
      | arch ->
 -- 
-2.20.1
+2.21.0
 

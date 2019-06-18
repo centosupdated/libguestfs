@@ -1,4 +1,4 @@
-From 81901b3a74d76fbee7a709dee91374c0d0069365 Mon Sep 17 00:00:00 2001
+From f0c89d705d1fe68b456ddadb5da10437c69f16ca Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Sun, 28 Sep 2014 19:14:43 +0100
 Subject: [PATCH] RHEL 8: v2v: Select correct qemu binary for -o qemu mode
@@ -29,5 +29,5 @@ index e23f22e12..c2f43119a 100644
      let flag = Qemuopts.flag cmd
      and arg = Qemuopts.arg cmd
 -- 
-2.20.1
+2.21.0
 

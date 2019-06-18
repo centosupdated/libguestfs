@@ -29,5 +29,5 @@ index fd6b71ba4..da06352a0 100644
      and rex_device = PCRE.compile "^/dev/([a-z]+)(\\d*)?$" in
  
 -- 
-2.20.1
+2.21.0
 

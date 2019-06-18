@@ -1,4 +1,4 @@
-From 8f6ea87fbc19896afbe0e1d0a8441d9283042bdc Mon Sep 17 00:00:00 2001
+From aabd2d506e60d0b7bb69fb7582ae1b4ecb8f19e6 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Mon, 14 Aug 2017 10:02:13 +0200
 Subject: [PATCH] RHEL 8: v2v: disable unconfig of manually installed VMware
@@ -32,5 +32,5 @@ index da06352a0..c9cf99570 100644
    and unconfigure_citrix () =
      let pkgs =
 -- 
-2.20.1
+2.21.0
 
