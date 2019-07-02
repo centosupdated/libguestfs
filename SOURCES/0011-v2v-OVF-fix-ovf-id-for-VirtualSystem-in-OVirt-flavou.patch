@@ -28,5 +28,5 @@ index 730ab64b4..b1ab8df3f 100644
          e "Content" ["ovf:id", "out"; "xsi:type", "ovf:VirtualSystem_Type"]
            !content_subnodes
 -- 
-2.21.0
+2.20.1
 

@@ -1,4 +1,4 @@
-From 97261c9b087afa7bc9b48a6bfd132fcf98f7897a Mon Sep 17 00:00:00 2001
+From b141da6653cf2cd6b73470b7aa0a956fc04802e0 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 21 Sep 2015 15:49:17 +0100
 Subject: [PATCH] RHEL 8: Revert "v2v: Add a support matrix to the manual
@@ -121,5 +121,5 @@ index a5b1c218a..86046f891 100644
  
  =over 4
 -- 
-2.21.0
+2.20.1
 

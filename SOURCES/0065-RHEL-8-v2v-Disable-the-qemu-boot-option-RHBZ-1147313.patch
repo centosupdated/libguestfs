@@ -1,4 +1,4 @@
-From adb584859d0f894b6e228b124ac6678f15b5a6b7 Mon Sep 17 00:00:00 2001
+From d18a3011c9953961db0533d150fc687d691bdc43 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 30 Sep 2014 10:50:27 +0100
 Subject: [PATCH] RHEL 8: v2v: Disable the --qemu-boot option (RHBZ#1147313).
@@ -73,5 +73,5 @@ index f4d200e3d..a5b1c218a 100644
  
  =item B<--quiet>
 -- 
-2.21.0
+2.20.1
 

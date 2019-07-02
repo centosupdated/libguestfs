@@ -23,5 +23,5 @@ index f4b2fea14..33b93256f 100644
    | "rhel" -> Some DISTRO_RHEL
    | "sles" | "sled" -> Some DISTRO_SLES
 -- 
-2.21.0
+2.20.1
 

@@ -243,5 +243,5 @@ index 0e07afea8..730ab64b4 100644
          | RHVExportStorageDomain ->
            e "Section" ["ovf:id", vm_uuid; "ovf:required", "false";
 -- 
-2.21.0
+2.20.1
 

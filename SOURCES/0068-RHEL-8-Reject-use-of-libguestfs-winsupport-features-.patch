@@ -1,4 +1,4 @@
-From 75c3b624fd9d86906363ae5a433458ce6e853a83 Mon Sep 17 00:00:00 2001
+From 5618fda1d155350ff2c5277faa81cf257f1f6dea Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 7 Jul 2015 09:28:03 -0400
 Subject: [PATCH] RHEL 8: Reject use of libguestfs-winsupport features except
@@ -36,5 +36,5 @@ index 0366866e2..ded9685dc 100644
       * as a progress bar hint.
       *)
 -- 
-2.21.0
+2.20.1
 

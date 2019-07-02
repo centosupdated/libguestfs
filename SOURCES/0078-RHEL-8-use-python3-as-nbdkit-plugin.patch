@@ -1,4 +1,4 @@
-From 30a1bab00d15a5502b16c018a7bbba26ff983c81 Mon Sep 17 00:00:00 2001
+From a894c559d89907b9c97af481681c3384312f38fe Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Sun, 16 Dec 2018 16:32:46 +0100
 Subject: [PATCH] RHEL 8: use "python3" as nbdkit plugin
@@ -22,5 +22,5 @@ index 59911f32c..1c102dc24 100644
  let finalization_timeout = 5*60
  
 -- 
-2.21.0
+2.20.1
 

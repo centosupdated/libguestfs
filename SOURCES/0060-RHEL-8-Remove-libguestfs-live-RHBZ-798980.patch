@@ -1,4 +1,4 @@
-From ba47c0afc593c329189d9064e718ca81e7d6ef49 Mon Sep 17 00:00:00 2001
+From 3f9e952ef7c825e1458986e40fad3153fb09473d Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 21 Dec 2012 15:50:11 +0000
 Subject: [PATCH] RHEL 8: Remove libguestfs live (RHBZ#798980).
@@ -34,5 +34,5 @@ index 9af481fd9..974336ccd 100644
  
  static int
 -- 
-2.21.0
+2.20.1
 

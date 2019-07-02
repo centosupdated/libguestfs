@@ -1,4 +1,4 @@
-From 8ac67cd2284a3ec92429aea7688a0467d6cffc3b Mon Sep 17 00:00:00 2001
+From e6f868a3949ee95f0528561453a12c323394f5a4 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 8 Mar 2017 11:03:40 +0100
 Subject: [PATCH] RHEL 8: v2v: do not mention SUSE Xen hosts (RHBZ#1430203)
@@ -23,5 +23,5 @@ index e095a6f82..8e3a06434 100644
  Virt-v2v uses libvirt for access to the remote Xen host, and therefore
  the input mode should be I<-i libvirt>.  As this is the default, you
 -- 
-2.21.0
+2.20.1
 

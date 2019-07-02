@@ -319,5 +319,5 @@ index f60e5c98f..5e33b1de9 100644
  val string_of_guestcaps : guestcaps -> string
  val string_of_requested_guestcaps : requested_guestcaps -> string
 -- 
-2.21.0
+2.20.1
 

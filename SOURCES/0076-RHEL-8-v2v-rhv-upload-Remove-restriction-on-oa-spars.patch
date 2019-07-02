@@ -1,4 +1,4 @@
-From 8f6c76fcf64ee5adcdce7ea3808c0d776079f228 Mon Sep 17 00:00:00 2001
+From 1a6907340ef1023ad42750ef723f15bf7d8c1649 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 14 May 2018 10:16:58 +0100
 Subject: [PATCH] RHEL 8: v2v: rhv-upload: Remove restriction on -oa sparse.
@@ -78,5 +78,5 @@ index 8e3a06434..944b0fade 100644
  
  A file containing a password to be used when connecting to the oVirt
 -- 
-2.21.0
+2.20.1
 

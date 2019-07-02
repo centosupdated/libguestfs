@@ -1760,5 +1760,5 @@ index 69ca23dfd..2d2f8cfd3 100644
  virt-v2v from the RHV-M user interface, then behind the scenes the
  import is managed by VDSM using the I<-o vdsm> output mode (which end
 -- 
-2.21.0
+2.20.1
 
