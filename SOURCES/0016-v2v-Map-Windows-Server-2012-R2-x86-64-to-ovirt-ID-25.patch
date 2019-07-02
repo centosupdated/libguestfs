@@ -26,5 +26,5 @@ index b1ab8df3f..b3beb1eba 100644
    | { i_type = "windows"; i_major_version = 10; i_minor_version = 0;
        i_arch = "i386" } ->
 -- 
-2.20.1
+2.21.0
 
