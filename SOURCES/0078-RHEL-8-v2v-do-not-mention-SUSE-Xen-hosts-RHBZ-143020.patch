@@ -1,0 +1,27 @@
+From e9420425661f7540abea2fecd3b96297d82f88f6 Mon Sep 17 00:00:00 2001
+From: Pino Toscano <ptoscano@redhat.com>
+Date: Wed, 8 Mar 2017 11:03:40 +0100
+Subject: [PATCH] RHEL 8: v2v: do not mention SUSE Xen hosts (RHBZ#1430203)
+
+They are not supported in RHEL 8.
+---
+ v2v/virt-v2v.pod | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
+index e60011fac..9f93c00ee 100644
+--- a/v2v/virt-v2v.pod
++++ b/v2v/virt-v2v.pod
+@@ -1615,8 +1615,7 @@ verbose messages.
+ 
+ =head1 INPUT FROM XEN
+ 
+-Virt-v2v is able to import Xen guests from RHEL 5 Xen or SLES and
+-openSUSE Xen hosts.
++Virt-v2v is able to import Xen guests from RHEL 5 Xen hosts.
+ 
+ Virt-v2v uses libvirt for access to the remote Xen host, and therefore
+ the input mode should be I<-i libvirt>.  As this is the default, you
+-- 
+2.21.0
+
