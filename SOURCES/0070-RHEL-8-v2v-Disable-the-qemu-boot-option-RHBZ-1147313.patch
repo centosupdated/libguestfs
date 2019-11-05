@@ -1,4 +1,4 @@
-From adb584859d0f894b6e228b124ac6678f15b5a6b7 Mon Sep 17 00:00:00 2001
+From 1219acf26ca0805cabe43c1841e4d4a82095f60d Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 30 Sep 2014 10:50:27 +0100
 Subject: [PATCH] RHEL 8: v2v: Disable the --qemu-boot option (RHBZ#1147313).
@@ -35,7 +35,7 @@ index 97d4f4377..6bca12ce3 100644
        output_format, output_alloc
  
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index f4d200e3d..a5b1c218a 100644
+index 74536a2a6..30ed059e7 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -115,11 +115,6 @@ Since F<guest-domain.xml> contains the path(s) to the guest disk

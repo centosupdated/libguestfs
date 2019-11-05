@@ -37,7 +37,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.38.4
-Release:       11.1%{?dist}
+Release:       14%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -114,27 +114,31 @@ Patch0056:     0056-v2v-further-doc-update-for-VMware-roles.patch
 Patch0057:     0057-python-fix-call-of-Python-handlers-of-events.patch
 Patch0058:     0058-python-change-types-for-RBufferOut-FBuffer-with-Pyth.patch
 Patch0059:     0059-Revert-launch-libvirt-Use-qemu-bridge-helper-to-impl.patch
-Patch0060:     0060-inspect-fix-inspection-of-partition-less-devices-RHB.patch
-Patch0061:     0061-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0062:     0062-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0063:     0063-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0064:     0064-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0065:     0065-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0066:     0066-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0067:     0067-RHEL-8-Disable-alternate-Augeas-lenses.patch
-Patch0068:     0068-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0069:     0069-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0070:     0070-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0071:     0071-RHEL-8-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
-Patch0072:     0072-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0073:     0073-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0074:     0074-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0075:     0075-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0076:     0076-RHEL-8-v2v-disable-unconfig-of-manually-installed-VM.patch
-Patch0077:     0077-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0078:     0078-RHEL-8-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
-Patch0079:     0079-RHEL-8-use-python3-as-nbdkit-plugin.patch
-Patch0080:     0080-RHEL-8-use-platform-python.patch
+Patch0060:     0060-inspect-fix-icon-of-RHEL.patch
+Patch0061:     0061-inspect-fix-inspection-of-partition-less-devices-RHB.patch
+Patch0062:     0062-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
+Patch0063:     0063-Use-proper-label-for-nbdkit-sockets.patch
+Patch0064:     0064-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
+Patch0065:     0065-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0066:     0066-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0067:     0067-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0068:     0068-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0069:     0069-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0070:     0070-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0071:     0071-RHEL-8-Disable-alternate-Augeas-lenses.patch
+Patch0072:     0072-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0073:     0073-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0074:     0074-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
+Patch0075:     0075-RHEL-8-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
+Patch0076:     0076-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0077:     0077-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0078:     0078-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0079:     0079-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0080:     0080-RHEL-8-v2v-disable-unconfig-of-manually-installed-VM.patch
+Patch0081:     0081-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0082:     0082-RHEL-8-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
+Patch0083:     0083-RHEL-8-use-python3-as-nbdkit-plugin.patch
+Patch0084:     0084-RHEL-8-use-platform-python.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -162,7 +166,7 @@ Source7:       libguestfs.keyring
 # RHEV-APT is taken from the RHEV Tools CD
 # See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
 Source96:      rhsrvany.exe
-Source97:      RHEV-Application-Provisioning-Tool.exe_4.42
+Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-3
 
 Source98:      brew-overrides.sh
 Source99:      copy-patches.sh
@@ -1301,14 +1305,28 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
-* Sun Jun 30 2019 Danilo de Paula <ddepaula@redhat.com>
-- Rebuild all virt packages to fix RHEL's upgrade path
-- Resolves: rhbz#1696354
-  (Ensure modular RPM upgrade path [ZStream Clone] [rhel-8.0.0.z])
+* Thu Aug 08 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-14
+- v2v: use -T as argument of scp when copying vmx files via ssh
+  resolves: rhbz#1738886
 
-* Wed May 29 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-10.1
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com>
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
+
+* Wed Jun 05 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-12
+- v2v: update nbdkit information in documentation
+  resolves: rhbz#1651115
+- v2v: use proper SELinux label for nbdkit sockets
+  resolves: rhbz#1717088
+
+* Thu Apr 11 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-11
+- Use a better icon for RHEL 7+ guests
+  resolves: rhbz#1679483
 - Fix inspection of partition-less devices
-  resolves: rhbz#1714747
+  resolves: rhbz#1679966
+- v2v: ship a newer version of rhev-apt.exe
+  resolves: rhbz#1688062
 
 * Wed Jan 23 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-10
 - Rebase to libguestfs 1.38.4 in RHEL 8.0.

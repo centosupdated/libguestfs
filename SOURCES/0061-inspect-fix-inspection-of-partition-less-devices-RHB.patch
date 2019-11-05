@@ -1,4 +1,4 @@
-From 02d16cdeada455e692a972b34cd86e18a6081c05 Mon Sep 17 00:00:00 2001
+From 751afe91e07286effcc9af81c5d29b19cfa278ec Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Mon, 14 Jan 2019 17:07:45 +0100
 Subject: [PATCH] inspect: fix inspection of partition-less devices

@@ -1,4 +1,4 @@
-From 8f6c76fcf64ee5adcdce7ea3808c0d776079f228 Mon Sep 17 00:00:00 2001
+From a609448f0401c82b306c44fb015893a7d4a6be27 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 14 May 2018 10:16:58 +0100
 Subject: [PATCH] RHEL 8: v2v: rhv-upload: Remove restriction on -oa sparse.
@@ -12,7 +12,7 @@ and the v2v-devel private thread "Do we already support migration using FC?"
  3 files changed, 2 insertions(+), 19 deletions(-)
 
 diff --git a/v2v/output_rhv_upload.ml b/v2v/output_rhv_upload.ml
-index 79a2fc8fd..59911f32c 100644
+index fc33e5033..3977c0296 100644
 --- a/v2v/output_rhv_upload.ml
 +++ b/v2v/output_rhv_upload.ml
 @@ -177,19 +177,11 @@ See also \"OUTPUT TO RHV\" in the virt-v2v(1) manual.")
@@ -61,10 +61,10 @@ index 4fad27fb8..41cb29992 100644
                  types.StorageDomain(
                      name = params['output_storage'],
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 8e3a06434..944b0fade 100644
+index 9f93c00ee..2603d38a7 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
-@@ -1846,12 +1846,6 @@ username is not specified then virt-v2v defaults to using
+@@ -1822,12 +1822,6 @@ username is not specified then virt-v2v defaults to using
  C<admin@internal> which is the typical superuser account for oVirt
  instances.
  

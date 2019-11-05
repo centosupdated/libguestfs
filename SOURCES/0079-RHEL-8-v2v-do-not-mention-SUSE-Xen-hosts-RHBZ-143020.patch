@@ -1,4 +1,4 @@
-From 8ac67cd2284a3ec92429aea7688a0467d6cffc3b Mon Sep 17 00:00:00 2001
+From 91c7b5c4042b07fb4e35669dec6d445252c8c9f6 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 8 Mar 2017 11:03:40 +0100
 Subject: [PATCH] RHEL 8: v2v: do not mention SUSE Xen hosts (RHBZ#1430203)
@@ -9,10 +9,10 @@ They are not supported in RHEL 8.
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index e095a6f82..8e3a06434 100644
+index e60011fac..9f93c00ee 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
-@@ -1639,8 +1639,7 @@ verbose messages.
+@@ -1615,8 +1615,7 @@ verbose messages.
  
  =head1 INPUT FROM XEN
  

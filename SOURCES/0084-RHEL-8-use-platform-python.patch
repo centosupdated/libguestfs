@@ -1,4 +1,4 @@
-From 28677fd0f1eeb7d2ace15375cadfe8cc53c35ac9 Mon Sep 17 00:00:00 2001
+From 04e1cfaae9deaf43774fcdbe6ef57aeba332ba81 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Sun, 16 Dec 2018 16:42:46 +0100
 Subject: [PATCH] RHEL 8: use platform-python
@@ -10,7 +10,7 @@ some arbitrary version installed by the user.
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/v2v/output_rhv_upload.ml b/v2v/output_rhv_upload.ml
-index 1c102dc24..4e1362d98 100644
+index 13c175f2d..f95ac0d65 100644
 --- a/v2v/output_rhv_upload.ml
 +++ b/v2v/output_rhv_upload.ml
 @@ -78,7 +78,7 @@ let parse_output_options options =

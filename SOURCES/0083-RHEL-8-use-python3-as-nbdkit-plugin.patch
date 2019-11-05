@@ -1,4 +1,4 @@
-From 30a1bab00d15a5502b16c018a7bbba26ff983c81 Mon Sep 17 00:00:00 2001
+From 4cab81b3b3d69d618c7e36d9767b49834fa63b98 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Sun, 16 Dec 2018 16:32:46 +0100
 Subject: [PATCH] RHEL 8: use "python3" as nbdkit plugin
@@ -9,7 +9,7 @@ RHEL uses "python3" as name for the nbdkit Python plugin.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/v2v/output_rhv_upload.ml b/v2v/output_rhv_upload.ml
-index 59911f32c..1c102dc24 100644
+index 3977c0296..13c175f2d 100644
 --- a/v2v/output_rhv_upload.ml
 +++ b/v2v/output_rhv_upload.ml
 @@ -79,7 +79,7 @@ let parse_output_options options =

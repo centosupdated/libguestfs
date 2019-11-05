@@ -1,4 +1,4 @@
-From e62ba81a68c66cbe15f182c9baa3667c5646e348 Mon Sep 17 00:00:00 2001
+From 690b8d0d2bcd7dc1b5f3c37a3133e89bae97863e Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 14 Jan 2016 11:53:42 -0500
 Subject: [PATCH] RHEL 8: v2v: Disable the virt-v2v --in-place option.
@@ -195,7 +195,7 @@ index 6f7d78f39..000000000
 -# Clean up.
 -rm -r $d
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 86046f891..e095a6f82 100644
+index 276fcea85..e60011fac 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
 @@ -18,8 +18,6 @@ virt-v2v - Convert a guest to use KVM
@@ -238,7 +238,7 @@ index 86046f891..e095a6f82 100644
  =item B<-io> OPTION=VALUE
  
  Set input option(s) related to the current input mode or transport.
-@@ -2160,7 +2141,7 @@ Minimum free space: 10 MB
+@@ -2136,7 +2117,7 @@ Minimum free space: 10 MB
  =head2 Minimum free space check in the host
  
  You must have sufficient free space in the host directory used to
@@ -247,7 +247,7 @@ index 86046f891..e095a6f82 100644
  which directory this is, use:
  
   $ df -h "`guestfish get-cachedir`"
-@@ -2292,31 +2273,6 @@ that instead.
+@@ -2268,31 +2249,6 @@ that instead.
     </devices>
   </domain>
  
