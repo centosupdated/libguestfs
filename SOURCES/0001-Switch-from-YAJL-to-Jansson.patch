@@ -26,13 +26,13 @@ API of our OCaml Yajl module.
  contrib/p2v/aux-scripts/do-build.sh |   8 +-
  contrib/p2v/build-p2v-iso.sh        |   3 +-
  daemon/Makefile.am                  |   4 +-
- daemon/ldm.c                        | 113 ++++++++++++----------------
+ daemon/ldm.c                        | 115 ++++++++++++----------------
  docs/guestfs-building.pod           |   2 +-
  lib/Makefile.am                     |   4 +-
- lib/info.c                          | 113 +++++++++++-----------------
+ lib/info.c                          | 113 +++++++++++----------------
  lib/qemu.c                          |  64 ++++++----------
  m4/guestfs-libraries.m4             |   4 +-
- 12 files changed, 168 insertions(+), 230 deletions(-)
+ 12 files changed, 169 insertions(+), 231 deletions(-)
 
 diff --git a/appliance/packagelist.in b/appliance/packagelist.in
 index 8ded2588a..f92a6ce95 100644
@@ -472,6 +472,10 @@ index 2f4d2aef3..be4fb9701 100644
  
 -  if (! YAJL_IS_OBJECT (tree))
 +  if (!json_is_object (tree))
++    goto bad_type;
++
++  node = json_object_get (tree, key);
++  if (node == NULL)
      goto bad_type;
  
 -  len = YAJL_GET_OBJECT (tree)->len;
@@ -491,10 +495,7 @@ index 2f4d2aef3..be4fb9701 100644
 -        reply_with_perror ("strdup");
 -
 -      yajl_tree_free (tree);
-+  node = json_object_get (tree, key);
-+  if (node == NULL)
-+    goto bad_type;
- 
+-
 -      return ret;
 -    }
 +  if ((flags & GET_STRING_NULL_TO_EMPTY) && json_is_null (node))
@@ -796,10 +797,10 @@ index 93fadcd39..2eadc1c11 100644
  
 -  /* 'input' is not \0-terminated; we have to make it so. */
 -  input_copy = safe_strndup (g, input, len);
+-
+-  debug (g, "%s: qemu-img info JSON output:\n%s\n", __func__, input_copy);
 +  debug (g, "%s: qemu-img info JSON output:\n%.*s\n", __func__, (int) len, input);
  
--  debug (g, "%s: qemu-img info JSON output:\n%s\n", __func__, input_copy);
--
 -  *tree_ret = yajl_tree_parse (input_copy, parse_error, sizeof parse_error);
 +  *tree_ret = json_loadb (input, len, 0, &err);
    if (*tree_ret == NULL) {

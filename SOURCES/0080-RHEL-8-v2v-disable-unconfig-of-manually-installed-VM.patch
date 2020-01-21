@@ -1,4 +1,4 @@
-From f8744ea342d625d6b913d9e0ab55e51b67df41f7 Mon Sep 17 00:00:00 2001
+From c7c2cc23088861d032a59d4886973eab78958962 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Mon, 14 Aug 2017 10:02:13 +0200
 Subject: [PATCH] RHEL 8: v2v: disable unconfig of manually installed VMware

@@ -1,4 +1,4 @@
-From 34e859c5be365b8fcc3b1820510827d47225fbfd Mon Sep 17 00:00:00 2001
+From 8d63a3e4116dfe165b7d68086195b5ed2be5cd14 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 19 Sep 2014 13:38:20 +0100
 Subject: [PATCH] RHEL 8: Remove User-Mode Linux (RHBZ#1144197).

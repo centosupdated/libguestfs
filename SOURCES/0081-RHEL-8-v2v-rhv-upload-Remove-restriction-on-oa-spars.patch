@@ -1,4 +1,4 @@
-From 9e1cdc63a5588b6b21924c9f5a5861a81a0e630c Mon Sep 17 00:00:00 2001
+From a609448f0401c82b306c44fb015893a7d4a6be27 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 14 May 2018 10:16:58 +0100
 Subject: [PATCH] RHEL 8: v2v: rhv-upload: Remove restriction on -oa sparse.

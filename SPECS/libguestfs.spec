@@ -37,7 +37,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.38.4
-Release:       12%{?dist}
+Release:       15%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -118,24 +118,24 @@ Patch0060:     0060-inspect-fix-icon-of-RHEL.patch
 Patch0061:     0061-inspect-fix-inspection-of-partition-less-devices-RHB.patch
 Patch0062:     0062-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
 Patch0063:     0063-Use-proper-label-for-nbdkit-sockets.patch
-Patch0064:     0064-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0065:     0065-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0066:     0066-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0067:     0067-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0068:     0068-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0069:     0069-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0070:     0070-RHEL-8-Disable-alternate-Augeas-lenses.patch
-Patch0071:     0071-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0072:     0072-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0073:     0073-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0074:     0074-RHEL-8-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
-Patch0075:     0075-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0076:     0076-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0077:     0077-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0078:     0078-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0079:     0079-RHEL-8-v2v-disable-unconfig-of-manually-installed-VM.patch
-Patch0080:     0080-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0081:     0081-RHEL-8-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
+Patch0064:     0064-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
+Patch0065:     0065-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0066:     0066-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0067:     0067-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0068:     0068-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0069:     0069-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0070:     0070-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0071:     0071-RHEL-8-Disable-alternate-Augeas-lenses.patch
+Patch0072:     0072-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0073:     0073-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0074:     0074-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
+Patch0075:     0075-RHEL-8-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
+Patch0076:     0076-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0077:     0077-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0078:     0078-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0079:     0079-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0080:     0080-RHEL-8-v2v-disable-unconfig-of-manually-installed-VM.patch
+Patch0081:     0081-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
 Patch0082:     0082-RHEL-8-use-python3-as-nbdkit-plugin.patch
 Patch0083:     0083-RHEL-8-use-platform-python.patch
 
@@ -215,8 +215,6 @@ BuildRequires: /usr/bin/ping
 BuildRequires: /usr/bin/wget
 BuildRequires: curl
 BuildRequires: xz
-BuildRequires: gtk3-devel
-BuildRequires: dbus-devel
 BuildRequires: /usr/bin/qemu-img
 BuildRequires: perl(Win::Hivex)
 BuildRequires: perl(Win::Hivex::Regedit)
@@ -636,32 +634,6 @@ Virt-v2v converts virtual machines from non-KVM hypervisors
 to run under KVM.
 
 To convert physical machines, see the virt-p2v-maker package.
-
-
-%package -n virt-p2v-maker
-Summary:       Convert a physical machine to run on KVM
-License:       GPLv2+
-
-Requires:      gawk
-Requires:      gzip
-
-# virt-p2v-make-disk runs virt-builder:
-Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
-
-# virt-p2v-make-kickstart runs strip:
-Requires:      binutils
-
-
-%description -n virt-p2v-maker
-Virt-p2v converts (virtualizes) physical machines so they can be run
-as virtual machines under KVM.
-
-This package contains the tools needed to make a virt-p2v boot CD or
-USB key which is booted on the physical machine to perform the
-conversion.  You also need virt-v2v installed somewhere else to
-complete the conversion.
-
-To convert virtual machines from other hypervisors, see virt-v2v.
 %endif
 
 
@@ -881,6 +853,7 @@ export PYTHON=%{__python3}
   --disable-haskell \
   --disable-erlang \
   --disable-golang \
+  --with-gtk=no \
   $extra
 
 # Building index-parse.c by hand works around a race condition in the
@@ -996,12 +969,8 @@ cp %{SOURCE96} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhsrvany.exe
 cp %{SOURCE97} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
 
 %ifnarch %{v2v_arches}
-rm $RPM_BUILD_ROOT%{_bindir}/virt-p2v*
 rm $RPM_BUILD_ROOT%{_bindir}/virt-v2v*
-rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-p2v*
 rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-v2v*
-rm -r $RPM_BUILD_ROOT%{_libdir}/virt-p2v
-rm -r $RPM_BUILD_ROOT%{_datadir}/virt-p2v
 rm -r $RPM_BUILD_ROOT%{_datadir}/virt-tools
 %endif
 
@@ -1012,14 +981,12 @@ rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/v2v_test_harness
 rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/stublibs/dllv2v_test_harness*
 rm -f $RPM_BUILD_ROOT%{_mandir}/man1/virt-v2v-test-harness.1*
 
-%ifarch %{v2v_arches}
-# Delete kiwi tools.
-rm $RPM_BUILD_ROOT%{_bindir}/virt-p2v-make-kiwi
-rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-p2v-make-kiwi.1*
-%endif
-
 # Remove the .gitignore file from ocaml/html which will be copied to docdir.
 rm ocaml/html/.gitignore
+
+# Delete virt-p2v bash completion files, as virt-p2v was moved
+# to its own source.
+rm $RPM_BUILD_ROOT%{_datadir}/bash-completion/completions/virt-p2v-*
 
 %ifarch %{benchmark_arches}
 # Copy the benchmarking tools and man pages, since upstream doesn't
@@ -1190,17 +1157,6 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_mandir}/man1/virt-v2v.1*
 %{_mandir}/man1/virt-v2v-copy-to-local.1*
 %{_datadir}/virt-tools
-
-
-%files -n virt-p2v-maker
-%doc COPYING README
-%{_bindir}/virt-p2v-make-disk
-%{_bindir}/virt-p2v-make-kickstart
-%{_mandir}/man1/virt-p2v.1*
-%{_mandir}/man1/virt-p2v-make-disk.1*
-%{_mandir}/man1/virt-p2v-make-kickstart.1*
-%{_datadir}/virt-p2v
-%{_libdir}/virt-p2v
 %endif
 
 
@@ -1304,6 +1260,19 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Tue Dec 10 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-15
+- Stop building virt-p2v-maker, as it will be built by its own source
+  resolves: rhbz#1777924
+
+* Thu Aug 08 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-14
+- v2v: use -T as argument of scp when copying vmx files via ssh
+  resolves: rhbz#1738886
+
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com>
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
+
 * Wed Jun 05 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-12
 - v2v: update nbdkit information in documentation
   resolves: rhbz#1651115
