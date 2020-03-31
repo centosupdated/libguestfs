@@ -1,4 +1,4 @@
-From 82a2d6838f20e9cd48124e615438bfb65fb69fe4 Mon Sep 17 00:00:00 2001
+From de0b9f2740712a6d792eb820aacf6efe0bbc1c67 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 24 Apr 2015 09:45:41 -0400
 Subject: [PATCH] RHEL 7: Fix list of supported sound cards to match RHEL qemu

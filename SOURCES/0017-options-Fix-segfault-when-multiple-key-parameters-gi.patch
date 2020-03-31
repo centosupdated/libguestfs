@@ -1,4 +1,4 @@
-From a3b5f37553d569a5abd9ebcde05ea4c45cc52f50 Mon Sep 17 00:00:00 2001
+From 218fae52ddf22c641789729b6c2af54ea7031cba Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 12 Nov 2019 18:15:44 +0000
 Subject: [PATCH] options: Fix segfault when multiple --key parameters given.

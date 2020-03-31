@@ -1,4 +1,4 @@
-From 883bf0e559d9d5618ca25ceb45071fc85d6cd88f Mon Sep 17 00:00:00 2001
+From 74bc995be6a67a4d6835a9e1df883ab7551083b4 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Tue, 26 Mar 2019 09:42:25 +0100
 Subject: [PATCH] RHEL 7: point to KB for supported v2v hypervisors/guests

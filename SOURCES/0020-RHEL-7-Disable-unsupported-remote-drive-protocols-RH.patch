@@ -1,4 +1,4 @@
-From 53062071eb82372eb2ab363392d30e0fa157801f Mon Sep 17 00:00:00 2001
+From 3ae9471d6b1f976e19d524f7ee6d9c532b414d5e Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 29 Jul 2013 14:47:56 +0100
 Subject: [PATCH] RHEL 7: Disable unsupported remote drive protocols

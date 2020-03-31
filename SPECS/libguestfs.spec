@@ -21,7 +21,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.40.2
-Release:       5%{?dist}.3
+Release:       9%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -35,7 +35,7 @@ Source1:       http://libguestfs.org/download/1.40-stable/%{name}-%{version}.tar
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
 
 # RHEL 7 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-7.7
+# https://github.com/libguestfs/libguestfs/tree/rhel-7.8
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
@@ -53,28 +53,31 @@ Patch0010:     0010-v2v-fix-path-to-source-when-copying-files-from-guest.patch
 Patch0011:     0011-v2v-warn-when-the-guest-has-direct-network-interface.patch
 Patch0012:     0012-Use-proper-label-for-nbdkit-sockets.patch
 Patch0013:     0013-v2v-rhv-upload-plugin-improve-wait-logic-after-final.patch
-Patch0014:     0014-options-Fix-segfault-when-multiple-key-parameters-gi.patch
-Patch0015:     0015-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0016:     0016-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0017:     0017-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0018:     0018-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0019:     0019-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0020:     0020-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0021:     0021-RHEL-7-Disable-alternate-Augeas-lenses.patch
-Patch0022:     0022-RHEL-7-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0023:     0023-RHEL-7-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0024:     0024-RHEL-7-daemon-umount-all-Hack-to-avoid-umount-sysroo.patch
-Patch0025:     0025-RHEL-7-Fix-tests-for-libguestfs-winsupport-7.2.patch
-Patch0026:     0026-RHEL-7-All-qemu-kvm-in-RHEL-7-supports-discard-of-qc.patch
-Patch0027:     0027-RHEL-7-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0028:     0028-RHEL-7-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0029:     0029-RHEL-7-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0030:     0030-RHEL-7-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0031:     0031-RHEL-7-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0032:     0032-RHEL-7-o-rhv-upload-Use-Python-2-instead-of-Python-3.patch
-Patch0033:     0033-RHEL-7-v2v-rhv-upload-Disable-Nagle-algorithm.patch
-Patch0034:     0034-RHEL-7-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
-Patch0035:     0035-RHEL-7-point-to-KB-for-supported-v2v-hypervisors-gue.patch
+Patch0014:     0014-v2v-Allow-Windows-virtio-ISO-to-be-a-block-device-as.patch
+Patch0015:     0015-v2v-Set-DISKTYPE-2-in-RHV-and-VDSM-meta-files-RHBZ-1.patch
+Patch0016:     0016-v2v-Fix-default-graphics-driver-for-SUSE-guests.patch
+Patch0017:     0017-options-Fix-segfault-when-multiple-key-parameters-gi.patch
+Patch0018:     0018-RHEL-7-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0019:     0019-RHEL-7-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0020:     0020-RHEL-7-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0021:     0021-RHEL-7-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0022:     0022-RHEL-7-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0023:     0023-RHEL-7-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0024:     0024-RHEL-7-Disable-alternate-Augeas-lenses.patch
+Patch0025:     0025-RHEL-7-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0026:     0026-RHEL-7-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0027:     0027-RHEL-7-daemon-umount-all-Hack-to-avoid-umount-sysroo.patch
+Patch0028:     0028-RHEL-7-Fix-tests-for-libguestfs-winsupport-7.2.patch
+Patch0029:     0029-RHEL-7-All-qemu-kvm-in-RHEL-7-supports-discard-of-qc.patch
+Patch0030:     0030-RHEL-7-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0031:     0031-RHEL-7-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0032:     0032-RHEL-7-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0033:     0033-RHEL-7-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0034:     0034-RHEL-7-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0035:     0035-RHEL-7-o-rhv-upload-Use-Python-2-instead-of-Python-3.patch
+Patch0036:     0036-RHEL-7-v2v-rhv-upload-Disable-Nagle-algorithm.patch
+Patch0037:     0037-RHEL-7-p2v-ignore-rhv-upload-driver-RHBZ-1590220.patch
+Patch0038:     0038-RHEL-7-point-to-KB-for-supported-v2v-hypervisors-gue.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1291,13 +1294,23 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
-* Mon Dec 09 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-5.el7_7.3
+* Thu Dec 05 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-9
 - Do not crash when using multiple --key options in tools
-  resolves: rhbz#1781154
+  resolves: rhbz#1776468
 
-* Wed Sep 18 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-5.el7_7.2
+* Wed Sep 18 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-8
+- v2v: set the video mode to QXL for SUSE guests
+  resolves: rhbz#1753085
+
+* Tue Sep 10 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-7
 - v2v: -o rhv-upload: improve wait logic after finalize
-  resolves: rhbz#1753121
+  resolves: rhbz#1680361
+- v2v: fix DISKTYPE value in generated .ovf files
+  resolves: rhbz#1750719
+
+* Wed Aug 14 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-6
+- v2v: allow block devices as virtio-win ISO path
+  resolves: rhbz#1727164
 
 * Mon Jul 22 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-5.el7_7.1
 - v2v: fix a couple of Python 2 porting issues in the nbdkit Python script

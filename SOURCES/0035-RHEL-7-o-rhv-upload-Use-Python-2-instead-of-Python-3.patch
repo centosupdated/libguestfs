@@ -1,4 +1,4 @@
-From ba6c173f2bb97fd9015a7aa516827e794afdd812 Mon Sep 17 00:00:00 2001
+From 31983aa7f449ad6a2dbfe2ea84b30a146dfa40ff Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 22 Jul 2019 13:32:54 +0200
 Subject: [PATCH] RHEL 7: -o rhv-upload: Use Python 2 instead of Python 3.

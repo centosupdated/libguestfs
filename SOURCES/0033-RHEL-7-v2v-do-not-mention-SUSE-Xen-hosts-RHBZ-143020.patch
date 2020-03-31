@@ -1,4 +1,4 @@
-From 183bf89bc219a8987f226fe1e13d3f6a6beba060 Mon Sep 17 00:00:00 2001
+From 11d40d6557941a40e878e31526aeda6e120d871c Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 8 Mar 2017 11:03:40 +0100
 Subject: [PATCH] RHEL 7: v2v: do not mention SUSE Xen hosts (RHBZ#1430203)

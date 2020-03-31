@@ -1,4 +1,4 @@
-From 4b5967ab0a4c38972d03e855afd0ef9ee53b1457 Mon Sep 17 00:00:00 2001
+From 7c3638f8efda60f0c483fbc8149e6b27a55fdd96 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL 7: Remove 9p APIs from RHEL (RHBZ#921710).
