@@ -1,4 +1,4 @@
-From 253687939d50ebc8dd706d10db0fe00d441dc5c9 Mon Sep 17 00:00:00 2001
+From bfdcdc5b1b16c96e95986388a8a82f86ca0df7e4 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 19 Sep 2014 13:38:20 +0100
 Subject: [PATCH] RHEL 7: Remove User-Mode Linux (RHBZ#1144197).

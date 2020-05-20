@@ -1,4 +1,4 @@
-From 5efe1b9ac626367a6dec96ae2cb59bccfc13bd70 Mon Sep 17 00:00:00 2001
+From 0ebcba77cba8f01d511e13428d627f16c0635701 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 30 Sep 2014 10:50:27 +0100
 Subject: [PATCH] RHEL 7: v2v: Disable the --qemu-boot option (RHBZ#1147313).

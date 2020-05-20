@@ -1,4 +1,4 @@
-From 3a0d3bf0a5f57ef4828b71c67a615a11e3a16a99 Mon Sep 17 00:00:00 2001
+From c1312b5e770f6e8a7384e2fe65fd449affc49cfc Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 2 Mar 2017 14:21:37 +0100
 Subject: [PATCH] RHEL 7: v2v: -i disk: force VNC as display (RHBZ#1372671)

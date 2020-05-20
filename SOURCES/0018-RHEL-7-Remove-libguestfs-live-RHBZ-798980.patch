@@ -1,4 +1,4 @@
-From 0baa56ef1bc55fd448b7031904b8485fd2626656 Mon Sep 17 00:00:00 2001
+From d1addddd0ef341d111cd485cdce68f57c9c857a3 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 21 Dec 2012 15:50:11 +0000
 Subject: [PATCH] RHEL 7: Remove libguestfs live (RHBZ#798980).

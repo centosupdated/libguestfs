@@ -1,4 +1,4 @@
-From fc1808540f3e7caafdd20eeba0554f1208de70ad Mon Sep 17 00:00:00 2001
+From 67bce5071792f8199b9a32cb8cc158b4c5b9aec8 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Sun, 30 Aug 2015 03:21:57 -0400
 Subject: [PATCH] RHEL 7: Fix tests for libguestfs-winsupport 7.2.
