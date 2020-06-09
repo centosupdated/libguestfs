@@ -1,0 +1,31 @@
+From 18007f645332e6a7c039a6bdb690e0a55f9cd1c7 Mon Sep 17 00:00:00 2001
+From: Pino Toscano <ptoscano@redhat.com>
+Date: Thu, 18 Jul 2019 15:38:53 +0200
+Subject: [PATCH] v2v: remove extra nbdkit bit from documentation
+ (RHBZ#1723305)
+
+Since there is no more need to build nbdkit from sources, then there is
+no need to set $PATH with a custom build of nbdkit.
+
+Followup of commit 0704d8eb0bcc8139886eb4291f75a3ca49a91e58.
+
+(cherry picked from commit 6d251e3828ff94deac7589b5892df174430e01f9)
+---
+ v2v/virt-v2v-input-vmware.pod | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/v2v/virt-v2v-input-vmware.pod b/v2v/virt-v2v-input-vmware.pod
+index b3ebda182..3acdd773e 100644
+--- a/v2v/virt-v2v-input-vmware.pod
++++ b/v2v/virt-v2v-input-vmware.pod
+@@ -293,7 +293,6 @@ To import a particular guest from vCenter server or ESXi hypervisor,
+ use a command like the following, substituting the URI, guest name and
+ SSL thumbprint:
+ 
+- $ export PATH=/path/to/nbdkit-1.1.x:$PATH
+  $ virt-v2v \
+      -ic 'vpx://root@vcenter.example.com/Datacenter/esxi?no_verify=1' \
+      -it vddk \
+-- 
+2.24.1
+
