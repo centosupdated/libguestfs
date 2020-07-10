@@ -69,5 +69,5 @@ index 016ef2a78..6db7874b0 100644
 +    Powershell script (the lines of code) as a firstboot script in
 +    the Windows VM. *)
 -- 
-2.24.1
+2.25.4
 

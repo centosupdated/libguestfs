@@ -1,4 +1,4 @@
-From c5212d2acda7eb21923e376f7c7b0d8ce8a108d1 Mon Sep 17 00:00:00 2001
+From 58a4b8f9a1a8590728dd169f8c481171ab859b7d Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Sun, 16 Dec 2018 16:42:46 +0100
 Subject: [PATCH] RHEL 8: use platform-python
@@ -23,5 +23,5 @@ index 3159373a1..f2c00c40f 100644
  type script = {
    tmpdir : string;              (* Temporary directory. *)
 -- 
-2.24.1
+2.25.4
 

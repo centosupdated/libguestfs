@@ -38,5 +38,5 @@ index bdb0092c3..43c1f85de 100644
        Firstboot.add_firstboot_script g inspect.i_root
          ("install " ^ msi_path) fb_script;
 -- 
-2.24.1
+2.25.4
 

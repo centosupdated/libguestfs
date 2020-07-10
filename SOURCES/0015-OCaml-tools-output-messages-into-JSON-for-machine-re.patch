@@ -510,5 +510,5 @@ index f11028466..3c1d635c5 100644
  passed to the I<--machine-readable> option: this string specifies
  where the machine-readable output will go.
 -- 
-2.24.1
+2.25.4
 

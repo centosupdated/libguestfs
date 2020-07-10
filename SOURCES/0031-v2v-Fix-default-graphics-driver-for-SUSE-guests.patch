@@ -36,5 +36,5 @@ index b4b2f24c4..f9e811c8d 100644
      let video_driver = match video with QXL -> "qxl" | Cirrus -> "cirrus" in
  
 -- 
-2.24.1
+2.25.4
 

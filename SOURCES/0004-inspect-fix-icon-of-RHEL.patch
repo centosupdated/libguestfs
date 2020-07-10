@@ -28,5 +28,5 @@ index 623591aa6..19f3f87af 100644
    return get_png (g, shadowman, size_r, 102400);
  }
 -- 
-2.24.1
+2.25.4
 

@@ -31,5 +31,5 @@ index a6dc29f2c..7be63a316 100644
      | "sles" | "suse-based" | "opensuse" -> Some "lp151"
      | _ -> None in
 -- 
-2.24.1
+2.25.4
 

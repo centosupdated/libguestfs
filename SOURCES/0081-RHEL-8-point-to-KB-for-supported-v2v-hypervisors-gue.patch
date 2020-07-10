@@ -1,4 +1,4 @@
-From b70c61045e659720ee8f7dbd8eff643a877e8e2f Mon Sep 17 00:00:00 2001
+From a53675a2b1142654fa3cacc775e44692419d10e0 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Tue, 26 Mar 2019 09:42:25 +0100
 Subject: [PATCH] RHEL 8: point to KB for supported v2v hypervisors/guests
@@ -121,5 +121,5 @@ index a22506068..4ec1a07c1 100644
  =head2 Guest firmware
  
 -- 
-2.24.1
+2.25.4
 
