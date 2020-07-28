@@ -1,4 +1,4 @@
-From 192ac41979f7b7b1f029843a7915cf40b0535e5f Mon Sep 17 00:00:00 2001
+From 3341114876c1a2df330b68d15026ba266d557d6e Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL 8: Remove 9p APIs from RHEL (RHBZ#921710).
@@ -16,7 +16,7 @@ Subject: [PATCH] RHEL 8: Remove 9p APIs from RHEL (RHBZ#921710).
  delete mode 100644 daemon/9p.c
 
 diff --git a/Makefile.am b/Makefile.am
-index cc363341f..8fb25a57c 100644
+index 0067d7b7b..e9351eadc 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -78,7 +78,7 @@ SUBDIRS += tests/xfs
@@ -259,7 +259,7 @@ index 55644249d..000000000
 -  return 0;
 -}
 diff --git a/daemon/Makefile.am b/daemon/Makefile.am
-index dcae1a66c..75bef5500 100644
+index 5d1c222db..a9b40be25 100644
 --- a/daemon/Makefile.am
 +++ b/daemon/Makefile.am
 @@ -76,7 +76,6 @@ guestfsd_SOURCES = \
@@ -271,10 +271,10 @@ index dcae1a66c..75bef5500 100644
  	actions.h \
  	available.c \
 diff --git a/docs/C_SOURCE_FILES b/docs/C_SOURCE_FILES
-index f3ee61e0d..e8b1d5283 100644
+index 7f1c60b30..f45e7124d 100644
 --- a/docs/C_SOURCE_FILES
 +++ b/docs/C_SOURCE_FILES
-@@ -70,7 +70,6 @@ common/windows/windows.h
+@@ -71,7 +71,6 @@ common/windows/windows.h
  customize/crypt-c.c
  customize/dummy.c
  customize/perl_edit-c.c
@@ -283,10 +283,10 @@ index f3ee61e0d..e8b1d5283 100644
  daemon/actions.h
  daemon/augeas.c
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index 2ae3ec1d9..237edafce 100644
+index deda483a9..f466600df 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
-@@ -6179,27 +6179,6 @@ This returns true iff the device exists and contains all zero bytes.
+@@ -6167,27 +6167,6 @@ This returns true iff the device exists and contains all zero bytes.
  
  Note that for large devices this can take a long time to run." };
  
@@ -315,7 +315,7 @@ index 2ae3ec1d9..237edafce 100644
      name = "list_dm_devices"; added = (1, 11, 15);
      style = RStringList (RDevice, "devices"), [], [];
 diff --git a/generator/proc_nr.ml b/generator/proc_nr.ml
-index 9e16ab14a..e6b018c62 100644
+index 11a557076..1ef5ba0b7 100644
 --- a/generator/proc_nr.ml
 +++ b/generator/proc_nr.ml
 @@ -295,8 +295,6 @@ let proc_nr = [
@@ -328,7 +328,7 @@ index 9e16ab14a..e6b018c62 100644
  288, "ntfsresize";
  289, "btrfs_filesystem_resize";
 diff --git a/gobject/Makefile.inc b/gobject/Makefile.inc
-index 5aa2dcafe..b8f8e9226 100644
+index 067f861a9..7afe83c59 100644
 --- a/gobject/Makefile.inc
 +++ b/gobject/Makefile.inc
 @@ -93,7 +93,6 @@ guestfs_gobject_headers= \
@@ -348,7 +348,7 @@ index 5aa2dcafe..b8f8e9226 100644
    src/optargs-ntfsclone_out.c \
    src/optargs-ntfsfix.c \
 diff --git a/po/POTFILES b/po/POTFILES
-index a049d66fe..5daec8a89 100644
+index 79f4b8c56..b99333d0d 100644
 --- a/po/POTFILES
 +++ b/po/POTFILES
 @@ -58,7 +58,6 @@ customize/crypt-c.c
@@ -359,7 +359,7 @@ index a049d66fe..5daec8a89 100644
  daemon/acl.c
  daemon/augeas.c
  daemon/available.c
-@@ -290,7 +289,6 @@ gobject/src/optargs-mkfs_btrfs.c
+@@ -291,7 +290,6 @@ gobject/src/optargs-mkfs_btrfs.c
  gobject/src/optargs-mksquashfs.c
  gobject/src/optargs-mkswap.c
  gobject/src/optargs-mktemp.c
@@ -368,5 +368,5 @@ index a049d66fe..5daec8a89 100644
  gobject/src/optargs-ntfsclone_out.c
  gobject/src/optargs-ntfsfix.c
 -- 
-2.21.0
+2.25.4
 

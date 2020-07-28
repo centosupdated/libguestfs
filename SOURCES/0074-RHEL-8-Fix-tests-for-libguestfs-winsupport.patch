@@ -1,4 +1,4 @@
-From 57bbc9d79d21c23becc9391b46944e8a992bd6ec Mon Sep 17 00:00:00 2001
+From e17bc8207168c45b2e887decc0a19b5689798b0b Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Sun, 30 Aug 2015 03:21:57 -0400
 Subject: [PATCH] RHEL 8: Fix tests for libguestfs-winsupport.
@@ -12,7 +12,7 @@ It doesn't let us use guestfish for arbitrary Windows edits.
  4 files changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/test-data/phony-guests/make-windows-img.sh b/test-data/phony-guests/make-windows-img.sh
-index d7c3ec9cf..9e556215a 100755
+index 8676b5ac0..1a88d9fc9 100755
 --- a/test-data/phony-guests/make-windows-img.sh
 +++ b/test-data/phony-guests/make-windows-img.sh
 @@ -37,6 +37,7 @@ fi
@@ -89,5 +89,5 @@ index f1da222a9..ff94fe39b 100755
  
  # We also update the Registry several times, for firstboot, and (ONLY
 -- 
-2.21.0
+2.25.4
 

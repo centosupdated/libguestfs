@@ -1,4 +1,4 @@
-From 6ddcb894bc275079d1fb25554d91ca9f4b921406 Mon Sep 17 00:00:00 2001
+From dcd37841d19c43f5874b11a1f81e578df49d58e6 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 7 Jul 2015 09:28:03 -0400
 Subject: [PATCH] RHEL 8: Reject use of libguestfs-winsupport features except
@@ -9,7 +9,7 @@ Subject: [PATCH] RHEL 8: Reject use of libguestfs-winsupport features except
  1 file changed, 16 insertions(+)
 
 diff --git a/generator/c.ml b/generator/c.ml
-index 0366866e2..ded9685dc 100644
+index 86f7d89a3..b5bb99f53 100644
 --- a/generator/c.ml
 +++ b/generator/c.ml
 @@ -1832,6 +1832,22 @@ and generate_client_actions actions () =
@@ -36,5 +36,5 @@ index 0366866e2..ded9685dc 100644
       * as a progress bar hint.
       *)
 -- 
-2.21.0
+2.25.4
 

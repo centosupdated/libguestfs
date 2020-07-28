@@ -1,4 +1,4 @@
-From 36cf9904d4a5f2662cb5ffcca732fc2b57450aba Mon Sep 17 00:00:00 2001
+From 0abf9c24495d577d20fe0d972212dec4eb2b2e73 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 24 Oct 2014 16:33:50 +0100
 Subject: [PATCH] RHEL 8: Disable alternate Augeas lenses.
@@ -14,7 +14,7 @@ https://www.redhat.com/archives/libguestfs/2014-October/msg00220.html
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/appliance/Makefile.am b/appliance/Makefile.am
-index 6cba8d158..16714b197 100644
+index fc424b1d0..5efc5c036 100644
 --- a/appliance/Makefile.am
 +++ b/appliance/Makefile.am
 @@ -91,7 +91,6 @@ supermin.d/daemon.tar.gz: ../daemon/guestfsd guestfs_shadow.aug
@@ -56,5 +56,5 @@ index 453251337..5bbfffa2d 100644
    return 0;
  }
 -- 
-2.21.0
+2.25.4
 

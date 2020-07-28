@@ -9,9 +9,8 @@
 #
 # Currently the basic sanity check is *broken* on:
 #
-# aarch64: too much output from verbose AAVMF causes libvirtd lockup (RHBZ#1661940)
-# s390x: missing TCG support in brew builders (RHBZ#1615402)
-%global test_arches %{power64} x86_64
+# (none)
+%global test_arches aarch64 %{power64} s390x x86_64
 
 # Architectures where virt-v2v is shipped.
 #
@@ -36,89 +35,89 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.38.4
-Release:       15%{?dist}
+Version:       1.40.2
+Release:       24%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
 URL:           http://libguestfs.org/
-Source0:       http://libguestfs.org/download/1.38-stable/%{name}-%{version}.tar.gz
+Source0:       http://libguestfs.org/download/1.40-stable/%{name}-%{version}.tar.gz
 %if 0%{verify_tarball_signature}
-Source1:       http://libguestfs.org/download/1.38-stable/%{name}-%{version}.tar.gz.sig
+Source1:       http://libguestfs.org/download/1.40-stable/%{name}-%{version}.tar.gz.sig
 %endif
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
 
 # RHEL 8 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-8.0
+# https://github.com/libguestfs/libguestfs/tree/rhel-8.3.0
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
 # Patches.
-Patch0001:     0001-Switch-from-YAJL-to-Jansson.patch
-Patch0002:     0002-qemu-Fix-transcription-error-in-conversion-of-yajl-t.patch
-Patch0003:     0003-v2v-ovf-Create-OVF-more-aligned-with-the-standard.patch
-Patch0004:     0004-v2v-vdsm-add-vdsm-fixed-ovf-option.patch
-Patch0005:     0005-v2v-OVF-Code-formatting.patch
-Patch0006:     0006-v2v-DOM-Add-doc_to_string-function.patch
-Patch0007:     0007-v2v-Add-op-output-password-file-option.patch
-Patch0008:     0008-v2v-cmdline-Move-definition-to-before-its-only-use.patch
-Patch0009:     0009-v2v-Add-general-mechanism-for-input-and-output-optio.patch
-Patch0010:     0010-v2v-OVF-write-ovirt-id-attribute-for-the-OS-in-OVirt.patch
-Patch0011:     0011-v2v-OVF-fix-ovf-id-for-VirtualSystem-in-OVirt-flavou.patch
-Patch0012:     0012-v2v-Add-o-rhv-upload-output-mode-RHBZ-1557273.patch
-Patch0013:     0013-v2v-refer-to-the-right-embed-script-in-EXTRA_DIST.patch
-Patch0014:     0014-v2v-o-rhv-upload-Don-t-require-of-raw-parameter.patch
-Patch0015:     0015-v2v-o-rhv-upload-install-RHV-tools-RHBZ-1561828.patch
-Patch0016:     0016-v2v-Map-Windows-Server-2012-R2-x86-64-to-ovirt-ID-25.patch
-Patch0017:     0017-v2v-fix-build-rules-for-output_rhv_upload_-_source.m.patch
-Patch0018:     0018-v2v-fix-rhevexp-typo-in-documentation.patch
-Patch0019:     0019-v2v-add-and-use-Create_ovf.ovf_flavour_to_string.patch
-Patch0020:     0020-v2v-o-rhv-upload-Set-inactivity-timeout-RHBZ-1586198.patch
-Patch0021:     0021-New-API-inspect_get_osinfo.patch
-Patch0022:     0022-inspector-show-the-per-OS-osinfo-guess-RHBZ-1544842.patch
-Patch0023:     0023-v2v-o-rhv-upload-Optimize-http-request-sending.patch
-Patch0024:     0024-v2v-o-rhv-upload-Log-full-imageio-response-on-failur.patch
-Patch0025:     0025-v2v-rvh-upload-plugin-Always-read-the-response.patch
-Patch0026:     0026-v2v-rhv-upload-plugin-Fix-name-error.patch
-Patch0027:     0027-v2v-rhv-upload-plugin-Remove-unused-variables.patch
-Patch0028:     0028-v2v-o-rhv-upload-Always-fetch-server-options-when-op.patch
-Patch0029:     0029-v2v-o-rhv-upload-Use-Unix-domain-socket-to-access-im.patch
-Patch0030:     0030-v2v-improve-os-documentation-for-rhv-upload.patch
-Patch0031:     0031-v2v-rhv-upload-plugin-Remove-unneeded-auth.patch
-Patch0032:     0032-v2v-rhv-upload-plugin-Improve-error-handling.patch
-Patch0033:     0033-v2v-rhv-upload-plugin-Optimize-only-direct-upload.patch
-Patch0034:     0034-v2v-rhv-plugin-find-suitable-host-RHBZ-1596810-RHBZ-.patch
-Patch0035:     0035-v2v-change-QXL-ResourceType-in-OVirt-flavour-RHBZ-15.patch
-Patch0036:     0036-v2v-o-rhv-upload-check-for-ovirtsdk4-RHBZ-1601943.patch
-Patch0037:     0037-v2v-rhv-plugin-fix-DC-search-string.patch
-Patch0038:     0038-v2v-rhv-plugin-case-sensitive-search-queries.patch
-Patch0039:     0039-uefi-remove-last-references-to-kraxel-s-old-edk2-bui.patch
-Patch0040:     0040-v2v-parse_libvirt_xml-handle-srN-CDROM-devices-RHBZ-.patch
-Patch0041:     0041-v2v-o-rhv-upload-Fix-error-message-disk-numbering-RH.patch
-Patch0042:     0042-v2v-o-rhv-upload-Properly-replace-SD_UUID-in-OVF-RHB.patch
-Patch0043:     0043-ppc64le-Don-t-use-cpu-parameter-under-any-circumstan.patch
-Patch0044:     0044-tools-Link-OCaml-programs-with-runtime-variant-_pic-.patch
-Patch0045:     0045-tools-Ensure-CFLAGS-and-LDFLAGS-are-passed-to-all-OC.patch
-Patch0046:     0046-ocaml-make-sure-to-pass-LDFLAGS-to-ocamlmklibs-linke.patch
-Patch0047:     0047-v2v-Model-machine-type-explicitly.patch
-Patch0048:     0048-v2v-windows-Fix-rhev-apt-command-line-RHBZ-1624902.patch
-Patch0049:     0049-v2v-docs-Describe-support-for-SHA-2-certs-for-Window.patch
-Patch0050:     0050-v2v-docs-Remove-sentence-about-supporting-qemu-kvm-r.patch
-Patch0051:     0051-v2v-linux-improve-regex-for-resume-entries-RHBZ-1651.patch
-Patch0052:     0052-inspection-Parse-os-release-opensuse-leap-as-opensus.patch
-Patch0053:     0053-inspect-handle-os-release-opensuse-tumbleweed-as-ope.patch
-Patch0054:     0054-v2v-update-docs-for-VMware-roles-RHBZ-1530967.patch
-Patch0055:     0055-v2v-o-rhv-upload-decouple-name-of-nbdkit-python-plug.patch
-Patch0056:     0056-v2v-further-doc-update-for-VMware-roles.patch
-Patch0057:     0057-python-fix-call-of-Python-handlers-of-events.patch
-Patch0058:     0058-python-change-types-for-RBufferOut-FBuffer-with-Pyth.patch
-Patch0059:     0059-Revert-launch-libvirt-Use-qemu-bridge-helper-to-impl.patch
-Patch0060:     0060-inspect-fix-icon-of-RHEL.patch
-Patch0061:     0061-inspect-fix-inspection-of-partition-less-devices-RHB.patch
-Patch0062:     0062-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
-Patch0063:     0063-Use-proper-label-for-nbdkit-sockets.patch
-Patch0064:     0064-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
+Patch0001:     0001-common-mlpcre-add-offset-flag-for-PCRE.matches.patch
+Patch0002:     0002-v2v-add-Var_expander.patch
+Patch0003:     0003-v2v-add-o-json-output-mode.patch
+Patch0004:     0004-inspect-fix-icon-of-RHEL.patch
+Patch0005:     0005-v2v-warn-when-the-guest-has-direct-network-interface.patch
+Patch0006:     0006-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
+Patch0007:     0007-v2v-linux-do-not-uninstall-open-vm-tools-w-ubuntu-se.patch
+Patch0008:     0008-v2v-linux-canonicalize-module-path-for-arch-detectio.patch
+Patch0009:     0009-v2v-linux-improve-arch-detection-from-modules-RHBZ-1.patch
+Patch0010:     0010-Use-proper-label-for-nbdkit-sockets.patch
+Patch0011:     0011-v2v-start-reading-the-new-libvirt-firmware-autoselec.patch
+Patch0012:     0012-common-mltools-move-the-code-for-machine-readable-up.patch
+Patch0013:     0013-common-mltools-make-sure-machine-readable-output-is-.patch
+Patch0014:     0014-common-mltools-allow-fd-for-machine-readable-output.patch
+Patch0015:     0015-OCaml-tools-output-messages-into-JSON-for-machine-re.patch
+Patch0016:     0016-OCaml-tools-fix-3999-3339-typo.patch
+Patch0017:     0017-v2v-remove-extra-nbdkit-bit-from-documentation-RHBZ-.patch
+Patch0018:     0018-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
+Patch0019:     0019-v2v-Allow-Windows-virtio-ISO-to-be-a-block-device-as.patch
+Patch0020:     0020-v2v-Set-DISKTYPE-2-in-RHV-and-VDSM-meta-files-RHBZ-1.patch
+Patch0021:     0021-v2v-rhv-upload-plugin-improve-wait-logic-after-final.patch
+Patch0022:     0022-v2v-o-rhv-upload-check-whether-the-cluster-exists.patch
+Patch0023:     0023-v2v-o-rhv-upload-split-vmcheck-out-of-precheck.patch
+Patch0024:     0024-v2v-o-rhv-upload-change-precheck-script-to-return-a-.patch
+Patch0025:     0025-v2v-o-rhv-upload-improve-lookup-of-specified-resourc.patch
+Patch0026:     0026-v2v-o-rhv-upload-tell-whether-a-SD-actually-exists.patch
+Patch0027:     0027-v2v-add-output-disk_copied-hook.patch
+Patch0028:     0028-v2v-o-rhv-upload-collect-disks-UUIDs-right-after-cop.patch
+Patch0029:     0029-v2v-o-rhv-upload-add-oo-rhv-disk-uuid-option.patch
+Patch0030:     0030-v2v-o-rhv-upload-make-oo-rhv-cafile-optional.patch
+Patch0031:     0031-v2v-Fix-default-graphics-driver-for-SUSE-guests.patch
+Patch0032:     0032-v2v-windows-Add-a-helper-function-for-installing-Pow.patch
+Patch0033:     0033-v2v-Copy-static-IP-address-information-over-for-Wind.patch
+Patch0034:     0034-New-API-luks_uuid.patch
+Patch0035:     0035-options-Fix-segfault-when-multiple-key-parameters-gi.patch
+Patch0036:     0036-options-Simplify-selector-parsing-for-key-options.patch
+Patch0037:     0037-options-Allow-multiple-key-parameters.patch
+Patch0038:     0038-options-rename-key.device-as-key.id.patch
+Patch0039:     0039-options-allow-a-UUID-as-identifier-for-key.patch
+Patch0040:     0040-docs-remove-paragraph-about-VMware-tools-on-Windows-.patch
+Patch0041:     0041-mlcustomize-Trim-whitespaces-from-commands-read-from.patch
+Patch0042:     0042-openstack-Increase-Cinder-volume-attach-timeout-to-5.patch
+Patch0043:     0043-v2v-o-rhv-upload-check-for-a-valid-image-transfer-ri.patch
+Patch0044:     0044-rhv-upload-Check-status-more-frequently.patch
+Patch0045:     0045-rhv-upload-Show-transfer-id-in-error-message.patch
+Patch0046:     0046-rhv-upload-Fix-waiting-for-transfer.patch
+Patch0047:     0047-v2v-Optimize-convert-for-images-with-small-holes.patch
+Patch0048:     0048-v2v-o-rhv-upload-Make-oo-rhv-cafile-optional-in-all-.patch
+Patch0049:     0049-docs-Fix-update-crypto-policies-command-RHBZ-1791257.patch
+Patch0050:     0050-add-versioned-directory-for-guest-agent-on-EL8.patch
+Patch0051:     0051-v2v-fix-path-to-source-when-copying-files-from-guest.patch
+Patch0052:     0052-v2v-windows-install-QEMU-Guest-Agent-MSI.patch
+Patch0053:     0053-windows-small-tweaks-of-qemu-ga-firstboot-script.patch
+Patch0054:     0054-windows-fix-detection-of-qemu-ga-installer-on-RHV.patch
+Patch0055:     0055-windows-delay-installation-of-qemu-ga-MSI.patch
+Patch0056:     0056-daemon-xattr-Refactor-code-which-splits-attr-names-f.patch
+Patch0057:     0057-daemon-Add-filter_list-utility-function.patch
+Patch0058:     0058-daemon-xattr-Filter-out-user.WofCompressedData-from-.patch
+Patch0059:     0059-mltools-add-run_in_guest_command-helper.patch
+Patch0060:     0060-customize-port-do_run-to-run_in_guest_command.patch
+Patch0061:     0061-sysprep-add-a-update_system_ca_store-side-effect.patch
+Patch0062:     0062-sysprep-ca-certificates-request-system-CA-store-upda.patch
+Patch0063:     0063-sysprep-add-IPA-offline-unenrollment-RHBZ-1789592.patch
+Patch0064:     0064-sysprep-add-Kerberos-keytab-file-removal.patch
 Patch0065:     0065-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
 Patch0066:     0066-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
 Patch0067:     0067-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
@@ -129,15 +128,13 @@ Patch0071:     0071-RHEL-8-Disable-alternate-Augeas-lenses.patch
 Patch0072:     0072-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
 Patch0073:     0073-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
 Patch0074:     0074-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0075:     0075-RHEL-8-Revert-v2v-Add-a-support-matrix-to-the-manual.patch
-Patch0076:     0076-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0077:     0077-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0078:     0078-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0079:     0079-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0080:     0080-RHEL-8-v2v-disable-unconfig-of-manually-installed-VM.patch
-Patch0081:     0081-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0082:     0082-RHEL-8-use-python3-as-nbdkit-plugin.patch
-Patch0083:     0083-RHEL-8-use-platform-python.patch
+Patch0075:     0075-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0076:     0076-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0077:     0077-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0078:     0078-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0079:     0079-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0080:     0080-RHEL-8-use-platform-python.patch
+Patch0081:     0081-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -165,7 +162,7 @@ Source7:       libguestfs.keyring
 # RHEV-APT is taken from the RHEV Tools CD
 # See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
 Source96:      rhsrvany.exe
-Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-3
+Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-5
 
 Source98:      brew-overrides.sh
 Source99:      copy-patches.sh
@@ -205,7 +202,8 @@ BuildRequires: unzip
 BuildRequires: systemd-units
 BuildRequires: netpbm-progs
 BuildRequires: icoutils
-BuildRequires: libvirt-daemon-kvm
+# RHBZ#1710713 (RHBZ#1661940)
+BuildRequires: libvirt-daemon-kvm >= 5.3.0
 BuildRequires: libacl-devel
 BuildRequires: libcap-devel
 BuildRequires: jansson-devel
@@ -261,7 +259,7 @@ BuildRequires: gjs
 #   for f in `cat appliance/packagelist`; do echo $f; done | sort -u
 # However you have to edit the list down to packages which exist in
 # current RHEL, since supermin ignores non-existent packages.
-BuildRequires: acl attr augeas-libs bash binutils bzip2 coreutils cpio cryptsetup curl dhclient diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage gfs2-utils grep gzip hivex iproute iputils kernel kmod kpartx less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pciutils pcre policycoreutils procps psmisc qemu-img rsync scrub sed squashfs-tools strace systemd tar udev util-linux vim-minimal which xfsprogs xz yajl
+BuildRequires: acl attr augeas-libs bash binutils bzip2 coreutils cpio cryptsetup curl dhclient diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage gfs2-utils grep gzip hivex iproute iputils jansson kernel kmod kpartx less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pciutils pcre policycoreutils procps psmisc qemu-img rsync scrub sed squashfs-tools strace systemd tar udev util-linux vim-minimal which xfsprogs xz
 %ifarch %{ix86} x86_64
 BuildRequires: syslinux syslinux-extlinux
 %endif
@@ -298,8 +296,8 @@ Requires:      fuse
 Requires:      /usr/bin/qemu-img
 
 # For libvirt backend.
-# RHBZ#1500870, RHBZ#1501239
-Requires:      libvirt-daemon-kvm >= 3.9.0-1
+# RHBZ#1500870, RHBZ#1501239, RHBZ#1508299
+Requires:      libvirt-daemon-kvm >= 5.3.0
 %ifarch aarch64
 Requires:      edk2-aarch64
 %endif
@@ -624,8 +622,8 @@ Requires:      edk2-aarch64
 
 # Needed for -it vddk, and -o rhv-upload.
 Requires:      nbdkit
-Requires:      nbdkit-plugin-python3
-Requires:      nbdkit-plugin-vddk
+Requires:      nbdkit-python-plugin
+Requires:      nbdkit-vddk-plugin
 Requires:      platform-python
 
 
@@ -1156,6 +1154,12 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_bindir}/virt-v2v-copy-to-local
 %{_mandir}/man1/virt-v2v.1*
 %{_mandir}/man1/virt-v2v-copy-to-local.1*
+%{_mandir}/man1/virt-v2v-input-vmware.1*
+%{_mandir}/man1/virt-v2v-input-xen.1*
+%{_mandir}/man1/virt-v2v-output-local.1*
+%{_mandir}/man1/virt-v2v-output-openstack.1*
+%{_mandir}/man1/virt-v2v-output-rhv.1*
+%{_mandir}/man1/virt-v2v-support.1*
 %{_datadir}/virt-tools
 %endif
 
@@ -1165,6 +1169,7 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_datadir}/bash-completion/completions/guestfish
 %{_datadir}/bash-completion/completions/guestmount
 %{_datadir}/bash-completion/completions/guestunmount
+%{_datadir}/bash-completion/completions/libguestfs-test-tool
 %{_datadir}/bash-completion/completions/virt-*
 
 
@@ -1260,6 +1265,20 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Wed Jun 24 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-24
+- v2v: ship a newer version of rhev-apt.exe
+  resolves: rhbz#1849997
+
+* Tue May 26 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-23
+- Ignore the user.WofCompressedData xattr
+  resolves: rhbz#1811539
+- sysprep: new ipa-client and kerberos-hostkeytab operations
+  resolves: rhbz#1789592
+
+* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.40.2
+- Resolves: bz#1810193
+  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
 * Tue Dec 10 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.38.4-15
 - Stop building virt-p2v-maker, as it will be built by its own source
   resolves: rhbz#1777924

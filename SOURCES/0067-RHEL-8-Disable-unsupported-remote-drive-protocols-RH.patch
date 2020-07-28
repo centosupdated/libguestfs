@@ -1,4 +1,4 @@
-From 2555618f32772df00f3ceb4a780d6c13f7b3d93c Mon Sep 17 00:00:00 2001
+From 717d8b6a2d0bb559684a436b4f1bc115ac36d3dd Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 29 Jul 2013 14:47:56 +0100
 Subject: [PATCH] RHEL 8: Disable unsupported remote drive protocols
@@ -62,7 +62,7 @@ index f558964bf..8f264ed17 100644
  
  Run L<virt-alignment-scan(1)> on guests or disk images:
 diff --git a/fish/guestfish.pod b/fish/guestfish.pod
-index bbf43aad5..f4762f929 100644
+index f1fdf094d..bacb60e0b 100644
 --- a/fish/guestfish.pod
 +++ b/fish/guestfish.pod
 @@ -131,9 +131,9 @@ To list what is available do:
@@ -77,7 +77,7 @@ index bbf43aad5..f4762f929 100644
  
  =head2 Remote control
  
-@@ -1127,12 +1127,12 @@ L<guestfs(3)/REMOTE STORAGE>>.
+@@ -1145,12 +1145,12 @@ L<guestfs(3)/REMOTE STORAGE>>.
  On the command line, you can use the I<-a> option to add network
  block devices using a URI-style format, for example:
  
@@ -92,7 +92,7 @@ index bbf43aad5..f4762f929 100644
  
  The possible I<-a URI> formats are described below.
  
-@@ -1142,40 +1142,6 @@ The possible I<-a URI> formats are described below.
+@@ -1160,40 +1160,6 @@ The possible I<-a URI> formats are described below.
  
  Add the local disk image (or device) called F<disk.img>.
  
@@ -133,7 +133,7 @@ index bbf43aad5..f4762f929 100644
  =head2 B<-a nbd://example.com[:port]>
  
  =head2 B<-a nbd://example.com[:port]/exportname>
-@@ -1210,35 +1176,13 @@ The equivalent API command would be:
+@@ -1228,35 +1194,13 @@ The equivalent API command would be:
  
   ><fs> add pool/disk protocol:rbd server:tcp:example.com:port
  
@@ -220,7 +220,7 @@ index 756df997b..8f84fd31b 100755
  rm test-add-uri.out
  rm test-add-uri.img
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index 237edafce..aca5b1f43 100644
+index f466600df..3893d0e8d 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
 @@ -297,29 +297,6 @@ F<filename> is interpreted as a local file or device.
@@ -373,7 +373,7 @@ index 82ef30093..3d712c6e4 100644
      error (g, _("unknown protocol ‘%s’"), protocol);
      drv = NULL; /*FALLTHROUGH*/
 diff --git a/lib/guestfs.pod b/lib/guestfs.pod
-index c7fbeef03..18e336a1f 100644
+index af944ddb7..58559a6b4 100644
 --- a/lib/guestfs.pod
 +++ b/lib/guestfs.pod
 @@ -714,70 +714,6 @@ servers.  The server string is documented in
@@ -491,7 +491,7 @@ index c7fbeef03..18e336a1f 100644
  
  Libguestfs has APIs for inspecting an unknown disk image to find out
 diff --git a/tests/disks/test-qemu-drive-libvirt.sh b/tests/disks/test-qemu-drive-libvirt.sh
-index ab8052de1..ad22b2fbb 100755
+index e49c69b43..9b1abc4ec 100755
 --- a/tests/disks/test-qemu-drive-libvirt.sh
 +++ b/tests/disks/test-qemu-drive-libvirt.sh
 @@ -64,34 +64,6 @@ check_output
@@ -605,5 +605,5 @@ index 19dd60a2f..583e031bd 100755
 -grep -sq -- '-drive file=ssh://rich@example.com/disk.img,' "$DEBUG_QEMU_FILE" || fail
 -rm "$DEBUG_QEMU_FILE"
 -- 
-2.21.0
+2.25.4
 

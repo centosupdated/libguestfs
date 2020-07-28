@@ -1,4 +1,4 @@
-From 23dcb04f1c8365df1a8ed7c0dd25081169f41571 Mon Sep 17 00:00:00 2001
+From 0647a3a475c647d363205bdbdaca8a79614460c3 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 21 Dec 2012 15:50:11 +0000
 Subject: [PATCH] RHEL 8: Remove libguestfs live (RHBZ#798980).
@@ -9,7 +9,7 @@ This isn't supported in RHEL 8.
  1 file changed, 7 insertions(+)
 
 diff --git a/lib/launch-unix.c b/lib/launch-unix.c
-index 9af481fd9..974336ccd 100644
+index 4794a7b13..993b83601 100644
 --- a/lib/launch-unix.c
 +++ b/lib/launch-unix.c
 @@ -37,6 +37,12 @@
@@ -34,5 +34,5 @@ index 9af481fd9..974336ccd 100644
  
  static int
 -- 
-2.21.0
+2.25.4
 
