@@ -21,7 +21,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.40.2
-Release:       9%{?dist}
+Release:       9%{?dist}.1
 License:       LGPLv2+
 
 # Source and patches.
@@ -105,7 +105,7 @@ Source7:       libguestfs.keyring
 # RHEV-APT is taken from the RHEV Tools CD
 # See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
 Source96:      rhsrvany.exe
-Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-3
+Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-5
 
 Source98:      brew-overrides.sh
 Source99:      copy-patches.sh
@@ -1294,6 +1294,10 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Tue Jun 23 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-9.el7_8.1
+- v2v: ship a newer version of rhev-apt.exe
+  resolves: rhbz#1850052
+
 * Thu Dec 05 2019 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-9
 - Do not crash when using multiple --key options in tools
   resolves: rhbz#1776468
