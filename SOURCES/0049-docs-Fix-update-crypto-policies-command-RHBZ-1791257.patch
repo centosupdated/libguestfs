@@ -29,5 +29,5 @@ index 4bb5d2dc2..9fd5065f1 100644
  =head2 Test libvirt connection to remote Xen host
  
 -- 
-2.25.4
+2.26.2
 

@@ -80,5 +80,5 @@ index c3f88bcab..e87233d0f 100644
   * Skip leading and trailing whitespace, updating the original string
   * in-place.
 -- 
-2.25.4
+2.26.2
 

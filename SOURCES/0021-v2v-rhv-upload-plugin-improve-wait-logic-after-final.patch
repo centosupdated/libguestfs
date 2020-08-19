@@ -51,5 +51,5 @@ index 2a950c5ed..4d61a089b 100644
          # Write the disk ID file.  Only do this on successful completion.
          with builtins.open(params['diskid_file'], 'w') as fp:
 -- 
-2.25.4
+2.26.2
 

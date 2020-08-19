@@ -37,5 +37,5 @@ index 7be63a316..70f0bf09d 100644
        let cmd = sprintf "cd %s && find -L -type f" (quote dir) in
        let paths = external_command cmd in
 -- 
-2.25.4
+2.26.2
 

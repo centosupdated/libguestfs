@@ -32,5 +32,5 @@ index 725a8dc9e..1b344ba27 100644
      # (shouldn't happen, would fail on disk creation).
      raise RuntimeError("The storage domain ‘%s’ is not attached to a DC" %
 -- 
-2.25.4
+2.26.2
 

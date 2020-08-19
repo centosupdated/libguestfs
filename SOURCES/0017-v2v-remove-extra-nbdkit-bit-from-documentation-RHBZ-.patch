@@ -27,5 +27,5 @@ index b3ebda182..3acdd773e 100644
       -ic 'vpx://root@vcenter.example.com/Datacenter/esxi?no_verify=1' \
       -it vddk \
 -- 
-2.25.4
+2.26.2
 

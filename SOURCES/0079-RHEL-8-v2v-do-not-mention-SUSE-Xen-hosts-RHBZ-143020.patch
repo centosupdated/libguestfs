@@ -1,4 +1,4 @@
-From 0cf211cc08f0f0b886021dc10b52a03aa2d22b1f Mon Sep 17 00:00:00 2001
+From 422dbeb2dcc22f455b8e7bc48bff785a644d8362 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Wed, 8 Mar 2017 11:03:40 +0100
 Subject: [PATCH] RHEL 8: v2v: do not mention SUSE Xen hosts (RHBZ#1430203)
@@ -22,5 +22,5 @@ index 9fd5065f1..c3c20a6b6 100644
  =head1 INPUT FROM XEN
  
 -- 
-2.25.4
+2.26.2
 

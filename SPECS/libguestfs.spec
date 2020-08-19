@@ -36,7 +36,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.40.2
-Release:       24%{?dist}
+Release:       25%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -118,23 +118,24 @@ Patch0061:     0061-sysprep-add-a-update_system_ca_store-side-effect.patch
 Patch0062:     0062-sysprep-ca-certificates-request-system-CA-store-upda.patch
 Patch0063:     0063-sysprep-add-IPA-offline-unenrollment-RHBZ-1789592.patch
 Patch0064:     0064-sysprep-add-Kerberos-keytab-file-removal.patch
-Patch0065:     0065-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0066:     0066-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0067:     0067-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0068:     0068-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0069:     0069-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0070:     0070-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0071:     0071-RHEL-8-Disable-alternate-Augeas-lenses.patch
-Patch0072:     0072-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0073:     0073-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0074:     0074-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0075:     0075-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0076:     0076-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0077:     0077-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0078:     0078-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0079:     0079-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0080:     0080-RHEL-8-use-platform-python.patch
-Patch0081:     0081-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
+Patch0065:     0065-vCenter-fix-parsing-of-HTTP-status-string-RHBZ-18373.patch
+Patch0066:     0066-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0067:     0067-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0068:     0068-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0069:     0069-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0070:     0070-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0071:     0071-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0072:     0072-RHEL-8-Disable-alternate-Augeas-lenses.patch
+Patch0073:     0073-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0074:     0074-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0075:     0075-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
+Patch0076:     0076-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0077:     0077-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0078:     0078-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0079:     0079-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0080:     0080-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0081:     0081-RHEL-8-use-platform-python.patch
+Patch0082:     0082-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1265,6 +1266,10 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Mon Jul 20 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-25
+- v2v: handle HTTP/2 replies from vCenter
+  resolves: rhbz#1854380
+
 * Wed Jun 24 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-24
 - v2v: ship a newer version of rhev-apt.exe
   resolves: rhbz#1849997

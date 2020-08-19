@@ -1,4 +1,4 @@
-From 0abf9c24495d577d20fe0d972212dec4eb2b2e73 Mon Sep 17 00:00:00 2001
+From 7f6221bd32b7d668ae8cf12c9648241952f45098 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <ptoscano@redhat.com>
 Date: Fri, 24 Oct 2014 16:33:50 +0100
 Subject: [PATCH] RHEL 8: Disable alternate Augeas lenses.
@@ -56,5 +56,5 @@ index 453251337..5bbfffa2d 100644
    return 0;
  }
 -- 
-2.25.4
+2.26.2
 
