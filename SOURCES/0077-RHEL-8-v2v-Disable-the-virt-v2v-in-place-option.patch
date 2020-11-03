@@ -1,4 +1,4 @@
-From 690b8d0d2bcd7dc1b5f3c37a3133e89bae97863e Mon Sep 17 00:00:00 2001
+From 38abe40ffa9d6898a13b25b536122dd5c9da5a81 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 14 Jan 2016 11:53:42 -0500
 Subject: [PATCH] RHEL 8: v2v: Disable the virt-v2v --in-place option.
@@ -11,53 +11,53 @@ wish to support in RHEL.
  v2v/cmdline.ml           |   8 +--
  v2v/test-v2v-docs.sh     |   1 +
  v2v/test-v2v-in-place.sh | 108 ---------------------------------------
- v2v/virt-v2v.pod         |  46 +----------------
- 5 files changed, 7 insertions(+), 158 deletions(-)
+ v2v/virt-v2v.pod         |  48 +----------------
+ 5 files changed, 7 insertions(+), 160 deletions(-)
  delete mode 100755 v2v/test-v2v-in-place.sh
 
 diff --git a/v2v/Makefile.am b/v2v/Makefile.am
-index 7a1ac329e..156f8ad5b 100644
+index 6568c9a6b..affa6f7e9 100644
 --- a/v2v/Makefile.am
 +++ b/v2v/Makefile.am
-@@ -358,7 +358,6 @@ if HAVE_LIBVIRT
+@@ -469,7 +469,6 @@ if HAVE_LIBVIRT
  TESTS += \
  	test-v2v-cdrom.sh \
  	test-v2v-floppy.sh \
 -	test-v2v-in-place.sh \
+ 	test-v2v-mac.sh \
  	test-v2v-networks-and-bridges.sh \
  	test-v2v-no-copy.sh \
- 	test-v2v-o-glance.sh \
-@@ -497,7 +496,6 @@ EXTRA_DIST += \
+@@ -621,7 +620,6 @@ EXTRA_DIST += \
  	test-v2v-i-vmx-3.vmx \
  	test-v2v-i-vmx-4.vmx \
  	test-v2v-i-vmx-5.vmx \
 -	test-v2v-in-place.sh \
  	test-v2v-it-vddk-io-query.sh \
  	test-v2v-machine-readable.sh \
- 	test-v2v-networks-and-bridges-expected.xml \
+ 	test-v2v-mac-expected.xml \
 diff --git a/v2v/cmdline.ml b/v2v/cmdline.ml
-index 6bca12ce3..0efff4c1d 100644
+index e3578ddcb..19c5a269b 100644
 --- a/v2v/cmdline.ml
 +++ b/v2v/cmdline.ml
-@@ -198,8 +198,7 @@ let parse_cmdline () =
-                                     s_"Set option for input mode";
+@@ -230,8 +230,7 @@ let parse_cmdline () =
+                                     s_"Use password from file to connect to input hypervisor";
      [ M"it" ],       Getopt.String ("transport", set_string_option_once "-it" input_transport),
                                      s_"Input transport";
 -    [ L"in-place" ], Getopt.Set in_place,
 -                                    s_"Only tune the guest in the input VM";
 +    [ L"in-place" ], Getopt.Set in_place, Getopt.hidden_option_description;
-     [ L"machine-readable" ], Getopt.Set machine_readable,
-                                     s_"Make output machine readable";
+     [ L"mac" ],      Getopt.String ("mac:network|bridge|ip:out", add_mac),
+                                     s_"Map NIC to network or bridge or assign static IP";
      [ S 'n'; L"network" ], Getopt.String ("in:out", add_network),
-@@ -336,7 +335,6 @@ read the man page virt-v2v(1).
-     printf "vddk\n";
-     printf "colours-option\n";
-     printf "vdsm-compat-option\n";
--    printf "in-place\n";
-     printf "io/oo\n";
-     List.iter (printf "input:%s\n") (Modules_list.input_modules ());
-     List.iter (printf "output:%s\n") (Modules_list.output_modules ());
-@@ -485,6 +483,10 @@ read the man page virt-v2v(1).
+@@ -369,7 +368,6 @@ read the man page virt-v2v(1).
+     pr "vddk\n";
+     pr "colours-option\n";
+     pr "vdsm-compat-option\n";
+-    pr "in-place\n";
+     pr "io/oo\n";
+     pr "mac-option\n";
+     pr "mac-ip-option\n";
+@@ -544,6 +542,10 @@ read the man page virt-v2v(1).
             error (f_"only ‘-it ssh’ can be used here") in
        Input_vmx.input_vmx input_transport arg in
  
@@ -69,7 +69,7 @@ index 6bca12ce3..0efff4c1d 100644
    let error_option_cannot_be_used_in_output_mode mode opt =
      error (f_"-o %s: %s option cannot be used in this output mode") mode opt
 diff --git a/v2v/test-v2v-docs.sh b/v2v/test-v2v-docs.sh
-index e1e22b599..da98050ee 100755
+index dfb12bb14..2e45705a3 100755
 --- a/v2v/test-v2v-docs.sh
 +++ b/v2v/test-v2v-docs.sh
 @@ -26,6 +26,7 @@ $top_srcdir/podcheck.pl virt-v2v.pod virt-v2v \
@@ -78,8 +78,8 @@ index e1e22b599..da98050ee 100755
  --if,\
 +--in-place,\
  --io,\
+ --ip,\
  --it,\
- --no-trim,\
 diff --git a/v2v/test-v2v-in-place.sh b/v2v/test-v2v-in-place.sh
 deleted file mode 100755
 index 6f7d78f39..000000000
@@ -195,29 +195,31 @@ index 6f7d78f39..000000000
 -# Clean up.
 -rm -r $d
 diff --git a/v2v/virt-v2v.pod b/v2v/virt-v2v.pod
-index 276fcea85..e60011fac 100644
+index bd606592b..092d88635 100644
 --- a/v2v/virt-v2v.pod
 +++ b/v2v/virt-v2v.pod
-@@ -18,8 +18,6 @@ virt-v2v - Convert a guest to use KVM
-    -oo rhv-cafile=/tmp/ca.pem -oo rhv-direct \
-    --bridge ovirtmgmt
+@@ -8,10 +8,6 @@ virt-v2v - Convert a guest to use KVM
+           [-o mode] [other -o* options]
+           [guest|filename]
  
-- virt-v2v -ic qemu:///system qemu_guest --in-place
+- virt-v2v --in-place
+-          [-i mode] [other -i* options]
+-          [guest|filename]
 -
  =head1 DESCRIPTION
  
- Virt-v2v converts guests from a foreign hypervisor to run on KVM.  It
-@@ -164,9 +162,6 @@ I<-o rhv-upload> is used to write to a RHV / oVirt target.  I<-o rhv>
- is a legacy method to write to RHV / oVirt E<lt> 4.2.  I<-o vdsm> is
- only used when virt-v2v runs under VDSM control.
+ Virt-v2v converts a single guest from a foreign hypervisor to run on
+@@ -39,9 +35,6 @@ these sides of virt-v2v are documented separately in this manual.
  
--I<--in-place> instructs virt-v2v to customize the guest OS in the input
--virtual machine, instead of creating a new VM in the target hypervisor.
--
- =head1 OPTIONS
+ Virt-v2v normally copies from the input to the output, called "copying
+ mode".  In this case the source guest is always left unchanged.
+-In-place conversion (I<--in-place>) only uses the I<-i*> options and
+-modifies the source guest in-place.  (See L</In-place conversion>
+-below.)
  
- =over 4
-@@ -280,20 +275,6 @@ For I<-i disk> only, this specifies the format of the input disk
+ =head2 Other virt-v2v topics
+ 
+@@ -255,20 +248,6 @@ For I<-i disk> only, this specifies the format of the input disk
  image.  For other input methods you should specify the input
  format in the metadata.
  
@@ -231,15 +233,15 @@ index 276fcea85..e60011fac 100644
 -responsibility of converting the VM configuration, providing for
 -rollback in case of errors, transforming the storage, etc.
 -
--See L</IN PLACE CONVERSION> below.
+-See L</In-place conversion> below.
 -
 -Conflicts with all I<-o *> options.
 -
  =item B<-io> OPTION=VALUE
  
  Set input option(s) related to the current input mode or transport.
-@@ -2136,7 +2117,7 @@ Minimum free space: 10 MB
- =head2 Minimum free space check in the host
+@@ -1300,7 +1279,7 @@ Minimum free space: 10 MB
+ =head3 Minimum free space check in the host
  
  You must have sufficient free space in the host directory used to
 -store temporary overlays (except in I<--in-place> mode).  To find out
@@ -247,11 +249,11 @@ index 276fcea85..e60011fac 100644
  which directory this is, use:
  
   $ df -h "`guestfish get-cachedir`"
-@@ -2268,31 +2249,6 @@ that instead.
+@@ -1403,31 +1382,6 @@ that instead.
     </devices>
   </domain>
  
--=head1 IN PLACE CONVERSION
+-=head2 In-place conversion
 -
 -It is also possible to use virt-v2v in scenarios where a foreign VM
 -has already been imported into a KVM-based hypervisor, but still needs
@@ -276,9 +278,9 @@ index 276fcea85..e60011fac 100644
 -Should an error occur during the operation, virt-v2v exits with an
 -error code leaving the VM in an undefined state.
 -
- =head1 MACHINE READABLE OUTPUT
+ =head2 Machine readable output
  
  The I<--machine-readable> option can be used to make the output more
 -- 
-2.21.0
+2.26.2
 

@@ -1,0 +1,84 @@
+From 1c976cc5d1add98eee09c38ac8e01634c94f3778 Mon Sep 17 00:00:00 2001
+From: "Richard W.M. Jones" <rjones@redhat.com>
+Date: Thu, 12 Mar 2020 13:59:05 +0000
+Subject: [PATCH] daemon: Add filter_list utility function.
+
+For filtering lists of strings based on a predicate.
+
+(cherry picked from commit af8ed266a282bb20882a9ffb611bd64243d19218)
+---
+ daemon/daemon.h |  2 ++
+ daemon/utils.c  | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+
+diff --git a/daemon/daemon.h b/daemon/daemon.h
+index 66bfdc49e..115591728 100644
+--- a/daemon/daemon.h
++++ b/daemon/daemon.h
+@@ -22,6 +22,7 @@
+ #include <stdio.h>
+ #include <stdarg.h>
+ #include <stdint.h>
++#include <stdbool.h>
+ #include <errno.h>
+ #include <unistd.h>
+ 
+@@ -74,6 +75,7 @@ extern void free_stringsbuf (struct stringsbuf *sb);
+ extern struct stringsbuf split_lines_sb (char *str);
+ extern char **split_lines (char *str);
+ extern char **empty_list (void);
++extern char **filter_list (bool (*p) (const char *), char **strs);
+ extern int is_power_of_2 (unsigned long v);
+ extern void trim (char *str);
+ extern int parse_btrfsvol (const char *desc, mountable_t *mountable);
+diff --git a/daemon/utils.c b/daemon/utils.c
+index c3f88bcab..e87233d0f 100644
+--- a/daemon/utils.c
++++ b/daemon/utils.c
+@@ -24,6 +24,7 @@
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdbool.h>
+ #include <string.h>
+ #include <unistd.h>
+ #include <rpc/types.h>
+@@ -482,6 +483,35 @@ empty_list (void)
+   return ret.argv;
+ }
+ 
++/**
++ * Filter a list of strings.  Returns a newly allocated list of only
++ * the strings where C<p (str) == true>.
++ *
++ * B<Note> it does not copy the strings, be careful not to double-free
++ * them.
++ */
++char **
++filter_list (bool (*p) (const char *str), char **strs)
++{
++  DECLARE_STRINGSBUF (ret);
++  size_t i;
++
++  for (i = 0; strs[i] != NULL; ++i) {
++    if (p (strs[i])) {
++      if (add_string_nodup (&ret, strs[i]) == -1) {
++        free (ret.argv);
++        return NULL;
++      }
++    }
++  }
++  if (end_stringsbuf (&ret) == -1) {
++    free (ret.argv);
++    return NULL;
++  }
++
++  return take_stringsbuf (&ret);
++}
++
+ /**
+  * Skip leading and trailing whitespace, updating the original string
+  * in-place.
+-- 
+2.26.2
+
