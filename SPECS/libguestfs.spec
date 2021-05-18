@@ -36,7 +36,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.40.2
-Release:       25%{?dist}
+Release:       27%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -54,88 +54,101 @@ ExclusiveArch: x86_64 %{power64} aarch64 s390x
 # to the current directory.
 
 # Patches.
-Patch0001:     0001-common-mlpcre-add-offset-flag-for-PCRE.matches.patch
-Patch0002:     0002-v2v-add-Var_expander.patch
-Patch0003:     0003-v2v-add-o-json-output-mode.patch
-Patch0004:     0004-inspect-fix-icon-of-RHEL.patch
-Patch0005:     0005-v2v-warn-when-the-guest-has-direct-network-interface.patch
-Patch0006:     0006-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
-Patch0007:     0007-v2v-linux-do-not-uninstall-open-vm-tools-w-ubuntu-se.patch
-Patch0008:     0008-v2v-linux-canonicalize-module-path-for-arch-detectio.patch
-Patch0009:     0009-v2v-linux-improve-arch-detection-from-modules-RHBZ-1.patch
-Patch0010:     0010-Use-proper-label-for-nbdkit-sockets.patch
-Patch0011:     0011-v2v-start-reading-the-new-libvirt-firmware-autoselec.patch
-Patch0012:     0012-common-mltools-move-the-code-for-machine-readable-up.patch
-Patch0013:     0013-common-mltools-make-sure-machine-readable-output-is-.patch
-Patch0014:     0014-common-mltools-allow-fd-for-machine-readable-output.patch
-Patch0015:     0015-OCaml-tools-output-messages-into-JSON-for-machine-re.patch
-Patch0016:     0016-OCaml-tools-fix-3999-3339-typo.patch
-Patch0017:     0017-v2v-remove-extra-nbdkit-bit-from-documentation-RHBZ-.patch
-Patch0018:     0018-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
-Patch0019:     0019-v2v-Allow-Windows-virtio-ISO-to-be-a-block-device-as.patch
-Patch0020:     0020-v2v-Set-DISKTYPE-2-in-RHV-and-VDSM-meta-files-RHBZ-1.patch
-Patch0021:     0021-v2v-rhv-upload-plugin-improve-wait-logic-after-final.patch
-Patch0022:     0022-v2v-o-rhv-upload-check-whether-the-cluster-exists.patch
-Patch0023:     0023-v2v-o-rhv-upload-split-vmcheck-out-of-precheck.patch
-Patch0024:     0024-v2v-o-rhv-upload-change-precheck-script-to-return-a-.patch
-Patch0025:     0025-v2v-o-rhv-upload-improve-lookup-of-specified-resourc.patch
-Patch0026:     0026-v2v-o-rhv-upload-tell-whether-a-SD-actually-exists.patch
-Patch0027:     0027-v2v-add-output-disk_copied-hook.patch
-Patch0028:     0028-v2v-o-rhv-upload-collect-disks-UUIDs-right-after-cop.patch
-Patch0029:     0029-v2v-o-rhv-upload-add-oo-rhv-disk-uuid-option.patch
-Patch0030:     0030-v2v-o-rhv-upload-make-oo-rhv-cafile-optional.patch
-Patch0031:     0031-v2v-Fix-default-graphics-driver-for-SUSE-guests.patch
-Patch0032:     0032-v2v-windows-Add-a-helper-function-for-installing-Pow.patch
-Patch0033:     0033-v2v-Copy-static-IP-address-information-over-for-Wind.patch
-Patch0034:     0034-New-API-luks_uuid.patch
-Patch0035:     0035-options-Fix-segfault-when-multiple-key-parameters-gi.patch
-Patch0036:     0036-options-Simplify-selector-parsing-for-key-options.patch
-Patch0037:     0037-options-Allow-multiple-key-parameters.patch
-Patch0038:     0038-options-rename-key.device-as-key.id.patch
-Patch0039:     0039-options-allow-a-UUID-as-identifier-for-key.patch
-Patch0040:     0040-docs-remove-paragraph-about-VMware-tools-on-Windows-.patch
-Patch0041:     0041-mlcustomize-Trim-whitespaces-from-commands-read-from.patch
-Patch0042:     0042-openstack-Increase-Cinder-volume-attach-timeout-to-5.patch
-Patch0043:     0043-v2v-o-rhv-upload-check-for-a-valid-image-transfer-ri.patch
-Patch0044:     0044-rhv-upload-Check-status-more-frequently.patch
-Patch0045:     0045-rhv-upload-Show-transfer-id-in-error-message.patch
-Patch0046:     0046-rhv-upload-Fix-waiting-for-transfer.patch
-Patch0047:     0047-v2v-Optimize-convert-for-images-with-small-holes.patch
-Patch0048:     0048-v2v-o-rhv-upload-Make-oo-rhv-cafile-optional-in-all-.patch
-Patch0049:     0049-docs-Fix-update-crypto-policies-command-RHBZ-1791257.patch
-Patch0050:     0050-add-versioned-directory-for-guest-agent-on-EL8.patch
-Patch0051:     0051-v2v-fix-path-to-source-when-copying-files-from-guest.patch
-Patch0052:     0052-v2v-windows-install-QEMU-Guest-Agent-MSI.patch
-Patch0053:     0053-windows-small-tweaks-of-qemu-ga-firstboot-script.patch
-Patch0054:     0054-windows-fix-detection-of-qemu-ga-installer-on-RHV.patch
-Patch0055:     0055-windows-delay-installation-of-qemu-ga-MSI.patch
-Patch0056:     0056-daemon-xattr-Refactor-code-which-splits-attr-names-f.patch
-Patch0057:     0057-daemon-Add-filter_list-utility-function.patch
-Patch0058:     0058-daemon-xattr-Filter-out-user.WofCompressedData-from-.patch
-Patch0059:     0059-mltools-add-run_in_guest_command-helper.patch
-Patch0060:     0060-customize-port-do_run-to-run_in_guest_command.patch
-Patch0061:     0061-sysprep-add-a-update_system_ca_store-side-effect.patch
-Patch0062:     0062-sysprep-ca-certificates-request-system-CA-store-upda.patch
-Patch0063:     0063-sysprep-add-IPA-offline-unenrollment-RHBZ-1789592.patch
-Patch0064:     0064-sysprep-add-Kerberos-keytab-file-removal.patch
-Patch0065:     0065-vCenter-fix-parsing-of-HTTP-status-string-RHBZ-18373.patch
-Patch0066:     0066-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0067:     0067-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0068:     0068-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0069:     0069-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0070:     0070-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0071:     0071-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0072:     0072-RHEL-8-Disable-alternate-Augeas-lenses.patch
-Patch0073:     0073-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0074:     0074-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0075:     0075-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0076:     0076-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0077:     0077-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0078:     0078-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0079:     0079-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0080:     0080-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0081:     0081-RHEL-8-use-platform-python.patch
-Patch0082:     0082-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
+Patch0001:     0001-daemon-lib-Replace-deprecated-security_context_t-wit.patch
+Patch0002:     0002-caml_named_value-returns-const-value-pointer-in-OCam.patch
+Patch0003:     0003-ocaml-Change-calls-to-caml_named_value-to-cope-with-.patch
+Patch0004:     0004-ocaml-Use-caml_alloc_initialized_string-instead-of-m.patch
+Patch0005:     0005-ocaml-Use-caml_alloc_initialized_string-instead-of-m.patch
+Patch0006:     0006-ocaml-Change-calls-to-caml_named_value-to-cope-with-.patch
+Patch0007:     0007-cat-Fix-GCC-10-warning.patch
+Patch0008:     0008-builder-Fix-const-correctness-for-OCaml-4.10.patch
+Patch0009:     0009-mlxml-Fix-pointed-target-signedness.patch
+Patch0010:     0010-common-mlpcre-add-offset-flag-for-PCRE.matches.patch
+Patch0011:     0011-v2v-add-Var_expander.patch
+Patch0012:     0012-v2v-add-o-json-output-mode.patch
+Patch0013:     0013-inspect-fix-icon-of-RHEL.patch
+Patch0014:     0014-v2v-warn-when-the-guest-has-direct-network-interface.patch
+Patch0015:     0015-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
+Patch0016:     0016-v2v-linux-do-not-uninstall-open-vm-tools-w-ubuntu-se.patch
+Patch0017:     0017-v2v-linux-canonicalize-module-path-for-arch-detectio.patch
+Patch0018:     0018-v2v-linux-improve-arch-detection-from-modules-RHBZ-1.patch
+Patch0019:     0019-Use-proper-label-for-nbdkit-sockets.patch
+Patch0020:     0020-v2v-start-reading-the-new-libvirt-firmware-autoselec.patch
+Patch0021:     0021-common-mltools-move-the-code-for-machine-readable-up.patch
+Patch0022:     0022-common-mltools-make-sure-machine-readable-output-is-.patch
+Patch0023:     0023-common-mltools-allow-fd-for-machine-readable-output.patch
+Patch0024:     0024-OCaml-tools-output-messages-into-JSON-for-machine-re.patch
+Patch0025:     0025-OCaml-tools-fix-3999-3339-typo.patch
+Patch0026:     0026-v2v-remove-extra-nbdkit-bit-from-documentation-RHBZ-.patch
+Patch0027:     0027-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
+Patch0028:     0028-v2v-Allow-Windows-virtio-ISO-to-be-a-block-device-as.patch
+Patch0029:     0029-v2v-Set-DISKTYPE-2-in-RHV-and-VDSM-meta-files-RHBZ-1.patch
+Patch0030:     0030-v2v-rhv-upload-plugin-improve-wait-logic-after-final.patch
+Patch0031:     0031-v2v-o-rhv-upload-check-whether-the-cluster-exists.patch
+Patch0032:     0032-v2v-o-rhv-upload-split-vmcheck-out-of-precheck.patch
+Patch0033:     0033-v2v-o-rhv-upload-change-precheck-script-to-return-a-.patch
+Patch0034:     0034-v2v-o-rhv-upload-improve-lookup-of-specified-resourc.patch
+Patch0035:     0035-v2v-o-rhv-upload-tell-whether-a-SD-actually-exists.patch
+Patch0036:     0036-v2v-add-output-disk_copied-hook.patch
+Patch0037:     0037-v2v-o-rhv-upload-collect-disks-UUIDs-right-after-cop.patch
+Patch0038:     0038-v2v-o-rhv-upload-add-oo-rhv-disk-uuid-option.patch
+Patch0039:     0039-v2v-o-rhv-upload-make-oo-rhv-cafile-optional.patch
+Patch0040:     0040-v2v-Fix-default-graphics-driver-for-SUSE-guests.patch
+Patch0041:     0041-v2v-windows-Add-a-helper-function-for-installing-Pow.patch
+Patch0042:     0042-v2v-Copy-static-IP-address-information-over-for-Wind.patch
+Patch0043:     0043-New-API-luks_uuid.patch
+Patch0044:     0044-options-Fix-segfault-when-multiple-key-parameters-gi.patch
+Patch0045:     0045-options-Simplify-selector-parsing-for-key-options.patch
+Patch0046:     0046-options-Allow-multiple-key-parameters.patch
+Patch0047:     0047-options-rename-key.device-as-key.id.patch
+Patch0048:     0048-options-allow-a-UUID-as-identifier-for-key.patch
+Patch0049:     0049-docs-remove-paragraph-about-VMware-tools-on-Windows-.patch
+Patch0050:     0050-mlcustomize-Trim-whitespaces-from-commands-read-from.patch
+Patch0051:     0051-openstack-Increase-Cinder-volume-attach-timeout-to-5.patch
+Patch0052:     0052-v2v-o-rhv-upload-check-for-a-valid-image-transfer-ri.patch
+Patch0053:     0053-rhv-upload-Check-status-more-frequently.patch
+Patch0054:     0054-rhv-upload-Show-transfer-id-in-error-message.patch
+Patch0055:     0055-rhv-upload-Fix-waiting-for-transfer.patch
+Patch0056:     0056-v2v-Optimize-convert-for-images-with-small-holes.patch
+Patch0057:     0057-v2v-o-rhv-upload-Make-oo-rhv-cafile-optional-in-all-.patch
+Patch0058:     0058-docs-Fix-update-crypto-policies-command-RHBZ-1791257.patch
+Patch0059:     0059-add-versioned-directory-for-guest-agent-on-EL8.patch
+Patch0060:     0060-v2v-fix-path-to-source-when-copying-files-from-guest.patch
+Patch0061:     0061-v2v-windows-install-QEMU-Guest-Agent-MSI.patch
+Patch0062:     0062-windows-small-tweaks-of-qemu-ga-firstboot-script.patch
+Patch0063:     0063-windows-fix-detection-of-qemu-ga-installer-on-RHV.patch
+Patch0064:     0064-windows-delay-installation-of-qemu-ga-MSI.patch
+Patch0065:     0065-daemon-xattr-Refactor-code-which-splits-attr-names-f.patch
+Patch0066:     0066-daemon-Add-filter_list-utility-function.patch
+Patch0067:     0067-daemon-xattr-Filter-out-user.WofCompressedData-from-.patch
+Patch0068:     0068-mltools-add-run_in_guest_command-helper.patch
+Patch0069:     0069-customize-port-do_run-to-run_in_guest_command.patch
+Patch0070:     0070-sysprep-add-a-update_system_ca_store-side-effect.patch
+Patch0071:     0071-sysprep-ca-certificates-request-system-CA-store-upda.patch
+Patch0072:     0072-sysprep-add-IPA-offline-unenrollment-RHBZ-1789592.patch
+Patch0073:     0073-sysprep-add-Kerberos-keytab-file-removal.patch
+Patch0074:     0074-vCenter-fix-parsing-of-HTTP-status-string-RHBZ-18373.patch
+Patch0075:     0075-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0076:     0076-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0077:     0077-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0078:     0078-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0079:     0079-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
+Patch0080:     0080-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
+Patch0081:     0081-RHEL-8-Disable-alternate-Augeas-lenses.patch
+Patch0082:     0082-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
+Patch0083:     0083-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0084:     0084-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
+Patch0085:     0085-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
+Patch0086:     0086-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
+Patch0087:     0087-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
+Patch0088:     0088-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
+Patch0089:     0089-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
+Patch0090:     0090-RHEL-8-use-platform-python.patch
+Patch0091:     0091-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
+Patch0092:     0092-lib-Increase-default-memsize-to-1280-RHBZ-1837765.patch
+Patch0093:     0093-tar-in-Add-workaround-because-tar-doesn-t-restore-ca.patch
+Patch0094:     0094-mlcustomize-Refactor-SELinux_relabel-code.patch
+Patch0095:     0095-mlcustomize-Fall-back-to-autorelabel-if-specfile-doe.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1266,6 +1279,15 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Tue Jan 05 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.40.2-27
+- selinux-relabel does not work if SELINUXTYPE != targeted
+- tar-in command does not allow restoring file capabilities
+  resolves: rhbz#1384241 rhbz#1828952
+
+* Mon Jan 04 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.40.2-26
+- insufficient default memsize to open anaconda default RHEL 8.2 luks device
+  resolves: rhbz#1837765
+
 * Mon Jul 20 2020 Pino Toscano <ptoscano@redhat.com> - 1:1.40.2-25
 - v2v: handle HTTP/2 replies from vCenter
   resolves: rhbz#1854380
