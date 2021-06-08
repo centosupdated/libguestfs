@@ -6,7 +6,7 @@ set -e
 # directory.  Use it like this:
 #   ./copy-patches.sh
 
-rhel_version=8.4.0
+rhel_version=8.5.0
 
 # Check we're in the right directory.
 if [ ! -f libguestfs.spec ]; then
