@@ -36,7 +36,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.40.2
-Release:       27%{?dist}
+Release:       28%{?dist}
 License:       LGPLv2+
 
 # Source and patches.
@@ -149,6 +149,7 @@ Patch0092:     0092-lib-Increase-default-memsize-to-1280-RHBZ-1837765.patch
 Patch0093:     0093-tar-in-Add-workaround-because-tar-doesn-t-restore-ca.patch
 Patch0094:     0094-mlcustomize-Refactor-SELinux_relabel-code.patch
 Patch0095:     0095-mlcustomize-Fall-back-to-autorelabel-if-specfile-doe.patch
+Patch0096:     0096-daemon-lvm-Use-lvcreate-yes-to-avoid-interactive-pro.patch
 
 # Use git for patch management.
 BuildRequires: git
@@ -1279,6 +1280,10 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Tue Apr 20 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.40.2-28
+- daemon: lvm: Use lvcreate --yes to avoid interactive prompts
+  resolves: rhbz#1933640
+
 * Tue Jan 05 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.40.2-27
 - selinux-relabel does not work if SELINUXTYPE != targeted
 - tar-in command does not allow restoring file capabilities
