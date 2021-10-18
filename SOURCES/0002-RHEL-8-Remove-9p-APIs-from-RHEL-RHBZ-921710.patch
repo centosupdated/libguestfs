@@ -1,22 +1,22 @@
-From 683153015b95a7b6d4979d48736c80e366986c72 Mon Sep 17 00:00:00 2001
+From 91b2a6e50211c58ea31a36351ec63c358f708bf9 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL 8: Remove 9p APIs from RHEL (RHBZ#921710).
 
 ---
  Makefile.am               |   2 +-
- daemon/9p.c               | 224 --------------------------------------
+ daemon/9p.c               | 182 --------------------------------------
  daemon/Makefile.am        |   1 -
  docs/C_SOURCE_FILES       |   1 -
- generator/actions_core.ml |  21 ----
+ generator/actions_core.ml |  21 -----
  generator/proc_nr.ml      |   2 -
  gobject/Makefile.inc      |   2 -
  po/POTFILES               |   2 -
- 8 files changed, 1 insertion(+), 254 deletions(-)
+ 8 files changed, 1 insertion(+), 212 deletions(-)
  delete mode 100644 daemon/9p.c
 
 diff --git a/Makefile.am b/Makefile.am
-index 0067d7b7b..e9351eadc 100644
+index 3df1b6a7a..36e44dfd5 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -78,7 +78,7 @@ SUBDIRS += tests/xfs
@@ -30,10 +30,10 @@ index 0067d7b7b..e9351eadc 100644
  SUBDIRS += tests/disk-labels
 diff --git a/daemon/9p.c b/daemon/9p.c
 deleted file mode 100644
-index 55644249d..000000000
+index 743a96abd..000000000
 --- a/daemon/9p.c
 +++ /dev/null
-@@ -1,224 +0,0 @@
+@@ -1,182 +0,0 @@
 -/* libguestfs - the guestfsd daemon
 - * Copyright (C) 2011 Red Hat Inc.
 - *
@@ -65,20 +65,31 @@ index 55644249d..000000000
 -#include <dirent.h>
 -#include <fcntl.h>
 -
+-#include "ignore-value.h"
+-
 -#include "daemon.h"
 -#include "actions.h"
 -
 -#define BUS_PATH "/sys/bus/virtio/drivers/9pnet_virtio"
 -
--static char *read_whole_file (const char *filename);
+-static void
+-modprobe_9pnet_virtio (void)
+-{
+-  /* Required with Linux 5.6 and maybe earlier kernels.  For unclear
+-   * reasons the module is not an automatic dependency of the 9p
+-   * module so doesn't get loaded automatically.
+-   */
+-  ignore_value (command (NULL, NULL, "modprobe", "9pnet_virtio", NULL));
+-}
 -
 -/* https://bugzilla.redhat.com/show_bug.cgi?id=714981#c1 */
 -char **
 -do_list_9p (void)
 -{
 -  CLEANUP_FREE_STRINGSBUF DECLARE_STRINGSBUF (r);
--
 -  DIR *dir;
+-
+-  modprobe_9pnet_virtio ();
 -
 -  dir = opendir (BUS_PATH);
 -  if (!dir) {
@@ -118,7 +129,7 @@ index 55644249d..000000000
 -       * the mount tag length to be unlimited (or up to 65536 bytes).
 -       * See: linux/include/linux/virtio_9p.h
 -       */
--      CLEANUP_FREE char *mount_tag = read_whole_file (mount_tag_path);
+-      CLEANUP_FREE char *mount_tag = read_whole_file (mount_tag_path, NULL);
 -      if (mount_tag == 0)
 -        continue;
 -
@@ -151,60 +162,6 @@ index 55644249d..000000000
 -    return NULL;
 -
 -  return take_stringsbuf (&r);
--}
--
--/* Read whole file into dynamically allocated array.  If there is an
-- * error, DON'T call reply_with_perror, just return NULL.  Returns a
-- * \0-terminated string.
-- */
--static char *
--read_whole_file (const char *filename)
--{
--  char *r = NULL;
--  size_t alloc = 0, size = 0;
--  int fd;
--
--  fd = open (filename, O_RDONLY|O_CLOEXEC);
--  if (fd == -1) {
--    perror (filename);
--    return NULL;
--  }
--
--  while (1) {
--    alloc += 256;
--    char *r2 = realloc (r, alloc);
--    if (r2 == NULL) {
--      perror ("realloc");
--      free (r);
--      close (fd);
--      return NULL;
--    }
--    r = r2;
--
--    /* The '- 1' in the size calculation ensures there is space below
--     * to add \0 to the end of the input.
--     */
--    ssize_t n = read (fd, r + size, alloc - size - 1);
--    if (n == -1) {
--      fprintf (stderr, "read: %s: %m\n", filename);
--      free (r);
--      close (fd);
--      return NULL;
--    }
--    if (n == 0)
--      break;
--    size += n;
--  }
--
--  if (close (fd) == -1) {
--    fprintf (stderr, "close: %s: %m\n", filename);
--    free (r);
--    return NULL;
--  }
--
--  r[size] = '\0';
--
--  return r;
 -}
 -
 -/* Takes optional arguments, consult optargs_bitmask. */
@@ -249,6 +206,7 @@ index 55644249d..000000000
 -    }
 -  }
 -
+-  modprobe_9pnet_virtio ();
 -  r = command (NULL, &err,
 -               "mount", "-o", opts, "-t", "9p", mount_tag, mp, NULL);
 -  if (r == -1) {
@@ -259,10 +217,10 @@ index 55644249d..000000000
 -  return 0;
 -}
 diff --git a/daemon/Makefile.am b/daemon/Makefile.am
-index 5d1c222db..a9b40be25 100644
+index 038be592c..df9dcc4ee 100644
 --- a/daemon/Makefile.am
 +++ b/daemon/Makefile.am
-@@ -76,7 +76,6 @@ guestfsd_SOURCES = \
+@@ -82,7 +82,6 @@ guestfsd_SOURCES = \
  	../common/protocol/guestfs_protocol.h \
  	../common/utils/cleanups.h \
  	../common/utils/guestfs-utils.h \
@@ -271,22 +229,22 @@ index 5d1c222db..a9b40be25 100644
  	actions.h \
  	available.c \
 diff --git a/docs/C_SOURCE_FILES b/docs/C_SOURCE_FILES
-index 7f1c60b30..f45e7124d 100644
+index cd5bd2924..831b7e25a 100644
 --- a/docs/C_SOURCE_FILES
 +++ b/docs/C_SOURCE_FILES
-@@ -71,7 +71,6 @@ common/windows/windows.h
+@@ -63,7 +63,6 @@ common/windows/windows.c
+ common/windows/windows.h
  customize/crypt-c.c
- customize/dummy.c
  customize/perl_edit-c.c
 -daemon/9p.c
  daemon/acl.c
  daemon/actions.h
  daemon/augeas.c
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index deda483a9..f466600df 100644
+index 806565b19..37476c93e 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
-@@ -6167,27 +6167,6 @@ This returns true iff the device exists and contains all zero bytes.
+@@ -6157,27 +6157,6 @@ This returns true iff the device exists and contains all zero bytes.
  
  Note that for large devices this can take a long time to run." };
  
@@ -315,7 +273,7 @@ index deda483a9..f466600df 100644
      name = "list_dm_devices"; added = (1, 11, 15);
      style = RStringList (RDevice, "devices"), [], [];
 diff --git a/generator/proc_nr.ml b/generator/proc_nr.ml
-index 11a557076..1ef5ba0b7 100644
+index 30e42864f..57976be36 100644
 --- a/generator/proc_nr.ml
 +++ b/generator/proc_nr.ml
 @@ -295,8 +295,6 @@ let proc_nr = [
@@ -328,10 +286,10 @@ index 11a557076..1ef5ba0b7 100644
  288, "ntfsresize";
  289, "btrfs_filesystem_resize";
 diff --git a/gobject/Makefile.inc b/gobject/Makefile.inc
-index 067f861a9..7afe83c59 100644
+index 650f8ddac..c4e735967 100644
 --- a/gobject/Makefile.inc
 +++ b/gobject/Makefile.inc
-@@ -93,7 +93,6 @@ guestfs_gobject_headers= \
+@@ -94,7 +94,6 @@ guestfs_gobject_headers= \
    include/guestfs-gobject/optargs-mksquashfs.h \
    include/guestfs-gobject/optargs-mkswap.h \
    include/guestfs-gobject/optargs-mktemp.h \
@@ -339,7 +297,7 @@ index 067f861a9..7afe83c59 100644
    include/guestfs-gobject/optargs-mount_local.h \
    include/guestfs-gobject/optargs-ntfsclone_out.h \
    include/guestfs-gobject/optargs-ntfsfix.h \
-@@ -186,7 +185,6 @@ guestfs_gobject_sources= \
+@@ -188,7 +187,6 @@ guestfs_gobject_sources= \
    src/optargs-mksquashfs.c \
    src/optargs-mkswap.c \
    src/optargs-mktemp.c \
@@ -348,18 +306,18 @@ index 067f861a9..7afe83c59 100644
    src/optargs-ntfsclone_out.c \
    src/optargs-ntfsfix.c \
 diff --git a/po/POTFILES b/po/POTFILES
-index 79f4b8c56..b99333d0d 100644
+index 69ea7134a..0782e8ceb 100644
 --- a/po/POTFILES
 +++ b/po/POTFILES
-@@ -58,7 +58,6 @@ customize/crypt-c.c
- customize/dummy.c
+@@ -47,7 +47,6 @@ common/visit/visit.c
+ common/windows/windows.c
+ customize/crypt-c.c
  customize/perl_edit-c.c
- customize/test-password.pl
 -daemon/9p.c
  daemon/acl.c
  daemon/augeas.c
  daemon/available.c
-@@ -291,7 +290,6 @@ gobject/src/optargs-mkfs_btrfs.c
+@@ -277,7 +276,6 @@ gobject/src/optargs-mkfs_btrfs.c
  gobject/src/optargs-mksquashfs.c
  gobject/src/optargs-mkswap.c
  gobject/src/optargs-mktemp.c

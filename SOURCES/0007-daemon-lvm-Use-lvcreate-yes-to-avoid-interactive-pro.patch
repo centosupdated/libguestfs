@@ -1,4 +1,4 @@
-From 4e87c9e46f9a82f4b1c65a34602a939dcaa125eb Mon Sep 17 00:00:00 2001
+From 22416a2329ec531b9608c21b11ff3d53275fe7a0 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 22 Feb 2021 10:18:45 +0000
 Subject: [PATCH] daemon: lvm: Use lvcreate --yes to avoid interactive prompts.
@@ -6,6 +6,7 @@ Subject: [PATCH] daemon: lvm: Use lvcreate --yes to avoid interactive prompts.
 See https://bugzilla.redhat.com/show_bug.cgi?id=1930996#c1
 
 Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=1930996
+(cherry picked from commit 21cd97732c4973db835b8b6540c8ad582ebd2bda)
 ---
  daemon/lvm.c                     |  2 +-
  tests/regressions/Makefile.am    |  2 ++
@@ -14,7 +15,7 @@ Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=1930996
  create mode 100755 tests/regressions/rhbz1930996.sh
 
 diff --git a/daemon/lvm.c b/daemon/lvm.c
-index fa815e5c1..2911c1279 100644
+index 841dc4b6b..72c59c3a1 100644
 --- a/daemon/lvm.c
 +++ b/daemon/lvm.c
 @@ -219,7 +219,7 @@ do_lvcreate (const char *logvol, const char *volgroup, int mbytes)
@@ -27,10 +28,10 @@ index fa815e5c1..2911c1279 100644
    if (r == -1) {
      reply_with_error ("%s", err);
 diff --git a/tests/regressions/Makefile.am b/tests/regressions/Makefile.am
-index fbd5c0ed7..7007bf167 100644
+index ecb0d68a7..c1e0ee8a9 100644
 --- a/tests/regressions/Makefile.am
 +++ b/tests/regressions/Makefile.am
-@@ -51,6 +51,7 @@ EXTRA_DIST = \
+@@ -49,6 +49,7 @@ EXTRA_DIST = \
  	rhbz1370424.sh \
  	rhbz1370424.xml \
  	rhbz1477623.sh \
@@ -38,7 +39,7 @@ index fbd5c0ed7..7007bf167 100644
  	test-noexec-stack.pl
  
  TESTS = \
-@@ -82,6 +83,7 @@ TESTS = \
+@@ -79,6 +80,7 @@ TESTS = \
  	rhbz1285847.sh \
  	rhbz1370424.sh \
  	rhbz1477623.sh \
