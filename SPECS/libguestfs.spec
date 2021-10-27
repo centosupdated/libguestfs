@@ -32,7 +32,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.44.0
-Release:       3%{?dist}
+Release:       4%{?dist}
 License:       LGPLv2+
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
@@ -45,7 +45,7 @@ Source1:       http://libguestfs.org/download/%{source_directory}/%{name}-%{vers
 %endif
 
 # RHEL 8 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-av-8.4.0
+# https://github.com/libguestfs/libguestfs/tree/rhel-8.6.0
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
@@ -58,6 +58,14 @@ Patch0005:     0005-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
 Patch0006:     0006-build-Avoid-warnings-about-unknown-pragmas.patch
 Patch0007:     0007-daemon-lvm-Use-lvcreate-yes-to-avoid-interactive-pro.patch
 Patch0008:     0008-inspection-More-reliable-detection-of-Linux-split-us.patch
+Patch0009:     0009-lib-Autodetect-backing-format-for-qemu-img-create-b.patch
+Patch0010:     0010-daemon-chroot-Fix-long-standing-possible-deadlock.patch
+Patch0011:     0011-inspection-Fix-inspection-of-recent-RPM-guests-using.patch
+Patch0012:     0012-inspection-Return-RPM-epoch.patch
+Patch0013:     0013-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
+Patch0014:     0014-po-POTFILES-Fix-list-of-files-for-translation.patch
+Patch0015:     0015-m4-guestfs-find-db-tool.m4-Remove-unused-file.patch
+Patch0016:     0016-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
 
 # Replacement README file.
 Source4:       README-replacement.in
@@ -79,6 +87,9 @@ Source8:       copy-patches.sh
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
 %endif
+
+# Used to apply the patches.
+BuildRequires: git
 
 # Basic build requirements for the library and virt tools.
 BuildRequires: gcc, gcc-c++
@@ -118,6 +129,8 @@ BuildRequires: icoutils
 BuildRequires: libvirt-daemon-kvm >= 5.3.0
 BuildRequires: libacl-devel
 BuildRequires: libcap-devel
+# https://bugzilla.redhat.com/show_bug.cgi?id=1836094
+BuildRequires: rpm-devel >= 4.14.3-18.el8
 BuildRequires: jansson-devel
 BuildRequires: systemd-devel
 BuildRequires: bash-completion
@@ -273,8 +286,13 @@ BuildRequires: zfs-fuse
 %endif
 %endif
 
-# For building the appliance.
-Requires:      supermin >= 5.1.18
+# Main package requires the appliance.  This allows the appliance to
+# be replaced if there exists a package called
+# "libguestfs-noappliance".  This package is not provided anywhere,
+# you have to provide the dependency or make the package yourself.  If
+# you do then libguestfs won't install the appliance and you are free
+# to replace it with (eg) a fixed appliance.
+Requires:      (%{name}-appliance = %{epoch}:%{version}-%{release} or %{name}-noappliance)
 
 # The daemon dependencies are not included automatically, because it
 # is buried inside the appliance, so list them here.
@@ -283,6 +301,8 @@ Requires:      libacl%{?_isa}
 Requires:      libcap%{?_isa}
 Requires:      hivex%{?_isa} >= 1.3.10-5.8.el7
 Requires:      pcre%{?_isa}
+# https://bugzilla.redhat.com/show_bug.cgi?id=1836094
+Requires:      rpm-libs%{?_isa} >= 4.14.3-18.el8
 Requires:      libselinux%{?_isa}
 Requires:      systemd-libs%{?_isa}
 Requires:      yajl%{?_isa}
@@ -366,6 +386,15 @@ Language bindings:
          perl-Sys-Guestfs  Perl bindings
        python3-libguestfs  Python 3 bindings
           ruby-libguestfs  Ruby bindings
+
+
+%package appliance
+Summary:       Appliance for %{name}
+Requires:      supermin >= 5.1.18
+
+
+%description appliance
+%{name}-appliance provides the appliance used by libguestfs.
 
 
 %package devel
@@ -741,8 +770,7 @@ for %{name}.
 tmphome="$(mktemp -d)"
 gpgv2 --homedir "$tmphome" --keyring %{SOURCE7} %{SOURCE1} %{SOURCE0}
 %endif
-%setup -q
-%autopatch -p1
+%autosetup -p1 -S git
 
 %if 0%{patches_touch_autotools}
 autoreconf -i
@@ -921,8 +949,6 @@ rm ocaml/html/.gitignore
 %files -f %{name}.lang
 %doc COPYING README
 %{_bindir}/libguestfs-test-tool
-%{_libdir}/guestfs/
-%exclude %{_libdir}/guestfs/supermin.d/zz-packages-*
 %{_libdir}/libguestfs.so.*
 %{_mandir}/man1/guestfs-faq.1*
 %{_mandir}/man1/guestfs-performance.1*
@@ -931,6 +957,11 @@ rm ocaml/html/.gitignore
 %{_mandir}/man1/guestfs-release-notes-historical.1*
 %{_mandir}/man1/guestfs-security.1*
 %{_mandir}/man1/libguestfs-test-tool.1*
+
+
+%files appliance
+%{_libdir}/guestfs/
+%exclude %{_libdir}/guestfs/supermin.d/zz-packages-*
 
 
 %files devel
@@ -1148,6 +1179,12 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Thu Oct 14 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-4
+- Autodetect backing format for qemu-img create -b
+- Move appliance to separate subpackage
+- Read rpm database through librpm
+  resolves: rhbz#2013916, rhbz#1989520, rhbz#1836094
+
 * Thu Sep 2 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.44.0-3.el8
 - Resolves: bz#2000225
   (Rebase virt:rhel module:stream based on AV-8.6)
