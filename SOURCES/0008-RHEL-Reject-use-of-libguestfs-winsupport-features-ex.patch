@@ -1,4 +1,4 @@
-From 0315e1f00e229c990226203a3e04af1820f688c2 Mon Sep 17 00:00:00 2001
+From 36b483bb8150a09c7fa6aecb25bf5524fe2e7b93 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 7 Jul 2015 09:28:03 -0400
 Subject: [PATCH] RHEL: Reject use of libguestfs-winsupport features except for

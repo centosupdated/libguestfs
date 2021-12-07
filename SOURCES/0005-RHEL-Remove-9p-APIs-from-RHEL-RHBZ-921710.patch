@@ -1,4 +1,4 @@
-From 3b7d5e86beb84d0a0fefe34d442dc3becdbf1fd5 Mon Sep 17 00:00:00 2001
+From dfd61ba102e4de9e7fb00106e0e73aa2cc4e11fd Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL: Remove 9p APIs from RHEL (RHBZ#921710).
@@ -204,7 +204,7 @@ index 743a96abd..000000000
 -  return 0;
 -}
 diff --git a/daemon/Makefile.am b/daemon/Makefile.am
-index 6f13bd43c..cc4dbcd85 100644
+index 7322bfa5d..872eaa8bc 100644
 --- a/daemon/Makefile.am
 +++ b/daemon/Makefile.am
 @@ -84,7 +84,6 @@ guestfsd_SOURCES = \
@@ -228,7 +228,7 @@ index 6a97d8b0e..896314e7e 100644
  daemon/actions.h
  daemon/augeas.c
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index bb602ee02..db8156c51 100644
+index 5933282dc..c6ffa2f6a 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
 @@ -6157,27 +6157,6 @@ This returns true iff the device exists and contains all zero bytes.

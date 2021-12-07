@@ -45,7 +45,7 @@
 %endif
 
 # The source directory.
-%global source_directory 1.45-development
+%global source_directory 1.46-stable
 
 # Filter perl provides.
 %{?perl_default_filter}
@@ -56,8 +56,8 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.45.6
-Release:       12%{?dist}
+Version:       1.46.0
+Release:       5%{?dist}
 License:       LGPLv2+
 
 # Build only for architectures that have a kernel
@@ -95,19 +95,17 @@ Source8:       copy-patches.sh
 # https://github.com/libguestfs/libguestfs/commits/rhel-9.0.0
 
 # Patches.
-Patch0001:     0001-build-Don-t-use-non-POSIX-tests.patch
-Patch0002:     0002-python-Don-t-leak-fields-when-creating-Python-struct.patch
-Patch0003:     0003-appliance-Add-IBM850-iconv-converter-for-syslinux.patch
-
-# Downstream (RHEL-only) patches.
-%if 0%{?rhel}
+Patch0001:     0001-Go-bindings-fix-C-array-of-strings-char-allocation.patch
+Patch0002:     0002-daemon-inspect_fs_unix-recognize-modern-Pardus-GNU-L.patch
+Patch0003:     0003-m4-guestfs-ocaml.m4-Fix-deprecated-warning-format.patch
 Patch0004:     0004-RHEL-Remove-libguestfs-live-RHBZ-798980.patch
 Patch0005:     0005-RHEL-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
 Patch0006:     0006-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ.patch
 Patch0007:     0007-RHEL-Remove-User-Mode-Linux-RHBZ-1144197.patch
 Patch0008:     0008-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
 Patch0009:     0009-RHEL-Create-etc-crypto-policies-back-ends-opensslcnf.patch
-%endif
+Patch0010:     0010-daemon-inspection-Add-support-for-Kylin-RHBZ-1995391.patch
+Patch0011:     0011-xfs-Document-lazy-counters-setting-cannot-be-changed.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -357,7 +355,7 @@ Suggests:      qemu-block-ssh
 Recommends:    libvirt-daemon-config-network
 Requires:      libvirt-daemon-driver-qemu >= 7.1.0
 Requires:      libvirt-daemon-driver-secret
-Recommends:    libvirt-daemon-driver-storage-core
+Requires:      libvirt-daemon-driver-storage-core
 Requires:      selinux-policy >= 3.11.1-63
 
 %ifarch aarch64
@@ -780,6 +778,7 @@ fi
 %endif
   PYTHON=%{__python3} \
   --with-default-backend=libvirt \
+  --enable-appliance-format-auto \
 %if !0%{?rhel}
   --with-extra="fedora=%{fedora},release=%{release},libvirt" \
 %else
@@ -965,7 +964,7 @@ rm ocaml/html/.gitignore
 
 
 %files devel
-%doc AUTHORS BUGS HACKING TODO README
+%doc AUTHORS HACKING TODO README
 %doc examples/*.c
 %{_libdir}/libguestfs.so
 %{_sbindir}/libguestfs-make-fixed-appliance
@@ -1146,6 +1145,28 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Tue Nov 23 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-5
+- Add --enable-appliance-format-auto
+- Add support for Kylin
+- Document lazy-counters setting cannot be changed in XFS version 5
+  resolves: rhbz#2025944, rhbz#1995391, rhbz#2024022
+
+* Fri Oct 29 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-4
+- Require libvirt-daemon-driver-storage-core
+  resolves: rhbz#2018358
+
+* Fri Oct 08 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-1
+- Rebase to new stable branch version 1.46.0
+  resolves: rhbz#2011711
+
+* Tue Sep 14 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.45.6-14
+- Specify backing format for qemu 6.1
+  resolves: rhbz#1999419
+
+* Mon Sep 13 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.45.6-13
+- Remove use of sga
+  resolves: rhbz#2002325
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:1.45.6-12
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688

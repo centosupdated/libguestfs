@@ -1,4 +1,4 @@
-From 75d88b5fd89655b8c3ac2a385a5ac2f8dea560e5 Mon Sep 17 00:00:00 2001
+From 94995cf9710042557dd5ca86695be13b5ffa50d4 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 29 Jun 2021 15:29:11 +0100
 Subject: [PATCH] RHEL: Create /etc/crypto-policies/back-ends/opensslcnf.config
@@ -9,10 +9,10 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1977214#c13
  1 file changed, 8 insertions(+)
 
 diff --git a/appliance/init b/appliance/init
-index b1c4d09ea..be46f9648 100755
+index 7076821d2..fe6497b4d 100755
 --- a/appliance/init
 +++ b/appliance/init
-@@ -70,6 +70,14 @@ if ! test -e /etc/mtab; then
+@@ -76,6 +76,14 @@ if ! test -e /etc/mtab; then
    ln -s /proc/mounts /etc/mtab
  fi
  
@@ -24,9 +24,9 @@ index b1c4d09ea..be46f9648 100755
 +  ln -s /usr/share/crypto-policies/DEFAULT/opensslcnf.txt /etc/crypto-policies/back-ends/opensslcnf.config
 +fi
 +
- # devtmpfs is required since udev 176
- mount -t devtmpfs /dev /dev
- mkdir -p /dev/pts
+ # Static nodes must happen before udev is started.
+ 
+ # Set up kmod static-nodes (RHBZ#1011907).
 -- 
 2.31.1
 
