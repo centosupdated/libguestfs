@@ -1,4 +1,4 @@
-From dfd61ba102e4de9e7fb00106e0e73aa2cc4e11fd Mon Sep 17 00:00:00 2001
+From 8d426264789f4b2ab5557087a39973e6fbc20983 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Thu, 18 Jul 2013 18:31:53 +0100
 Subject: [PATCH] RHEL: Remove 9p APIs from RHEL (RHBZ#921710).
@@ -17,7 +17,7 @@ Subject: [PATCH] RHEL: Remove 9p APIs from RHEL (RHBZ#921710).
 
 diff --git a/daemon/9p.c b/daemon/9p.c
 deleted file mode 100644
-index 743a96abd..000000000
+index 9a3a5cfdf..000000000
 --- a/daemon/9p.c
 +++ /dev/null
 @@ -1,182 +0,0 @@
@@ -129,14 +129,14 @@ index 743a96abd..000000000
 -
 -  /* Check readdir didn't fail */
 -  if (errno != 0) {
--    reply_with_perror ("readdir: /sys/block");
+-    reply_with_perror ("readdir: " BUS_PATH);
 -    closedir (dir);
 -    return NULL;
 -  }
 -
 -  /* Close the directory handle */
 -  if (closedir (dir) == -1) {
--    reply_with_perror ("closedir: /sys/block");
+-    reply_with_perror ("closedir: " BUS_PATH);
 -    return NULL;
 -  }
 -
@@ -228,7 +228,7 @@ index 6a97d8b0e..896314e7e 100644
  daemon/actions.h
  daemon/augeas.c
 diff --git a/generator/actions_core.ml b/generator/actions_core.ml
-index 5933282dc..c6ffa2f6a 100644
+index 226fb860a..05320fcd3 100644
 --- a/generator/actions_core.ml
 +++ b/generator/actions_core.ml
 @@ -6157,27 +6157,6 @@ This returns true iff the device exists and contains all zero bytes.
@@ -325,5 +325,5 @@ index 919e2f248..e3613fec4 100644
  
  SLOW_TESTS += bigdirs/test-big-dirs.pl
 -- 
-2.31.1
+2.19.1.3.g30247aa5d201
 

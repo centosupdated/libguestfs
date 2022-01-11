@@ -1,4 +1,4 @@
-From ab80c515bfd527e1609d4e5ffd7c6b18d5a202dc Mon Sep 17 00:00:00 2001
+From 3db4dd1804b72575789a67f22a86d6085a141310 Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Wed, 13 Oct 2021 18:30:23 +0200
 Subject: [PATCH] daemon: inspection: Add support for Kylin (RHBZ#1995391).
@@ -96,5 +96,5 @@ index 690afd460..0c6d39b43 100644
  
  Linux Mint.
 -- 
-2.31.1
+2.19.1.3.g30247aa5d201
 

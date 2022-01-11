@@ -56,8 +56,8 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.46.0
-Release:       5%{?dist}
+Version:       1.46.1
+Release:       2%{?dist}
 License:       LGPLv2+
 
 # Build only for architectures that have a kernel
@@ -95,17 +95,18 @@ Source8:       copy-patches.sh
 # https://github.com/libguestfs/libguestfs/commits/rhel-9.0.0
 
 # Patches.
-Patch0001:     0001-Go-bindings-fix-C-array-of-strings-char-allocation.patch
-Patch0002:     0002-daemon-inspect_fs_unix-recognize-modern-Pardus-GNU-L.patch
-Patch0003:     0003-m4-guestfs-ocaml.m4-Fix-deprecated-warning-format.patch
-Patch0004:     0004-RHEL-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0005:     0005-RHEL-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0006:     0006-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ.patch
-Patch0007:     0007-RHEL-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0008:     0008-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
-Patch0009:     0009-RHEL-Create-etc-crypto-policies-back-ends-opensslcnf.patch
-Patch0010:     0010-daemon-inspection-Add-support-for-Kylin-RHBZ-1995391.patch
-Patch0011:     0011-xfs-Document-lazy-counters-setting-cannot-be-changed.patch
+Patch0001:     0001-daemon-inspect_fs_unix-recognize-modern-Pardus-GNU-Linux-releases.patch
+Patch0002:     0002-daemon-inspection-Add-support-for-Kylin-RHBZ-1995391.patch
+Patch0003:     0003-Add-detection-support-for-Rocky-Linux-CentOS-RHEL-like.patch
+Patch0004:     0004-launch-libvirt-place-our-virtio-net-pci-device-in-slot-0x1e.patch
+Patch0005:     0005-lib-extract-NETWORK_ADDRESS-and-NETWORK_PREFIX-as-macros.patch
+Patch0006:     0006-launch-libvirt-add-virtio-net-via-the-standard-interface-element.patch
+Patch0007:     0007-RHEL-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0008:     0008-RHEL-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0009:     0009-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ-962113.patch
+Patch0010:     0010-RHEL-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0011:     0011-RHEL-Reject-use-of-libguestfs-winsupport-features-except-for-virt-tools-RHBZ-1240276.patch
+Patch0012:     0012-RHEL-Create-etc-crypto-policies-back-ends-opensslcnf.config.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -1145,19 +1146,23 @@ rm ocaml/html/.gitignore
 
 
 %changelog
-* Tue Nov 23 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-5
+* Thu Dec 23 2021 Laszlo Ersek <lersek@redhat.com> - 1:1.46.1-2
+- Add detection support for Rocky Linux
+  resolves: rhbz#2030709
+- Resolve conflict between manual and libvirt-assigned PCI addresses
+  resolves: rhbz#2034160
+
+* Thu Dec 09 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.1-1
+- Rebase to new stable branch version 1.46.1
+  resolves: rhbz#2011711
 - Add --enable-appliance-format-auto
 - Add support for Kylin
 - Document lazy-counters setting cannot be changed in XFS version 5
   resolves: rhbz#2025944, rhbz#1995391, rhbz#2024022
-
-* Fri Oct 29 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-4
 - Require libvirt-daemon-driver-storage-core
   resolves: rhbz#2018358
-
-* Fri Oct 08 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.0-1
-- Rebase to new stable branch version 1.46.0
-  resolves: rhbz#2011711
+- Fix usage of strerror_r which caused corrupted error messages
+  resolves: rhbz#2030396
 
 * Tue Sep 14 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.45.6-14
 - Specify backing format for qemu 6.1
