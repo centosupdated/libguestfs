@@ -1060,5 +1060,5 @@ index bf1f83c9d..f90bda04e 100644
  AC_PATH_PROGS([PBMTEXT],[pbmtext],[no])
  AC_PATH_PROGS([PNMTOPNG],[pnmtopng],[no])
 -- 
-2.18.4
+2.31.1
 

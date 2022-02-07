@@ -45,5 +45,5 @@ index 44a7df25f..75a4d3a28 100644
      if (STREQ (optargs->preallocation, "off") ||
          STREQ (optargs->preallocation, "sparse"))
 -- 
-2.18.4
+2.31.1
 

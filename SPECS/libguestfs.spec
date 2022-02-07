@@ -32,7 +32,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.44.0
-Release:       4%{?dist}
+Release:       5%{?dist}
 License:       LGPLv2+
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
@@ -66,6 +66,9 @@ Patch0013:     0013-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
 Patch0014:     0014-po-POTFILES-Fix-list-of-files-for-translation.patch
 Patch0015:     0015-m4-guestfs-find-db-tool.m4-Remove-unused-file.patch
 Patch0016:     0016-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
+Patch0017:     0017-launch-libvirt-place-our-virtio-net-pci-device-in-sl.patch
+Patch0018:     0018-lib-extract-NETWORK_ADDRESS-and-NETWORK_PREFIX-as-ma.patch
+Patch0019:     0019-launch-libvirt-add-virtio-net-via-the-standard-inter.patch
 
 # Replacement README file.
 Source4:       README-replacement.in
@@ -1179,6 +1182,10 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Fri Dec 24 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-5
+- Fix libguestfs failure with qemu 6.2, libvirt 7.10
+  resolves: rhbz#2035177
+
 * Thu Oct 14 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-4
 - Autodetect backing format for qemu-img create -b
 - Move appliance to separate subpackage
