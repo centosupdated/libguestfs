@@ -12,22 +12,18 @@
 # (none)
 %global test_arches aarch64 %{power64} s390x x86_64
 
-# Architectures where virt-v2v is shipped.
-#
-# not on aarch64 because it is not useful there
-# not on %%{power64} because of RHBZ#1287826
-# not on s390x because it is not useful there
-%global v2v_arches x86_64
-
-# Architectures where the benchmarking tools are shipped.
-%global benchmark_arches aarch64 x86_64
-
 # Trim older changelog entries.
 # https://lists.fedoraproject.org/pipermail/devel/2013-April/thread.html#181627
 %global _changelog_trimtime %(date +%s -d "2 years ago")
 
-# Verify tarball signature with GPGv2 (only possible for stable branches).
+# Verify tarball signature with GPGv2.
 %global verify_tarball_signature 1
+
+# If there are patches which touch autotools files, set this to 1.
+%global patches_touch_autotools 1
+
+# The source directory.
+%global source_directory 1.44-stable
 
 # Filter perl provides.
 %{?perl_default_filter}
@@ -35,129 +31,46 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.40.2
-Release:       28%{?dist}
+Version:       1.44.0
+Release:       5%{?dist}
 License:       LGPLv2+
-
-# Source and patches.
-URL:           http://libguestfs.org/
-Source0:       http://libguestfs.org/download/1.40-stable/%{name}-%{version}.tar.gz
-%if 0%{verify_tarball_signature}
-Source1:       http://libguestfs.org/download/1.40-stable/%{name}-%{version}.tar.gz.sig
-%endif
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
 
+# Source and patches.
+URL:           http://libguestfs.org/
+Source0:       http://libguestfs.org/download/%{source_directory}/%{name}-%{version}.tar.gz
+%if 0%{verify_tarball_signature}
+Source1:       http://libguestfs.org/download/%{source_directory}/%{name}-%{version}.tar.gz.sig
+%endif
+
 # RHEL 8 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-8.3.0
+# https://github.com/libguestfs/libguestfs/tree/rhel-8.6.0
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
 # Patches.
-Patch0001:     0001-daemon-lib-Replace-deprecated-security_context_t-wit.patch
-Patch0002:     0002-caml_named_value-returns-const-value-pointer-in-OCam.patch
-Patch0003:     0003-ocaml-Change-calls-to-caml_named_value-to-cope-with-.patch
-Patch0004:     0004-ocaml-Use-caml_alloc_initialized_string-instead-of-m.patch
-Patch0005:     0005-ocaml-Use-caml_alloc_initialized_string-instead-of-m.patch
-Patch0006:     0006-ocaml-Change-calls-to-caml_named_value-to-cope-with-.patch
-Patch0007:     0007-cat-Fix-GCC-10-warning.patch
-Patch0008:     0008-builder-Fix-const-correctness-for-OCaml-4.10.patch
-Patch0009:     0009-mlxml-Fix-pointed-target-signedness.patch
-Patch0010:     0010-common-mlpcre-add-offset-flag-for-PCRE.matches.patch
-Patch0011:     0011-v2v-add-Var_expander.patch
-Patch0012:     0012-v2v-add-o-json-output-mode.patch
-Patch0013:     0013-inspect-fix-icon-of-RHEL.patch
-Patch0014:     0014-v2v-warn-when-the-guest-has-direct-network-interface.patch
-Patch0015:     0015-v2v-update-documentation-on-nbdkit-RHBZ-1605242.patch
-Patch0016:     0016-v2v-linux-do-not-uninstall-open-vm-tools-w-ubuntu-se.patch
-Patch0017:     0017-v2v-linux-canonicalize-module-path-for-arch-detectio.patch
-Patch0018:     0018-v2v-linux-improve-arch-detection-from-modules-RHBZ-1.patch
-Patch0019:     0019-Use-proper-label-for-nbdkit-sockets.patch
-Patch0020:     0020-v2v-start-reading-the-new-libvirt-firmware-autoselec.patch
-Patch0021:     0021-common-mltools-move-the-code-for-machine-readable-up.patch
-Patch0022:     0022-common-mltools-make-sure-machine-readable-output-is-.patch
-Patch0023:     0023-common-mltools-allow-fd-for-machine-readable-output.patch
-Patch0024:     0024-OCaml-tools-output-messages-into-JSON-for-machine-re.patch
-Patch0025:     0025-OCaml-tools-fix-3999-3339-typo.patch
-Patch0026:     0026-v2v-remove-extra-nbdkit-bit-from-documentation-RHBZ-.patch
-Patch0027:     0027-v2v-i-vmx-Use-scp-T-option-if-available-to-unbreak-s.patch
-Patch0028:     0028-v2v-Allow-Windows-virtio-ISO-to-be-a-block-device-as.patch
-Patch0029:     0029-v2v-Set-DISKTYPE-2-in-RHV-and-VDSM-meta-files-RHBZ-1.patch
-Patch0030:     0030-v2v-rhv-upload-plugin-improve-wait-logic-after-final.patch
-Patch0031:     0031-v2v-o-rhv-upload-check-whether-the-cluster-exists.patch
-Patch0032:     0032-v2v-o-rhv-upload-split-vmcheck-out-of-precheck.patch
-Patch0033:     0033-v2v-o-rhv-upload-change-precheck-script-to-return-a-.patch
-Patch0034:     0034-v2v-o-rhv-upload-improve-lookup-of-specified-resourc.patch
-Patch0035:     0035-v2v-o-rhv-upload-tell-whether-a-SD-actually-exists.patch
-Patch0036:     0036-v2v-add-output-disk_copied-hook.patch
-Patch0037:     0037-v2v-o-rhv-upload-collect-disks-UUIDs-right-after-cop.patch
-Patch0038:     0038-v2v-o-rhv-upload-add-oo-rhv-disk-uuid-option.patch
-Patch0039:     0039-v2v-o-rhv-upload-make-oo-rhv-cafile-optional.patch
-Patch0040:     0040-v2v-Fix-default-graphics-driver-for-SUSE-guests.patch
-Patch0041:     0041-v2v-windows-Add-a-helper-function-for-installing-Pow.patch
-Patch0042:     0042-v2v-Copy-static-IP-address-information-over-for-Wind.patch
-Patch0043:     0043-New-API-luks_uuid.patch
-Patch0044:     0044-options-Fix-segfault-when-multiple-key-parameters-gi.patch
-Patch0045:     0045-options-Simplify-selector-parsing-for-key-options.patch
-Patch0046:     0046-options-Allow-multiple-key-parameters.patch
-Patch0047:     0047-options-rename-key.device-as-key.id.patch
-Patch0048:     0048-options-allow-a-UUID-as-identifier-for-key.patch
-Patch0049:     0049-docs-remove-paragraph-about-VMware-tools-on-Windows-.patch
-Patch0050:     0050-mlcustomize-Trim-whitespaces-from-commands-read-from.patch
-Patch0051:     0051-openstack-Increase-Cinder-volume-attach-timeout-to-5.patch
-Patch0052:     0052-v2v-o-rhv-upload-check-for-a-valid-image-transfer-ri.patch
-Patch0053:     0053-rhv-upload-Check-status-more-frequently.patch
-Patch0054:     0054-rhv-upload-Show-transfer-id-in-error-message.patch
-Patch0055:     0055-rhv-upload-Fix-waiting-for-transfer.patch
-Patch0056:     0056-v2v-Optimize-convert-for-images-with-small-holes.patch
-Patch0057:     0057-v2v-o-rhv-upload-Make-oo-rhv-cafile-optional-in-all-.patch
-Patch0058:     0058-docs-Fix-update-crypto-policies-command-RHBZ-1791257.patch
-Patch0059:     0059-add-versioned-directory-for-guest-agent-on-EL8.patch
-Patch0060:     0060-v2v-fix-path-to-source-when-copying-files-from-guest.patch
-Patch0061:     0061-v2v-windows-install-QEMU-Guest-Agent-MSI.patch
-Patch0062:     0062-windows-small-tweaks-of-qemu-ga-firstboot-script.patch
-Patch0063:     0063-windows-fix-detection-of-qemu-ga-installer-on-RHV.patch
-Patch0064:     0064-windows-delay-installation-of-qemu-ga-MSI.patch
-Patch0065:     0065-daemon-xattr-Refactor-code-which-splits-attr-names-f.patch
-Patch0066:     0066-daemon-Add-filter_list-utility-function.patch
-Patch0067:     0067-daemon-xattr-Filter-out-user.WofCompressedData-from-.patch
-Patch0068:     0068-mltools-add-run_in_guest_command-helper.patch
-Patch0069:     0069-customize-port-do_run-to-run_in_guest_command.patch
-Patch0070:     0070-sysprep-add-a-update_system_ca_store-side-effect.patch
-Patch0071:     0071-sysprep-ca-certificates-request-system-CA-store-upda.patch
-Patch0072:     0072-sysprep-add-IPA-offline-unenrollment-RHBZ-1789592.patch
-Patch0073:     0073-sysprep-add-Kerberos-keytab-file-removal.patch
-Patch0074:     0074-vCenter-fix-parsing-of-HTTP-status-string-RHBZ-18373.patch
-Patch0075:     0075-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0076:     0076-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0077:     0077-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
-Patch0078:     0078-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
-Patch0079:     0079-RHEL-8-v2v-Select-correct-qemu-binary-for-o-qemu-mod.patch
-Patch0080:     0080-RHEL-8-v2v-Disable-the-qemu-boot-option-RHBZ-1147313.patch
-Patch0081:     0081-RHEL-8-Disable-alternate-Augeas-lenses.patch
-Patch0082:     0082-RHEL-8-Fix-list-of-supported-sound-cards-to-match-RH.patch
-Patch0083:     0083-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
-Patch0084:     0084-RHEL-8-Fix-tests-for-libguestfs-winsupport.patch
-Patch0085:     0085-RHEL-8-tests-Disable-daemon-tests-that-require-the-u.patch
-Patch0086:     0086-RHEL-8-v2v-Disable-the-virt-v2v-in-place-option.patch
-Patch0087:     0087-RHEL-8-v2v-i-disk-force-VNC-as-display-RHBZ-1372671.patch
-Patch0088:     0088-RHEL-8-v2v-do-not-mention-SUSE-Xen-hosts-RHBZ-143020.patch
-Patch0089:     0089-RHEL-8-v2v-rhv-upload-Remove-restriction-on-oa-spars.patch
-Patch0090:     0090-RHEL-8-use-platform-python.patch
-Patch0091:     0091-RHEL-8-point-to-KB-for-supported-v2v-hypervisors-gue.patch
-Patch0092:     0092-lib-Increase-default-memsize-to-1280-RHBZ-1837765.patch
-Patch0093:     0093-tar-in-Add-workaround-because-tar-doesn-t-restore-ca.patch
-Patch0094:     0094-mlcustomize-Refactor-SELinux_relabel-code.patch
-Patch0095:     0095-mlcustomize-Fall-back-to-autorelabel-if-specfile-doe.patch
-Patch0096:     0096-daemon-lvm-Use-lvcreate-yes-to-avoid-interactive-pro.patch
+Patch0001:     0001-RHEL-8-Remove-libguestfs-live-RHBZ-798980.patch
+Patch0002:     0002-RHEL-8-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
+Patch0003:     0003-RHEL-8-Disable-unsupported-remote-drive-protocols-RH.patch
+Patch0004:     0004-RHEL-8-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0005:     0005-RHEL-8-Reject-use-of-libguestfs-winsupport-features-.patch
+Patch0006:     0006-build-Avoid-warnings-about-unknown-pragmas.patch
+Patch0007:     0007-daemon-lvm-Use-lvcreate-yes-to-avoid-interactive-pro.patch
+Patch0008:     0008-inspection-More-reliable-detection-of-Linux-split-us.patch
+Patch0009:     0009-lib-Autodetect-backing-format-for-qemu-img-create-b.patch
+Patch0010:     0010-daemon-chroot-Fix-long-standing-possible-deadlock.patch
+Patch0011:     0011-inspection-Fix-inspection-of-recent-RPM-guests-using.patch
+Patch0012:     0012-inspection-Return-RPM-epoch.patch
+Patch0013:     0013-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
+Patch0014:     0014-po-POTFILES-Fix-list-of-files-for-translation.patch
+Patch0015:     0015-m4-guestfs-find-db-tool.m4-Remove-unused-file.patch
+Patch0016:     0016-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
+Patch0017:     0017-launch-libvirt-place-our-virtio-net-pci-device-in-sl.patch
+Patch0018:     0018-lib-extract-NETWORK_ADDRESS-and-NETWORK_PREFIX-as-ma.patch
+Patch0019:     0019-launch-libvirt-add-virtio-net-via-the-standard-inter.patch
 
-# Use git for patch management.
-BuildRequires: git
-
-# Run autotools after applying the patches.
-BuildRequires: autoconf, automake, libtool, gettext-devel
-
-# Replacement README file for RHEL users.
+# Replacement README file.
 Source4:       README-replacement.in
 
 # Guestfish colour prompts.
@@ -171,29 +84,29 @@ Source6:       yum.conf.in
 Source7:       libguestfs.keyring
 %endif
 
-# RHSRVANY and RHEV-APT, used for Windows virt-v2v conversions.
-# RHSRVANY is built from source under Fedora from
-# mingw32-srvany-1.0-15.20150115gitfd659e77.fc23.noarch
-# RHEV-APT is taken from the RHEV Tools CD
-# See https://bugzilla.redhat.com/show_bug.cgi?id=1186850
-Source96:      rhsrvany.exe
-Source97:      RHEV-Application-Provisioning-Tool.exe_4.43-5
+# Maintainer script which helps with handling patches.
+Source8:       copy-patches.sh
 
-Source98:      brew-overrides.sh
-Source99:      copy-patches.sh
+%if 0%{patches_touch_autotools}
+BuildRequires: autoconf, automake, libtool, gettext-devel
+%endif
+
+# Used to apply the patches.
+BuildRequires: git
 
 # Basic build requirements for the library and virt tools.
 BuildRequires: gcc, gcc-c++
+BuildRequires: make
 BuildRequires: rpcgen
 BuildRequires: libtirpc-devel
-BuildRequires: supermin-devel >= 5.1.16-2
+BuildRequires: supermin-devel >= 5.1.18
 BuildRequires: hivex-devel >= 1.3.10-5.8.el7
 BuildRequires: ocaml-hivex-devel
 BuildRequires: perl(Pod::Simple)
 BuildRequires: perl(Pod::Man)
 BuildRequires: /usr/bin/pod2text
 BuildRequires: po4a
-BuildRequires: augeas-devel
+BuildRequires: augeas-devel >= 1.7.0
 BuildRequires: readline-devel
 BuildRequires: genisoimage
 BuildRequires: libxml2-devel
@@ -212,8 +125,6 @@ BuildRequires: libdb-utils
 BuildRequires: cpio
 BuildRequires: libconfig-devel
 BuildRequires: xz-devel
-BuildRequires: zip
-BuildRequires: unzip
 BuildRequires: systemd-units
 BuildRequires: netpbm-progs
 BuildRequires: icoutils
@@ -221,6 +132,8 @@ BuildRequires: icoutils
 BuildRequires: libvirt-daemon-kvm >= 5.3.0
 BuildRequires: libacl-devel
 BuildRequires: libcap-devel
+# https://bugzilla.redhat.com/show_bug.cgi?id=1836094
+BuildRequires: rpm-devel >= 4.14.3-18.el8
 BuildRequires: jansson-devel
 BuildRequires: systemd-devel
 BuildRequires: bash-completion
@@ -274,13 +187,115 @@ BuildRequires: gjs
 #   for f in `cat appliance/packagelist`; do echo $f; done | sort -u
 # However you have to edit the list down to packages which exist in
 # current RHEL, since supermin ignores non-existent packages.
-BuildRequires: acl attr augeas-libs bash binutils bzip2 coreutils cpio cryptsetup curl dhclient diffutils dosfstools e2fsprogs file findutils gawk gdisk genisoimage gfs2-utils grep gzip hivex iproute iputils jansson kernel kmod kpartx less libcap libselinux libxml2 lsof lsscsi lvm2 lzop mdadm openssh-clients parted pciutils pcre policycoreutils procps psmisc qemu-img rsync scrub sed squashfs-tools strace systemd tar udev util-linux vim-minimal which xfsprogs xz
+
+BuildRequires: acl
+BuildRequires: attr
+BuildRequires: augeas-libs
+BuildRequires: bash
+BuildRequires: binutils
+%if !0%{?rhel}
+BuildRequires: btrfs-progs
+%endif
+BuildRequires: bzip2
+BuildRequires: coreutils
+BuildRequires: cpio
+BuildRequires: cryptsetup
+BuildRequires: curl
+%if !0%{?rhel}
+BuildRequires: debootstrap
+%endif
+BuildRequires: dhclient
+BuildRequires: diffutils
+BuildRequires: dosfstools
+BuildRequires: e2fsprogs
+BuildRequires: file
+BuildRequires: findutils
+BuildRequires: gawk
+BuildRequires: gdisk
+BuildRequires: genisoimage
+BuildRequires: gfs2-utils
+BuildRequires: grep
+BuildRequires: gzip
+%if !0%{?rhel}
+%ifnarch ppc
+BuildRequires: hfsplus-tools
+%endif
+%endif
+BuildRequires: hivex
+BuildRequires: iproute
+BuildRequires: iputils
+%if !0%{?rhel}
+BuildRequires: jfsutils
+%endif
+BuildRequires: kernel
+BuildRequires: kmod
+BuildRequires: kpartx
+BuildRequires: less
+BuildRequires: libcap
+%if !0%{?rhel}
+BuildRequires: libldm
+%endif
+BuildRequires: libselinux
+BuildRequires: libxml2
+BuildRequires: lsof
+BuildRequires: lsscsi
+BuildRequires: lvm2
+BuildRequires: lzop
+BuildRequires: mdadm
+%if !0%{?rhel}
+BuildRequires: nilfs-utils
+%endif
+%if !0%{?rhel}
+BuildRequires: ntfs-3g ntfsprogs ntfs-3g-system-compression
+%endif
+BuildRequires: openssh-clients
+BuildRequires: parted
+BuildRequires: pciutils
+BuildRequires: pcre
+BuildRequires: policycoreutils
+BuildRequires: procps
+BuildRequires: psmisc
+BuildRequires: qemu-img
+%if !0%{?rhel}
+BuildRequires: reiserfs-utils
+%endif
+BuildRequires: rsync
+BuildRequires: scrub
+BuildRequires: sed
+%if !0%{?rhel}
+BuildRequires: sleuthkit
+%endif
+BuildRequires: squashfs-tools
+BuildRequires: strace
 %ifarch %{ix86} x86_64
 BuildRequires: syslinux syslinux-extlinux
 %endif
+BuildRequires: systemd
+BuildRequires: tar
+BuildRequires: udev
+BuildRequires: util-linux
+BuildRequires: vim-minimal
+BuildRequires: which
+BuildRequires: xfsprogs
+BuildRequires: xz
+BuildRequires: yajl
+%if !0%{?rhel}
+BuildRequires: zerofree
+%endif
+%if !0%{?rhel}
+%ifnarch %{arm} aarch64 s390 s390x riscv64
+# http://zfs-fuse.net/issues/94
+BuildRequires: zfs-fuse
+%endif
+%endif
 
-# For building the appliance.
-Requires:      supermin >= 5.1.16-2
+# Main package requires the appliance.  This allows the appliance to
+# be replaced if there exists a package called
+# "libguestfs-noappliance".  This package is not provided anywhere,
+# you have to provide the dependency or make the package yourself.  If
+# you do then libguestfs won't install the appliance and you are free
+# to replace it with (eg) a fixed appliance.
+Requires:      (%{name}-appliance = %{epoch}:%{version}-%{release} or %{name}-noappliance)
 
 # The daemon dependencies are not included automatically, because it
 # is buried inside the appliance, so list them here.
@@ -289,6 +304,8 @@ Requires:      libacl%{?_isa}
 Requires:      libcap%{?_isa}
 Requires:      hivex%{?_isa} >= 1.3.10-5.8.el7
 Requires:      pcre%{?_isa}
+# https://bugzilla.redhat.com/show_bug.cgi?id=1836094
+Requires:      rpm-libs%{?_isa} >= 4.14.3-18.el8
 Requires:      libselinux%{?_isa}
 Requires:      systemd-libs%{?_isa}
 Requires:      yajl%{?_isa}
@@ -362,7 +379,6 @@ For enhanced features, install:
 For developers:
 
          libguestfs-devel  C/C++ header files and library
-  libguestfs-benchmarking  Benchmarking utilities
 
 Language bindings:
 
@@ -375,18 +391,13 @@ Language bindings:
           ruby-libguestfs  Ruby bindings
 
 
-%ifarch %{benchmark_arches}
-%package benchmarking
-Summary:       Benchmarking utilities for %{name}
-Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
+%package appliance
+Summary:       Appliance for %{name}
+Requires:      supermin >= 5.1.18
 
 
-%description benchmarking
-%{name}-benchmarking contains utilities for benchmarking and
-performance analysis of %{name}, and also for general
-understanding of the performance of the kernel and qemu when booting
-small appliances.
-%endif
+%description appliance
+%{name}-appliance provides the appliance used by libguestfs.
 
 
 %package devel
@@ -508,10 +519,6 @@ BuildArch:     noarch
 Requires:      %{name} = %{epoch}:%{version}-%{release}
 Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
 
-# NB: Only list deps here which are not picked up automatically.
-Requires:      perl(Sys::Virt)
-Requires:      perl(Win::Hivex) >= 1.2.7
-
 
 %description tools
 This package contains miscellaneous system administrator command line
@@ -604,50 +611,6 @@ Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Virt-dib is a safe and secure alternative to the OpenStack
 diskimage-builder command.  It is compatible with most
 diskimage-builder elements.
-
-
-%ifarch %{v2v_arches}
-%package -n virt-v2v
-Summary:       Convert a virtual machine to run on KVM
-License:       GPLv2+
-
-Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
-Requires:      %{name}-tools-c = %{epoch}:%{version}-%{release}
-# First version that added support for ssh, curl, json: URLs.
-# (RHBZ#1226683, RHBZ#1226684, RHBZ#1226697).
-Requires:      qemu-kvm >= 1.5.3-92.el7
-
-# For Windows conversions.
-Requires:      libguestfs-winsupport >= 7.2
-
-Requires:      gawk
-Requires:      gzip
-Requires:      unzip
-Requires:      curl
-Requires:      /usr/bin/virsh
-
-# Ensure the UEFI firmware is available, to properly convert
-# EFI guests (RHBZ#1429643).
-%ifarch x86_64
-Requires:      edk2-ovmf
-%endif
-%ifarch aarch64
-Requires:      edk2-aarch64
-%endif
-
-# Needed for -it vddk, and -o rhv-upload.
-Requires:      nbdkit
-Requires:      nbdkit-python-plugin
-Requires:      nbdkit-vddk-plugin
-Requires:      platform-python
-
-
-%description -n virt-v2v
-Virt-v2v converts virtual machines from non-KVM hypervisors
-to run under KVM.
-
-To convert physical machines, see the virt-p2v-maker package.
-%endif
 
 
 %package bash-completion
@@ -810,7 +773,11 @@ for %{name}.
 tmphome="$(mktemp -d)"
 gpgv2 --homedir "$tmphome" --keyring %{SOURCE7} %{SOURCE1} %{SOURCE0}
 %endif
-%setup -q
+%autosetup -p1 -S git
+
+%if 0%{patches_touch_autotools}
+autoreconf -i
+%endif
 
 # For sVirt to work, the local temporary directory we use in the tests
 # must be labelled the same way as /tmp.  This doesn't work if either
@@ -820,18 +787,6 @@ if [ "$(stat -f -L -c %T .)" != "nfs" ] && \
    [ "$(getenforce | tr '[A-Z]' '[a-z]')" != "disabled" ]; then
     chcon --reference=/tmp tmp
 fi
-
-# Use git to manage patches.
-# http://rwmj.wordpress.com/2011/08/09/nice-rpm-git-patch-management-trick/
-git init
-git config user.email "libguestfs@redhat.com"
-git config user.name "libguestfs"
-git add .
-git commit -a -q -m "%{version} baseline"
-git am %{patches}
-
-# Patches affect Makefile.am and configure.ac, so rerun autotools.
-autoreconf -fi
 
 # Replace developer-centric README that ships with libguestfs, with
 # our replacement file.
@@ -866,7 +821,6 @@ export PYTHON=%{__python3}
   --disable-haskell \
   --disable-erlang \
   --disable-golang \
-  --with-gtk=no \
   $extra
 
 # Building index-parse.c by hand works around a race condition in the
@@ -936,6 +890,7 @@ gzip --best installed-docs/*.xml
 # Split up the monolithic packages file in the supermin appliance so
 # we can install dependencies in subpackages.
 pushd $RPM_BUILD_ROOT%{_libdir}/guestfs/supermin.d
+
 function move_to
 {
     if ! grep -Esq "^$1$" packages; then
@@ -946,6 +901,7 @@ function move_to
     mv packages-t packages
     echo "$1" >> "$2"
 }
+
 move_to curl            zz-packages-dib
 move_to kpartx          zz-packages-dib
 move_to qemu-img        zz-packages-dib
@@ -976,40 +932,9 @@ popd
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
 install -m 0644 %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
 
-# Virt-tools data directory.
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/virt-tools
-cp %{SOURCE96} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhsrvany.exe
-cp %{SOURCE97} $RPM_BUILD_ROOT%{_datadir}/virt-tools/rhev-apt.exe
-
-%ifnarch %{v2v_arches}
-rm $RPM_BUILD_ROOT%{_bindir}/virt-v2v*
-rm $RPM_BUILD_ROOT%{_mandir}/man1/virt-v2v*
-rm -r $RPM_BUILD_ROOT%{_datadir}/virt-tools
-%endif
-
-# Delete the v2v test harness.  (This might or might not exist
-# depending on extra BRs installed when the package is built, so use
-# '-f' option here.)
-rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/v2v_test_harness
-rm -rf $RPM_BUILD_ROOT%{_libdir}/ocaml/stublibs/dllv2v_test_harness*
-rm -f $RPM_BUILD_ROOT%{_mandir}/man1/virt-v2v-test-harness.1*
-
 # Remove the .gitignore file from ocaml/html which will be copied to docdir.
 rm ocaml/html/.gitignore
 
-# Delete virt-p2v bash completion files, as virt-p2v was moved
-# to its own source.
-rm $RPM_BUILD_ROOT%{_datadir}/bash-completion/completions/virt-p2v-*
-
-%ifarch %{benchmark_arches}
-# Copy the benchmarking tools and man pages, since upstream doesn't
-# install them by default.  NB Don't install the libtool wrapper scripts.
-libtool --mode=install install -m 0755 utils/boot-analysis/boot-analysis $RPM_BUILD_ROOT%{_bindir}/libguestfs-boot-analysis
-libtool --mode=install install -m 0755 utils/boot-benchmark/boot-benchmark $RPM_BUILD_ROOT%{_bindir}/libguestfs-boot-benchmark
-install -m 0755 utils/boot-benchmark/boot-benchmark-range.pl $RPM_BUILD_ROOT%{_bindir}/libguestfs-boot-benchmark-range.pl
-install -m 0644 utils/boot-analysis/boot-analysis.1 $RPM_BUILD_ROOT%{_mandir}/man1/libguestfs-boot-analysis.1
-install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/man1/libguestfs-boot-benchmark.1
-%endif
 
 # Find locale files.
 %find_lang %{name}
@@ -1027,25 +952,19 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %files -f %{name}.lang
 %doc COPYING README
 %{_bindir}/libguestfs-test-tool
-%{_libdir}/guestfs/
-%exclude %{_libdir}/guestfs/supermin.d/zz-packages-*
 %{_libdir}/libguestfs.so.*
 %{_mandir}/man1/guestfs-faq.1*
 %{_mandir}/man1/guestfs-performance.1*
 %{_mandir}/man1/guestfs-recipes.1*
-%{_mandir}/man1/guestfs-release-notes.1*
+%{_mandir}/man1/guestfs-release-notes-1*.1*
+%{_mandir}/man1/guestfs-release-notes-historical.1*
 %{_mandir}/man1/guestfs-security.1*
 %{_mandir}/man1/libguestfs-test-tool.1*
 
 
-%ifarch %{benchmark_arches}
-%files benchmarking
-%{_bindir}/libguestfs-boot-analysis
-%{_bindir}/libguestfs-boot-benchmark
-%{_bindir}/libguestfs-boot-benchmark-range.pl
-%{_mandir}/man1/libguestfs-boot-analysis.1*
-%{_mandir}/man1/libguestfs-boot-benchmark.1*
-%endif
+%files appliance
+%{_libdir}/guestfs/
+%exclude %{_libdir}/guestfs/supermin.d/zz-packages-*
 
 
 %files devel
@@ -1162,23 +1081,6 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 %{_libdir}/guestfs/supermin.d/zz-packages-dib
 
 
-%ifarch %{v2v_arches}
-%files -n virt-v2v
-%doc COPYING README
-%{_bindir}/virt-v2v
-%{_bindir}/virt-v2v-copy-to-local
-%{_mandir}/man1/virt-v2v.1*
-%{_mandir}/man1/virt-v2v-copy-to-local.1*
-%{_mandir}/man1/virt-v2v-input-vmware.1*
-%{_mandir}/man1/virt-v2v-input-xen.1*
-%{_mandir}/man1/virt-v2v-output-local.1*
-%{_mandir}/man1/virt-v2v-output-openstack.1*
-%{_mandir}/man1/virt-v2v-output-rhv.1*
-%{_mandir}/man1/virt-v2v-support.1*
-%{_datadir}/virt-tools
-%endif
-
-
 %files bash-completion
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/guestfish
@@ -1280,6 +1182,20 @@ install -m 0644 utils/boot-benchmark/boot-benchmark.1 $RPM_BUILD_ROOT%{_mandir}/
 
 
 %changelog
+* Fri Dec 24 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-5
+- Fix libguestfs failure with qemu 6.2, libvirt 7.10
+  resolves: rhbz#2035177
+
+* Thu Oct 14 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-4
+- Autodetect backing format for qemu-img create -b
+- Move appliance to separate subpackage
+- Read rpm database through librpm
+  resolves: rhbz#2013916, rhbz#1989520, rhbz#1836094
+
+* Thu Sep 2 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.44.0-3.el8
+- Resolves: bz#2000225
+  (Rebase virt:rhel module:stream based on AV-8.6)
+
 * Tue Apr 20 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.40.2-28
 - daemon: lvm: Use lvcreate --yes to avoid interactive prompts
   resolves: rhbz#1933640
