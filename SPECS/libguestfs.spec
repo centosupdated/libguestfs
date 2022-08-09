@@ -57,7 +57,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.46.1
-Release:       3%{?dist}
+Release:       4%{?dist}
 License:       LGPLv2+
 
 # Build only for architectures that have a kernel
@@ -108,6 +108,7 @@ Patch0010:     0010-RHEL-Remove-User-Mode-Linux-RHBZ-1144197.patch
 Patch0011:     0011-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
 Patch0012:     0012-RHEL-Create-etc-crypto-policies-back-ends-opensslcnf.patch
 Patch0013:     0013-daemon-rpm-c.c-Disable-signature-checking-in-librpm.patch
+Patch0014:     0014-lib-Disable-5-level-page-tables-when-using-cpu-max.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -1147,6 +1148,10 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Sun May 15 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.1-4
+- Disable 5-level page tables when using -cpu max
+  resolves: rhbz#2085527
+
 * Thu Mar 17 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.1-3
 - Disable signature checking in librpm
   resolves: rhbz#2064182
