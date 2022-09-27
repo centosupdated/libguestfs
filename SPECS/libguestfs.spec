@@ -1,3 +1,4 @@
+%undefine _package_note_flags
 # Architectures on which golang works.
 #% global golang_arches aarch64 % {arm} % {ix86} x86_64
 # In theory the above, in practice golang is so often broken that
@@ -10,18 +11,8 @@
 # we only do a sanity check that kernel/qemu/libvirt/appliance is not
 # broken.  To perform the full test suite, see instructions here:
 # https://www.redhat.com/archives/libguestfs/2015-September/msg00078.html
-#
-# Currently the basic sanity check is *broken* on:
-#
-# arm:     times out when running the test
-# aarch64: "MSI is not supported by interrupt controller" (RHBZ#1414081)
-# ppc64:   qemu doesn't work with TCG (RHBZ#1614948)
-# ppc64le: kernel doesn't boot on qemu (RHBZ#1435873)
-# s390x:   qemu TCG cannot emulate enough to boot the kernel
-#            (however KVM would work if it was available in Koji, so this
-#            is not a bug)
 %if !0%{?rhel}
-%global test_arches x86_64
+%global test_arches aarch64 %{power64} s390x x86_64
 %else
 # RHEL 9 only:
 # x86-64:  "/lib64/libc.so.6: CPU ISA level is lower than required"
@@ -45,7 +36,7 @@
 %endif
 
 # The source directory.
-%global source_directory 1.46-stable
+%global source_directory 1.48-stable
 
 # Filter perl provides.
 %{?perl_default_filter}
@@ -56,8 +47,8 @@
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.46.1
-Release:       3%{?dist}
+Version:       1.48.4
+Release:       2%{?dist}
 License:       LGPLv2+
 
 # Build only for architectures that have a kernel
@@ -92,22 +83,25 @@ Source7:       libguestfs.keyring
 Source8:       copy-patches.sh
 
 # Patches are maintained in the following repository:
-# https://github.com/libguestfs/libguestfs/commits/rhel-9.0.0
+# https://github.com/libguestfs/libguestfs/commits/rhel-9.1
 
 # Patches.
-Patch0001:     0001-daemon-inspect_fs_unix-recognize-modern-Pardus-GNU-L.patch
-Patch0002:     0002-daemon-inspection-Add-support-for-Kylin-RHBZ-1995391.patch
-Patch0003:     0003-Add-detection-support-for-Rocky-Linux-CentOS-RHEL-li.patch
-Patch0004:     0004-launch-libvirt-place-our-virtio-net-pci-device-in-sl.patch
-Patch0005:     0005-lib-extract-NETWORK_ADDRESS-and-NETWORK_PREFIX-as-ma.patch
-Patch0006:     0006-launch-libvirt-add-virtio-net-via-the-standard-inter.patch
-Patch0007:     0007-RHEL-Remove-libguestfs-live-RHBZ-798980.patch
-Patch0008:     0008-RHEL-Remove-9p-APIs-from-RHEL-RHBZ-921710.patch
-Patch0009:     0009-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ.patch
-Patch0010:     0010-RHEL-Remove-User-Mode-Linux-RHBZ-1144197.patch
+Patch0001:     0001-New-API-guestfs_device_name-returning-the-drive-name.patch
+Patch0002:     0002-guestfs_readdir-rewrite-with-FileOut-transfer-to-lif.patch
+Patch0003:     0003-guestfs_readdir-minimize-the-number-of-send_file_wri.patch
+Patch0004:     0004-lib-launch-direct-ignore-drive-iface-parameter.patch
+Patch0005:     0005-lib-drive_create_data-drive-remove-field-iface.patch
+Patch0006:     0006-lib-rename-VALID_FORMAT_IFACE-to-VALID_FORMAT.patch
+Patch0007:     0007-tests-regressions-remove-iface-based-restrictions.patch
+Patch0008:     0008-generator-customize-invert-SELinux-relabeling-defaul.patch
+Patch0009:     0009-generator-customize-reintroduce-selinux-relabel-as-a.patch
+Patch0010:     0010-RHEL-Disable-unsupported-remote-drive-protocols-RHBZ.patch
 Patch0011:     0011-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
 Patch0012:     0012-RHEL-Create-etc-crypto-policies-back-ends-opensslcnf.patch
-Patch0013:     0013-daemon-rpm-c.c-Disable-signature-checking-in-librpm.patch
+Patch0013:     0013-php-add-arginfo-to-php-bindings.patch
+Patch0014:     0014-introduce-the-clevis_luks_unlock-API.patch
+Patch0015:     0015-guestfish-guestmount-enable-networking-for-key-ID-cl.patch
+Patch0016:     0016-daemon-Add-zstd-support-to-guestfs_file_architecture.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -166,6 +160,7 @@ BuildRequires: bash-completion
 BuildRequires: /usr/bin/ping
 BuildRequires: /usr/bin/wget
 BuildRequires: xz
+BuildRequires: zstd
 BuildRequires: /usr/bin/qemu-img
 
 %if 0%{verify_tarball_signature}
@@ -200,9 +195,7 @@ BuildRequires: rubygem(json)
 BuildRequires: rubygem(rdoc)
 BuildRequires: rubygem(test-unit)
 BuildRequires: ruby-irb
-%if !0%{?rhel}
 BuildRequires: php-devel
-%endif
 BuildRequires: gobject-introspection-devel
 BuildRequires: gjs
 %if !0%{?rhel}
@@ -228,6 +221,7 @@ BuildRequires: binutils
 BuildRequires: btrfs-progs
 %endif
 BuildRequires: bzip2
+BuildRequires: clevis-luks
 BuildRequires: coreutils
 BuildRequires: cpio
 BuildRequires: cryptsetup
@@ -316,6 +310,7 @@ BuildRequires: zerofree
 BuildRequires: zfs-fuse
 %endif
 %endif
+BuildRequires: zstd
 
 # Main package requires the appliance.  This allows the appliance to
 # be replaced if there exists a package called
@@ -340,8 +335,11 @@ Requires:      yajl%{?_isa}
 # For core mount-local (FUSE) API.
 Requires:      fuse
 
-# For core disk-create API.
+# For core APIs:
 Requires:      /usr/bin/qemu-img
+Requires:      coreutils
+Requires:      grep
+Requires:      tar
 
 # For qemu direct and libvirt backends.
 Requires:      qemu-kvm-core
@@ -420,9 +418,7 @@ Language bindings:
               lua-guestfs  Lua bindings
    ocaml-libguestfs-devel  OCaml bindings
          perl-Sys-Guestfs  Perl bindings
-%if !0%{?rhel}
            php-libguestfs  PHP bindings
-%endif
        python3-libguestfs  Python 3 bindings
           ruby-libguestfs  Ruby bindings
 %if !0%{?rhel}
@@ -506,6 +502,7 @@ disk images containing HFS+ / Mac OS Extended filesystems.
 %package rescue
 Summary:       virt-rescue shell
 License:       LGPLv2+
+Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description rescue
 This adds the virt-rescue shell which is a "rescue disk" for virtual
@@ -643,7 +640,6 @@ Provides:      ruby(guestfs) = %{version}
 ruby-%{name} contains Ruby bindings for %{name}.
 
 
-%if !0%{?rhel}
 %package -n php-%{name}
 Summary:       PHP bindings for %{name}
 Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
@@ -652,7 +648,6 @@ Requires:	php(api) = %{php_core_api}
 
 %description -n php-%{name}
 php-%{name} contains PHP bindings for %{name}.
-%endif
 
 
 %package -n lua-guestfs
@@ -788,7 +783,6 @@ fi
 %endif
 %if 0%{?rhel} && !0%{?eln}
   --with-qemu="qemu-kvm qemu-system-%{_build_arch} qemu" \
-  --disable-php \
 %endif
 %ifnarch %{golang_arches}
   --disable-golang \
@@ -946,7 +940,7 @@ rm ocaml/html/.gitignore
 %{_mandir}/man1/guestfs-performance.1*
 %{_mandir}/man1/guestfs-recipes.1*
 %{_mandir}/man1/guestfs-release-notes-1*.1*
-%{_mandir}/man1/guestfs-release-notes-historical.1*
+%{_mandir}/man1/guestfs-release-notes.1*
 %{_mandir}/man1/guestfs-security.1*
 %{_mandir}/man1/guestmount.1*
 %{_mandir}/man1/guestunmount.1*
@@ -1087,13 +1081,11 @@ rm ocaml/html/.gitignore
 %{_mandir}/man3/guestfs-ruby.3*
 
 
-%if !0%{?rhel}
 %files -n php-%{name}
 %doc php/README-PHP
 %dir %{_sysconfdir}/php.d
 %{_sysconfdir}/php.d/guestfs_php.ini
 %{_libdir}/php/modules/guestfs_php.so
-%endif
 
 
 %files -n lua-guestfs
@@ -1147,9 +1139,40 @@ rm ocaml/html/.gitignore
 
 
 %changelog
-* Thu Mar 17 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.46.1-3
+* Wed Aug 10 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.4-2
+- Rebase to new stable branch version 1.48.4
+  resolves: rhbz#2059285
+- Disable 5-level page tables when using -cpu max
+  resolves: rhbz#2084568
+- SELinux relabelling should not stop on ext4 immutable bits
+  resolves: rhbz#1794518
+- Ignore "iface" in add-drive variants
+  resolves: rhbz#1844341
+- Lift protocol limit on guestfs_readdir()
+  resolves: rhbz#1674392
+- Check return values from librpm calls (2089623)
+- Document limitations of encrypted RBD disks
+  resolves: rhbz#2033247
+- Fix lvm-set-filter failed in guestfish with the latest lvm2 package
+  resolves: rhbz#1965941
+- Enable PHP bindings
+  resolves: rhbz#2097718
+- Add support for Clevis & Tang
+  resolves: rhbz#1809453
+- Fix CVE-2022-2211 Denial of Service in --key parameter
+  resolves: rhbz#2101281
+- Add clevis-luks to BRs, required for Clevis & Tang
+  related: rhbz#1809453
+- Add zstd support to guestfs_file_architecture
+  resolves: rhbz#2117004
+
+* Thu Mar 17 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.0-2
 - Disable signature checking in librpm
-  resolves: rhbz#2064182
+  resolves: rhbz#2065172
+
+* Mon Mar 14 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.0-1
+- Rebase to new stable branch version 1.48.0
+  resolves: rhbz#2059285
 
 * Thu Dec 23 2021 Laszlo Ersek <lersek@redhat.com> - 1:1.46.1-2
 - Add detection support for Rocky Linux
