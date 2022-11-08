@@ -32,7 +32,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.44.0
-Release:       5%{?dist}
+Release:       9%{?dist}
 License:       LGPLv2+
 
 ExclusiveArch: x86_64 %{power64} aarch64 s390x
@@ -45,7 +45,7 @@ Source1:       http://libguestfs.org/download/%{source_directory}/%{name}-%{vers
 %endif
 
 # RHEL 8 git repository is:
-# https://github.com/libguestfs/libguestfs/tree/rhel-8.6.0
+# https://github.com/libguestfs/libguestfs/tree/rhel-8.7.0
 # Use 'copy-patches.sh' to copy the patches from the git repo
 # to the current directory.
 
@@ -69,6 +69,10 @@ Patch0016:     0016-test-data-phony-guests-Fix-phony-RPM-database-fix-vi.patch
 Patch0017:     0017-launch-libvirt-place-our-virtio-net-pci-device-in-sl.patch
 Patch0018:     0018-lib-extract-NETWORK_ADDRESS-and-NETWORK_PREFIX-as-ma.patch
 Patch0019:     0019-launch-libvirt-add-virtio-net-via-the-standard-inter.patch
+Patch0020:     0020-appliance-Use-cpu-max.patch
+Patch0021:     0021-appliance-Use-cpu-mode-maximum-for-cpu-max-on-libvir.patch
+Patch0022:     0022-lib-Disable-5-level-page-tables-when-using-cpu-max.patch
+Patch0023:     0023-docs-guestfs-security-document-CVE-2022-2211.patch
 
 # Replacement README file.
 Source4:       README-replacement.in
@@ -129,7 +133,8 @@ BuildRequires: systemd-units
 BuildRequires: netpbm-progs
 BuildRequires: icoutils
 # RHBZ#1710713 (RHBZ#1661940)
-BuildRequires: libvirt-daemon-kvm >= 5.3.0
+# libvirt must support -cpu max
+BuildRequires: libvirt-daemon-kvm >= 8.0.0
 BuildRequires: libacl-devel
 BuildRequires: libcap-devel
 # https://bugzilla.redhat.com/show_bug.cgi?id=1836094
@@ -227,7 +232,7 @@ BuildRequires: iputils
 %if !0%{?rhel}
 BuildRequires: jfsutils
 %endif
-BuildRequires: kernel
+BuildRequires: (kernel without kernel-debug-core)
 BuildRequires: kmod
 BuildRequires: kpartx
 BuildRequires: less
@@ -297,6 +302,12 @@ BuildRequires: zfs-fuse
 # to replace it with (eg) a fixed appliance.
 Requires:      (%{name}-appliance = %{epoch}:%{version}-%{release} or %{name}-noappliance)
 
+# libguestfs-benchmarking was accidentally present in RHEL AV 8.5 and
+# removed in RHEL 8.6+.  Add an Obsoletes to smooth the upgrade path
+# for anyone who had this package installed.
+# https://bugzilla.redhat.com/show_bug.cgi?id=2091597
+Obsoletes: %{name}-benchmarking < %{epoch}:%{version}-%{release}
+
 # The daemon dependencies are not included automatically, because it
 # is buried inside the appliance, so list them here.
 Requires:      augeas-libs%{?_isa}
@@ -329,7 +340,8 @@ Requires:      /usr/bin/qemu-img
 
 # For libvirt backend.
 # RHBZ#1500870, RHBZ#1501239, RHBZ#1508299
-Requires:      libvirt-daemon-kvm >= 5.3.0
+# libvirt must support -cpu max
+Requires:      libvirt-daemon-kvm >= 8.0.0
 %ifarch aarch64
 Requires:      edk2-aarch64
 %endif
@@ -1182,6 +1194,23 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Tue Jul 05 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-9
+- Fix CVE-2022-2211 Denial of Service in --key parameter
+  resolves: rhbz#2101280
+
+* Tue Jun 07 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-8
+- Obsolete old libguestfs-benchmarking subpackage
+  resolves: rhbz#2091597
+
+* Thu May 12 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-7
+- Disable 5-level page tables when using -cpu max
+  resolves: rhbz#2084566
+  related: rhbz#2075424
+
+* Thu Apr 14 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-6
+- Backport support for -cpu max to allow RHEL 9 guests to be modified
+  resolves: rhbz#2075424
+
 * Fri Dec 24 2021 Richard W.M. Jones <rjones@redhat.com> - 1:1.44.0-5
 - Fix libguestfs failure with qemu 6.2, libvirt 7.10
   resolves: rhbz#2035177
