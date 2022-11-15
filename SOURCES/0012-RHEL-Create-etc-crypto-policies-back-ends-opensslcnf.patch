@@ -1,4 +1,4 @@
-From c50bb81e40b36a74c15f9bc515a2f04a1eb00673 Mon Sep 17 00:00:00 2001
+From c1ff450bcee1465f0eaca00a4d6c8c731f175488 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 29 Jun 2021 15:29:11 +0100
 Subject: [PATCH] RHEL: Create /etc/crypto-policies/back-ends/opensslcnf.config
@@ -9,7 +9,7 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1977214#c13
  1 file changed, 8 insertions(+)
 
 diff --git a/appliance/init b/appliance/init
-index 7076821d2..fe6497b4d 100755
+index 19aa151b7..e67d88280 100755
 --- a/appliance/init
 +++ b/appliance/init
 @@ -76,6 +76,14 @@ if ! test -e /etc/mtab; then
