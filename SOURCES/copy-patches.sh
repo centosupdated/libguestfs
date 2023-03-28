@@ -8,7 +8,7 @@ set -e
 #   ./copy-patches.sh
 
 project=libguestfs
-rhel_version=9.1
+rhel_version=9.2
 
 # Check we're in the right directory.
 if [ ! -f $project.spec ]; then

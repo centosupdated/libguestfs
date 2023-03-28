@@ -48,7 +48,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.48.4
-Release:       2%{?dist}
+Release:       4%{?dist}
 License:       LGPLv2+
 
 # Build only for architectures that have a kernel
@@ -83,7 +83,7 @@ Source7:       libguestfs.keyring
 Source8:       copy-patches.sh
 
 # Patches are maintained in the following repository:
-# https://github.com/libguestfs/libguestfs/commits/rhel-9.1
+# https://github.com/libguestfs/libguestfs/commits/rhel-9.2
 
 # Patches.
 Patch0001:     0001-New-API-guestfs_device_name-returning-the-drive-name.patch
@@ -102,6 +102,8 @@ Patch0013:     0013-php-add-arginfo-to-php-bindings.patch
 Patch0014:     0014-introduce-the-clevis_luks_unlock-API.patch
 Patch0015:     0015-guestfish-guestmount-enable-networking-for-key-ID-cl.patch
 Patch0016:     0016-daemon-Add-zstd-support-to-guestfs_file_architecture.patch
+Patch0017:     0017-New-API-inspect_get_build_id.patch
+Patch0018:     0018-lib-Return-correct-osinfo-field-for-Windows-11.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -341,6 +343,9 @@ Requires:      coreutils
 Requires:      grep
 Requires:      tar
 
+# libguestfs-make-fixed-appliance requires xz.
+Requires:      xz
+
 # For qemu direct and libvirt backends.
 Requires:      qemu-kvm-core
 %if !0%{?rhel}
@@ -439,10 +444,6 @@ Requires:      supermin >= 5.1.18
 Summary:       Development tools and libraries for %{name}
 Requires:      %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:      pkgconfig
-
-# libguestfs-make-fixed-appliance requires guestfish.
-Requires:      xz
-Requires:      %{name} = %{epoch}:%{version}-%{release}
 
 
 %description devel
@@ -934,6 +935,7 @@ rm ocaml/html/.gitignore
 %{_bindir}/virt-copy-out
 %{_bindir}/virt-tar-in
 %{_bindir}/virt-tar-out
+%{_sbindir}/libguestfs-make-fixed-appliance
 %{_libdir}/libguestfs.so.*
 %{_mandir}/man1/guestfish.1*
 %{_mandir}/man1/guestfs-faq.1*
@@ -944,6 +946,7 @@ rm ocaml/html/.gitignore
 %{_mandir}/man1/guestfs-security.1*
 %{_mandir}/man1/guestmount.1*
 %{_mandir}/man1/guestunmount.1*
+%{_mandir}/man1/libguestfs-make-fixed-appliance.1*
 %{_mandir}/man1/libguestfs-test-tool.1*
 %{_mandir}/man1/virt-copy-in.1*
 %{_mandir}/man1/virt-copy-out.1*
@@ -963,12 +966,10 @@ rm ocaml/html/.gitignore
 %doc AUTHORS HACKING TODO README
 %doc examples/*.c
 %{_libdir}/libguestfs.so
-%{_sbindir}/libguestfs-make-fixed-appliance
 %{_mandir}/man1/guestfs-building.1*
 %{_mandir}/man1/guestfs-hacking.1*
 %{_mandir}/man1/guestfs-internals.1*
 %{_mandir}/man1/guestfs-testing.1*
-%{_mandir}/man1/libguestfs-make-fixed-appliance.1*
 %{_mandir}/man3/guestfs.3*
 %{_mandir}/man3/guestfs-examples.3*
 %{_mandir}/man3/libguestfs.3*
@@ -1139,6 +1140,15 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Fri Dec 02 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.4-4
+- New API: guestfs_inspect_get_build_id
+- Add support for detecting Windows >= 10, returned through osinfo
+  resolves: rhbz#2012658
+
+* Tue Nov 08 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.4-3
+- Move libguestfs-make-fixed-appliance to main package
+  resolves: rhbz#2140695
+
 * Wed Aug 10 2022 Richard W.M. Jones <rjones@redhat.com> - 1:1.48.4-2
 - Rebase to new stable branch version 1.48.4
   resolves: rhbz#2059285
